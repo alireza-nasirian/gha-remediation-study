@@ -2,11 +2,23 @@
 
 [Findings](reports/preliminary_findings.md) · [Case index](reports/case_index.md) · [Protocol](reports/methodology.md) · [Limitations](reports/limitations.md)
 
-Python 3.11+ with the pinned safe YAML parser. Collected on Python 3.15.3, gh 2.108.0 and ruamel.yaml 0.19.1. Ruff 0.17.8 was used for development. Run from this research directory without Python optimization, since validity checks use assertions. All paths are relative to this directory.
+## Reproduce the analysis
+
+From the repository root, use Python 3.11 or later. The published data are sufficient to regenerate the case index and run counts and to run the tests.
+
+```sh
+cd research
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python analysis/preliminary_analysis.py
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+The original collection used Python 3.15.3, gh 2.108.0 and ruamel.yaml 0.19.1. Run the remaining commands from the research directory with Python assertions enabled.
 
 ## Replay the frozen collection
 
-The existing environment and local cache are ready. For a new environment use `python3 -m venv .venv` followed by `.venv/bin/python -m pip install -r requirements.txt`. No GitHub access is necessary with the original cache.
+The original API cache is local and excluded from Git. The following commands require that cache. For a fresh collection, see the next section.
 
 ```sh
 export OFFLINE=1
