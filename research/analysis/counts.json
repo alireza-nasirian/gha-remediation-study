@@ -1,0 +1,38 @@
+{
+  "retrieved": 1395,
+  "repo_hits": 1293,
+  "repos": 1231,
+  "leads": 1101,
+  "status": {
+    "Accepted": 10,
+    "Inconclusive": 6,
+    "Pending": 1080,
+    "Rejected": 5
+  },
+  "interval_runs": 9,
+  "hardening_category": {
+    "Credential persistence": 7,
+    "GITHUB_TOKEN permissions": 3
+  },
+  "regression_category": {
+    "Git repository write": 4,
+    "Deployment": 1,
+    "CI metadata lookup": 1,
+    "Pull request interaction": 1,
+    "Reusable workflow integration": 1,
+    "Release and tag creation": 2
+  },
+  "correction_type": {
+    "Alternative implementation": 1,
+    "Credential configuration adjustment": 6,
+    "More precise permission configuration": 1,
+    "Complete revert": 2
+  },
+  "security_property_after_correction": {
+    "Preserved": 2,
+    "Fully reverted": 8
+  },
+  "min_days": 0.023519,
+  "max_days": 21.559907,
+  "median_days": 5.7597974999999995
+}
