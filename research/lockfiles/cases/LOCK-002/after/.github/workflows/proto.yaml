@@ -1,0 +1,30 @@
+name: Proto codegen
+
+on:
+  push:
+    # Web release tags only; path filters are skipped for tags, so ios-v* would otherwise run this.
+    branches:
+      - "**"
+    tags:
+      - "v*"
+    paths-ignore:
+      - "ios/**"
+      - "docs/**"
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      # Node and pnpm versions come from package.json
+      - uses: pnpm/setup@v3.2.0
+        with:
+          cache: true
+          require-lockfile: true
+
+      - name: buf generate
+        run: pnpm generate
+
+      - name: Check working tree
+        run: git diff --exit-code src/connectRPC

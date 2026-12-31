@@ -1,0 +1,77 @@
+[
+  {
+    "sha": "b7ee79104d05db82f0ce1a85a7cfb97cf74f31c3",
+    "url": "https://github.com/square/leakcanary/commit/b7ee79104d05db82f0ce1a85a7cfb97cf74f31c3",
+    "date": "2026-12-10T00:57:26Z",
+    "message": "chore(ci): run actions.lock verify on every pull request\n\nAdd a standalone verify-actions-lock.yml for the existing lockfile. It\nruns on every PR because an upstream tag move or deletion can make a\nlocked pin unreachable with no change in this repo, and a path-filtered\ncheck can't be made required.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+    "author_type": "User",
+    "parents": [
+      "145f83b2a7fb5d59d945b6f6c24b54834380d29b"
+    ],
+    "login": "elifoster-block",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/verify-actions-lock.yml"
+    ],
+    "lock": "modified",
+    "coverage": [
+      [
+        "+",
+        ".github/workflows/verify-actions-lock.yml"
+      ]
+    ],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -23,6 +23,9 @@ workflows:\n         - 'gradle/actions@v5.0.2'\n     '.github/workflows/stale.yaml':\n         - 'actions/stale@v11.0.0'\n+    '.github/workflows/verify-actions-lock.yml':\n+        - 'actions/checkout@v7.0.1'\n+        - 'github/gh-actions-lock@verify/v0.5.1'\n dependencies:\n     'actions/checkout@v7.0.1':\n         ref: 'v7.0.1'\n@@ -61,6 +64,11 @@ dependencies:\n         repo_id: 1185642659\n         uses:\n             - 'aws-actions/configure-aws-credentials@v6'\n+    'github/gh-actions-lock@verify/v0.5.1':\n+        ref: 'verify/v0.5.1'\n+        commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'\n+        owner_id: 9919\n+        repo_id: 1217640442\n     'gradle/actions@v5.0.2':\n         ref: 'v5.0.2'\n         commit: 'sha1-0723195856401067f7a2779048b490ace7a47d7c'",
+      ".github/workflows/verify-actions-lock.yml": "@@ -0,0 +1,23 @@\n+name: Verify actions.lock\n+\n+on:\n+  # Runs on every PR, not only workflow or action changes: an upstream tag move\n+  # or deletion can make a locked pin unreachable with no change in this repo,\n+  # and a path-filtered check can't be made required.\n+  pull_request:\n+  push:\n+    branches: [main]\n+\n+permissions:\n+  contents: read\n+\n+jobs:\n+  verify:\n+    runs-on: ubuntu-latest\n+    timeout-minutes: 10\n+    steps:\n+      - uses: actions/checkout@v7.0.1\n+        with:\n+          persist-credentials: false\n+      - name: Verify actions.lock\n+        uses: github/gh-actions-lock@verify/v0.5.1"
+    }
+  },
+  {
+    "sha": "d7cdc52ec3de85d1da922c4e4454334d852f470d",
+    "url": "https://github.com/square/leakcanary/commit/d7cdc52ec3de85d1da922c4e4454334d852f470d",
+    "date": "2026-12-14T14:24:06Z",
+    "message": "Add leakcanary-android-koom, a heap dumper that dumps from a fork\n\nDebug.dumpHprofData suspends every thread of the app until the heap dump\nis written, which takes seconds on a large heap. KOOM's fast dump forks\nthe process and writes the heap dump from the child's copy-on-write\nsnapshot, so the app is only suspended for as long as fork() takes.\n\nKoomForkHeapDumper is a HeapDumper that dumps with KOOM's\nForkJvmHeapDumper and falls back to Debug.dumpHprofData when that fails.\nKOOM's child exits 0 even when ART fails to write the file, and ART\ntruncates the file on a failed write, so an empty file counts as a\nfailure. It catches Throwable because the first dump loads KOOM's native\nlibrary, which can throw an OutOfMemoryError when called from an OOM\nhandler. Above API 37, the newest ART KOOM 2.2.3 knows, it uses\nDebug.dumpHprofData directly.\n\nIt works without LeakCanary's analysis: an app can call dumpHeap()\nitself, for example from an OutOfMemoryError handler. When the artifact\nis on the classpath of an app with LeakCanary, leakcanary-android-core\nloads its factory by name and makes it the default\nLeakCanary.Config.heapDumper, so adding the dependency is the whole\nsetup and neither artifact depends on the other.\n\nIt depends on the -static variants of KOOM's Maven Central artifacts,\nwhich link libc++ into KOOM's libraries, and declares them\nnon-transitive: KOOM's POMs bring gson, appcompat, constraintlayout,\nmaterial and Kotlin 1.3, none of which the fork dump uses. The published\nPOM carries that as wildcard exclusions.\n\nThe instrumentation test dumps through the fork and opens the result\nwith Shark, and checks that a child that can't write the file is caught.\nCI runs it on every emulator of the matrix.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+    "author_type": "User",
+    "parents": [
+      "3134d4ffc6dd896deb457dbe6e5dbf975278e90d"
+    ],
+    "login": "pyricau",
+    "files": [
+      ".github/workflows/main.yml"
+    ],
+    "lock": "",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/main.yml": "@@ -105,7 +105,7 @@ jobs:\n             # window holds focus, and names only the window it wanted rather than the one that has\n             # focus. Recording the focused window up front says which one that is.\n             echo \"Focused window before tests: $(adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp')\"\n-            ./gradlew leakcanary:leakcanary-android-core:connectedCheck leakcanary:leakcanary-android:connectedCheck leakcanary:leakcanary-android-instrumentation:connectedCheck leakcanary:leakcanary-android-test:connectedCheck --no-build-cache --no-daemon --stacktrace\n+            ./gradlew leakcanary:leakcanary-android-core:connectedCheck leakcanary:leakcanary-android:connectedCheck leakcanary:leakcanary-android-instrumentation:connectedCheck leakcanary:leakcanary-android-koom:connectedCheck leakcanary:leakcanary-android-test:connectedCheck --no-build-cache --no-daemon --stacktrace\n             # Force-kill the emulator before the action's post-step cleanup.\n             # On API 26, the emulator process can hang for 20+ minutes after receiving\n             # adb emu kill, causing the job to hit its 30-minute timeout. Killing the"
+    }
+  },
+  {
+    "sha": "333ada8ed101b1a403d40f2ce351fa91822a5246",
+    "url": "https://github.com/square/leakcanary/commit/333ada8ed101b1a403d40f2ce351fa91822a5246",
+    "date": "2026-12-14T15:12:48Z",
+    "message": "Check KOOM's Maven Central artifacts against its source\n\nKOOM's fast dump is native code that calls private ART functions, and\nleakcanary-android-koom puts it in the process of every app that adds\nthe artifact. The binaries on Maven Central have to be the source that\nwas reviewed.\n\nkoom-verify/verify-koom-fast-dump.sh rebuilds a KOOM version from its git\ntag with the NDK the published binaries name, and fails unless every\nfile in the published AARs is byte-identical to the rebuild, apart from\nthe GNU build ID of the native libraries. lld hashes that over debug\ninfo AGP strips before packaging. When everything matches it writes\nkoom-verification.properties, the SHA-256 of each AAR. For 2.2.3 that's\ncommit 07116df25c0d6eb13e29bedb5969ec6c9c851dc5 built with NDK r28c.\n\nThe full rebuild takes three to four minutes and needs the network, JDK\n11 and NDK r28c, so it isn't part of `build`:\n\n- verifyKoomArtifacts runs before every build of the module. It hashes\n  the KOOM AARs the module's variants resolve and fails unless each is\n  pinned with the same SHA-256. A KOOM bump without the script fails,\n  and so does an artifact that changed after it was verified.\n- verifyKoomSource runs the script and fails unless what it writes is\n  the committed file. The reusable koom-verify.yml workflow runs it on\n  every pull request, alongside the emulators, and the snapshot and\n  release publishing jobs need it to pass.\n\nkoom-verify.yml runs on macOS. KOOM was published from a Mac, and the\n.comment section of each native library names the compilers that built\nits objects: the NDK's macOS clang says \"-bolt, -mlgo\", the runtime\nobjects the NDK ships say \"+bolt, +mlgo\". A Linux rebuild records one\nstring instead of both, and so fails the comparison while matching Maven\nCentral in every other section of all 16 KOOM libraries.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+    "author_type": "User",
+    "parents": [
+      "d7cdc52ec3de85d1da922c4e4454334d852f470d"
+    ],
+    "login": "pyricau",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/koom-verify.yml",
+      ".github/workflows/main.yml",
+      ".github/workflows/publish-release.yml"
+    ],
+    "lock": "modified",
+    "coverage": [
+      [
+        "+",
+        ".github/workflows/koom-verify.yml"
+      ]
+    ],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -3,6 +3,10 @@\n # Docs: https://gh.io/actions-lockfile\n version: 'v0.0.3'\n workflows:\n+    '.github/workflows/koom-verify.yml':\n+        - 'actions/checkout@v7.0.1'\n+        - 'actions/setup-java@v5.7.0'\n+        - 'gradle/actions@v5.0.2'\n     '.github/workflows/main.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-java@v5.7.0'",
+      ".github/workflows/koom-verify.yml": "@@ -0,0 +1,46 @@\n+name: Verify KOOM\n+\n+# Rebuilds KOOM, which leakcanary-android-koom ships, from source and fails unless the Maven Central\n+# artifacts are byte for byte that rebuild and koom-verification.properties pins them. Too slow and\n+# too demanding for `build`, which only checks the pins: see\n+# leakcanary/leakcanary-android-koom/koom-verify/README.md. main.yml runs it on every pull request,\n+# and the snapshot and release publishing jobs need it to pass.\n+#\n+# On macOS: KOOM's binaries were published from a Mac, and the NDK's macOS clang names itself\n+# differently in the .comment section of every native library. A Linux rebuild matches Maven\n+# Central in every other section, but not byte for byte.\n+on:\n+  workflow_call:\n+\n+permissions:\n+  contents: read\n+\n+jobs:\n+  koom-verify:\n+    runs-on: macos-latest\n+    timeout-minutes: 30\n+    steps:\n+      - uses: actions/checkout@v7.0.1\n+      # KOOM's Gradle build runs on JDK 11, LeakCanary's on JDK 17.\n+      - uses: actions/setup-java@v5.7.0\n+        id: java11\n+        with:\n+          java-version: 11\n+          distribution: 'zulu'\n+      - uses: actions/setup-java@v5.7.0\n+        with:\n+          java-version: 17\n+          distribution: 'zulu'\n+      - uses: gradle/actions/setup-gradle@v5.0.2\n+      - name: Test the KOOM verification scripts\n+        working-directory: leakcanary/leakcanary-android-koom/koom-verify\n+        run: |\n+          python3 -I -m unittest discover -s tests -v\n+          ./tests/test_scripts.sh\n+      # The NDK the published KOOM binaries were built with, and the CMake KOOM's build asks for.\n+      - name: Install the KOOM toolchain\n+        run: (yes || true) | \"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager\" --install \"ndk;28.2.13676358\" \"cmake;3.18.1\" > /dev/null\n+      - name: Rebuild KOOM from source and compare with Maven Central\n+        run: ./gradlew :leakcanary:leakcanary-android-koom:verifyKoomSource --stacktrace\n+        env:\n+          KOOM_JAVA_HOME: ${{ steps.java11.outputs.path }}",
+      ".github/workflows/main.yml": "@@ -28,6 +28,10 @@ jobs:\n       - name: Build project\n         run: ./gradlew build --stacktrace\n \n+  # Rebuilds KOOM from source, see koom-verify.yml. Runs alongside the emulators.\n+  koom-verify:\n+    uses: $/.github/workflows/koom-verify.yml\n+\n   instrumentation-tests:\n     runs-on: ubuntu-latest\n     timeout-minutes: 30\n@@ -124,7 +128,7 @@ jobs:\n \n   snapshot-deployment:\n     if: github.repository == 'square/leakcanary' && github.event_name == 'push'\n-    needs: [ checks ]\n+    needs: [ checks, koom-verify ]\n     runs-on: ubuntu-latest\n     steps:\n       - uses: actions/checkout@v7.0.1",
+      ".github/workflows/publish-release.yml": "@@ -7,7 +7,13 @@ permissions:\n   contents: read\n \n jobs:\n+  # Rebuilds KOOM, which leakcanary-android-koom ships, from source, see koom-verify.yml.\n+  koom-verify:\n+    if: github.repository == 'square/leakcanary'\n+    uses: $/.github/workflows/koom-verify.yml\n+\n   publish-release:\n+    needs: koom-verify\n     runs-on: ubuntu-latest\n     if: github.repository == 'square/leakcanary'\n     steps:"
+    }
+  }
+]

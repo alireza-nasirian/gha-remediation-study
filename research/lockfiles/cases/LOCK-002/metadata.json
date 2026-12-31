@@ -1,0 +1,164 @@
+{
+  "repository": "carson-networks/budget",
+  "C0": {
+    "sha": "4d629aa997c8b8e7b053674fb6e2420ef3d7513d",
+    "url": "https://github.com/carson-networks/budget/commit/4d629aa997c8b8e7b053674fb6e2420ef3d7513d",
+    "date": "2026-12-27T17:53:22Z",
+    "message": "Merge pull request #188 from carson-networks/web/migrate-to-oxlint\n\nMigrate from ESLint to oxlint",
+    "author_type": "User",
+    "parents": [
+      "3af046800d5618ae21cc8f27f6411f840fbe388c",
+      "fcf61e66e3585d8c82288389bac825ceb4446641"
+    ]
+  },
+  "C1": {
+    "sha": "4b18ae55cdae47d0c6e57b92c2ab1620ee2403cc",
+    "url": "https://github.com/carson-networks/budget/commit/4b18ae55cdae47d0c6e57b92c2ab1620ee2403cc",
+    "date": "2026-12-27T18:58:53Z",
+    "message": "Merge pull request #189 from carson-networks/web/node-26\n\nMigrate to Node 26",
+    "author_type": "User",
+    "parents": [
+      "4d629aa997c8b8e7b053674fb6e2420ef3d7513d",
+      "2331ccbeb7fd9814f94734518559029b66f5044b"
+    ]
+  },
+  "pr": {
+    "url": "https://github.com/carson-networks/budget/pull/189",
+    "base": "4d629aa997c8b8e7b053674fb6e2420ef3d7513d",
+    "head": "2331ccbeb7fd9814f94734518559029b66f5044b",
+    "merged": "2026-12-27T18:58:54Z",
+    "merge": "4b18ae55cdae47d0c6e57b92c2ab1620ee2403cc",
+    "type": "User",
+    "login": "cmeyer18",
+    "body": "## Summary\nMigrates the web app's build, test, CI, and container environments from Node 24 (Krypton LTS) to Node 26 (Lithium LTS, currently `26.15.1`), upgrades to Vitest 5, and moves GitHub Actions from inline SHA pins to a GitHub Actions lockfile.\n\n- **`package.json` / `pnpm-lock.yaml`**\n  - `devEngines.runtime.version`: `^24.13.0` \u2192 `^26.15.1` (pnpm downloads/pins `26.15.1` via the lockfile).\n  - `devEngines.packageManager` kept and pinned to exact `12.30.1`, matching `\"packageManager\": \"pnpm@12.30.1\"` and `packageManagerDependencies` in the lockfile. Previously `packageManager` (`12.11.2`) disagreed with the resolved `devEngines` range (`12.30.1`), so CI/Docker bootstrapped `12.11.2` and then downloaded and switched to `12.30.1` on every command. Now one exact version is used everywhere; `pnpm/action-setup`, `devEngines`, and the Dockerfile all resolve `12.30.1`.\n  - `@types/node`: `^24.19.2` \u2192 `^26.6.12` (also brings `undici-types@8.9.0` to match Node 26's Undici 8).\n  - `vitest`: `^4.1.11` \u2192 `^5.1.2`.\n- **Vitest 5 on Node 26**\n  - Vitest 4 skips overriding `localStorage`/`sessionStorage` when Node already defines them on `globalThis` ([vitest#10867](https://github.com/vitest-dev/vitest/issues/10867), which broke 21 storage tests with Node's `undefined` stub and `ExperimentalWarning`s). Upstream fixed this in Vitest 5 (via [vitest#10293](https://github.com/vitest-dev/vitest/pull/10293)) and declined to backport to 4.1.x.\n  - Upgrading to Vitest 5 removes the need for any `execArgv` workaround (`vite.config.ts` unchanged from `master`). All 470 tests pass unchanged; checked the Vitest 5 breaking changes against this repo (no `projects`, nested `vi.mock`, removed entrypoints, or custom `Matchers` type params; `clearMocks` default caused no failures).\n- **GitHub Actions lockfile**\n  - Added `.github/workflows/actions.lock` (generated with `gh actions-lock`) onboarding all 7 workflows and locking their transitive composite dependencies (including `actions/attest` via `actions/attest-build-provenance`, which inline SHA pinning never covered).\n  - Replaced all inline SHA pins (and `# v...` comments) in workflow `uses:` refs with full semver tags (`v7.0.1`, `v7.2.0`, etc.). GitHub Actions enforces the locked commits, numeric repo IDs, and tag reachability at runtime.\n  - Renovate natively supports `actions.lock`: for onboarded workflows it marks digests as externally managed (so `pinDigests: true` from `config:best-practices` won't re-add inline SHAs) and runs `gh actions-lock` to update the lockfile in the same PR whenever an action ref is bumped.\n  - Added an `actions-lock` CI job running `gh actions-lock --verify` so manual `uses:` edits can't drift from the lockfile.\n- **Renovate**\n  - Added a packageRule grouping `packageManager` and `devEngines.packageManager` pnpm bumps into one `pnpm-version` PR (`separateMajorMinor: false` so major and minor stay together, `groupSingleUpdates: true`), keeping `package.json` and `packageManagerDependencies` in lockstep.\n- **CI Node & pnpm setup (`ci.yml`, `proto.yaml`)**: Replaced `actions/setup-node` + `pnpm/action-setup` + manual `pnpm install --frozen-lockfile` with a single official `pnpm/setup@v3.2.0` step (`cache: true`, `require-lockfile: true`). `pnpm/setup` installs the standalone pnpm binary from `packageManager`/`devEngines.packageManager` and Node from `devEngines.runtime` directly from `package.json` with no `node-version` or version inputs duplicated in workflow YAML.\n- **`Dockerfile`**: base build image bumped to `node:26-slim`. Corepack is no longer bundled with Node 25+, so it is installed via `RUN npm install -g corepack@latest && corepack enable`. Its `pnpm` shim uses the project's pinned `packageManager` (`12.30.1`).\n\n## Node 26 compatibility notes\n- Checked Node 26 breaking changes (Temporal enabled by default, V8 14.6, Undici 8, removal of legacy `_stream_*` modules, `http.Server.prototype.writeHeader`, and `--experimental-transform-types`): none are used by the app or its build scripts.\n- All direct build/test dependencies support Node 26 in their `engines` ranges (`vite@8`, `vitest@5`, `oxlint`, `typescript@6`, `happy-dom`, `pnpm@12`).\n\n## Verification\n- `pnpm install --frozen-lockfile` on Node `v26.15.1` with pnpm `12.30.1` (single version end-to-end)\n- `pnpm run lint` (oxlint), `pnpm run test` (Vitest 5.1.2: 76 files / 470 tests on Node `26.15.1`, no `localStorage` warnings), `pnpm run build` \u2014 all pass\n- `pnpm run generate` (buf) \u2014 clean working tree\n- `actionlint` on all workflows, `renovate-config-validator --strict --no-global renovate.json`, and `gh actions-lock --verify` \u2014 all pass\n- Full `docker build` on `node:26-slim` \u2014 succeeds with `pnpm v12.30.1`; container smoke-tested with HTTP 200 on `/healthz`.\n\n\n\n\n",
+    "title": "Migrate to Node 26"
+  },
+  "changed": [
+    ".github/workflows/actions.lock",
+    ".github/workflows/ci.yml",
+    ".github/workflows/docker.yml",
+    ".github/workflows/proto.yaml",
+    ".github/workflows/release.yml",
+    ".github/workflows/renovate.yml"
+  ],
+  "blobs": [
+    {
+      ".github/workflows/ci.yml": "197a038b1a2c86a8ca8792290029b2934fe5dbb9",
+      ".github/workflows/docker.yml": "b9a746f3b4306d78b5cc126095f60817d594c908",
+      ".github/workflows/ios-release.yml": "7e7d66b22d74480913c35577ffbb9175ceab3d68",
+      ".github/workflows/ios.yml": "e1a1a6403936c2883c8330151e3a998da71931a6",
+      ".github/workflows/proto.yaml": "9a4b69a603c195f1a6f655e399242fe66c669458",
+      ".github/workflows/release.yml": "1acf6cffc06be2d8304aaffb95408137ef81e7e6",
+      ".github/workflows/renovate.yml": "49bca5a0946b0c2339bf53d69d3b98b856585a66"
+    },
+    {
+      ".github/workflows/actions.lock": "60fb663f9b1531df45dbeed174787d9fe20b7c1d",
+      ".github/workflows/ci.yml": "891bbbbf8f0773512967971979213fa1b08e39de",
+      ".github/workflows/docker.yml": "2703c3ea9da680aac49c24a6c6c430735d19c527",
+      ".github/workflows/ios-release.yml": "7e7d66b22d74480913c35577ffbb9175ceab3d68",
+      ".github/workflows/ios.yml": "e1a1a6403936c2883c8330151e3a998da71931a6",
+      ".github/workflows/proto.yaml": "217ec0005d398669a32082818ded1b9bb614d184",
+      ".github/workflows/release.yml": "20d44a41d91a08abb1c5f766a4d92bbab80603f3",
+      ".github/workflows/renovate.yml": "0ca3193a11cfb02ec44c53145358019bb9072126"
+    }
+  ],
+  "comments": [],
+  "pr_commits": [
+    {
+      "sha": "b111de28eb6712f42c6a76dab1549929bf22945f",
+      "url": "https://github.com/carson-networks/budget/commit/b111de28eb6712f42c6a76dab1549929bf22945f",
+      "date": "2026-12-27T18:00:01Z",
+      "message": "Migrate to Node 26\n\n- Bump devEngines Node runtime to ^26.15.1 (Active LTS Lithium)\n- Bump @types/node to ^26.6.12 and refresh pnpm-lock.yaml\n- Use node:26-slim in Dockerfile; install pnpm via npm since Corepack is\n  no longer bundled with Node 25+\n- Set actions/setup-node node-version to 26 in CI and proto workflows\n- Pass --no-experimental-webstorage to Vitest workers so Node 26's global\n  localStorage/sessionStorage getters don't shadow happy-dom's",
+      "author_type": "User",
+      "parents": [
+        "4d629aa997c8b8e7b053674fb6e2420ef3d7513d"
+      ]
+    },
+    {
+      "sha": "106e6c2b4c0394271246d7cf8d38cb89249c91d7",
+      "url": "https://github.com/carson-networks/budget/commit/106e6c2b4c0394271246d7cf8d38cb89249c91d7",
+      "date": "2026-12-27T18:03:55Z",
+      "message": "Unify pnpm version pin on packageManager and document Vitest 5 follow-up\n\n- Drop devEngines.packageManager range so pnpm no longer ignores\n  packageManager's 12.11.2 pin and self-switches to 12.30.1 at runtime\n- Derive Dockerfile's pnpm install version from package.json#packageManager\n  so Docker, CI, and local dev share one pin Renovate updates\n- Reference vitest-dev/vitest#10867 in the execArgv comment (fixed in Vitest 5)",
+      "author_type": "User",
+      "parents": [
+        "b111de28eb6712f42c6a76dab1549929bf22945f"
+      ]
+    },
+    {
+      "sha": "222d781c5646bb28bc36ea974aa10c71a337e9cd",
+      "url": "https://github.com/carson-networks/budget/commit/222d781c5646bb28bc36ea974aa10c71a337e9cd",
+      "date": "2026-12-27T18:06:57Z",
+      "message": "Upgrade to Vitest 5 and manage pnpm via devEngines\n\n- Upgrade vitest ^4.1.11 -> ^5.1.2, which natively handles Node 26's global\n  localStorage/sessionStorage in DOM environments, so vite.config.ts no\n  longer needs an execArgv workaround\n- Keep pnpm managed via devEngines.packageManager (pinned to exact 12.30.1)\n  aligned with packageManager so devEngines, packageManager, and the\n  lockfile all resolve to the same pnpm version without runtime switching",
+      "author_type": "User",
+      "parents": [
+        "106e6c2b4c0394271246d7cf8d38cb89249c91d7"
+      ]
+    },
+    {
+      "sha": "98fdc462bbd7292b4810d31cc9ccfd448f49da9f",
+      "url": "https://github.com/carson-networks/budget/commit/98fdc462bbd7292b4810d31cc9ccfd448f49da9f",
+      "date": "2026-12-27T18:10:17Z",
+      "message": "Group packageManager and devEngines.packageManager updates in Renovate\n\nAdd a packageRule matching both pnpm manager depTypes with a shared\ngroupSlug, groupSingleUpdates, and separateMajorMinor: false so major and\nminor pnpm bumps update both fields and pnpm-lock.yaml in one PR rather\nthan landing in separate or generic JavaScript dependency PRs.",
+      "author_type": "User",
+      "parents": [
+        "222d781c5646bb28bc36ea974aa10c71a337e9cd"
+      ]
+    },
+    {
+      "sha": "61e6abcd19bab1d6666a2d438f4c1037b2faa987",
+      "url": "https://github.com/carson-networks/budget/commit/61e6abcd19bab1d6666a2d438f4c1037b2faa987",
+      "date": "2026-12-27T18:18:22Z",
+      "message": "Migrate GitHub Actions from inline SHAs to actions.lock\n\n- Generate .github/workflows/actions.lock with gh actions-lock, covering\n  all 7 workflows and their transitive composite dependencies (e.g.\n  actions/attest via actions/attest-build-provenance)\n- Replace inline SHA pins and version comments in workflows with full\n  semver tags; renovate automatically keeps onboarded workflows on tags\n  and regenerates actions.lock via gh-actions-lock on action updates\n- Add an actions-lock CI job running gh actions-lock --verify so manual\n  uses: edits cannot drift from the lockfile",
+      "author_type": "User",
+      "parents": [
+        "98fdc462bbd7292b4810d31cc9ccfd448f49da9f"
+      ]
+    },
+    {
+      "sha": "ead81a5d2d63caa626a887f39c4d4c7f4718a24e",
+      "url": "https://github.com/carson-networks/budget/commit/ead81a5d2d63caa626a887f39c4d4c7f4718a24e",
+      "date": "2026-12-27T18:25:02Z",
+      "message": "Replace setup-node and pnpm/action-setup with pnpm/setup\n\npnpm/setup reads devEngines.runtime and packageManager/devEngines.packageManager\nfrom package.json directly, so CI and proto jobs no longer duplicate the Node\nor pnpm versions in YAML or maintain a separate bootstrap Node on PATH.",
+      "author_type": "User",
+      "parents": [
+        "61e6abcd19bab1d6666a2d438f4c1037b2faa987"
+      ]
+    },
+    {
+      "sha": "0dc3d12216411300d64fba277cd4bebec1622f66",
+      "url": "https://github.com/carson-networks/budget/commit/0dc3d12216411300d64fba277cd4bebec1622f66",
+      "date": "2026-12-27T18:36:17Z",
+      "message": "Copy pnpm binary from official pnpm image in Dockerfile\n\nReplace npm global install (and its node -p version parsing and allow-scripts\nflag) with the documented COPY --from=ghcr.io/pnpm/pnpm:12 approach.",
+      "author_type": "User",
+      "parents": [
+        "ead81a5d2d63caa626a887f39c4d4c7f4718a24e"
+      ]
+    },
+    {
+      "sha": "208a3111eed7251d8040ee0d8ac927d377be9bf9",
+      "url": "https://github.com/carson-networks/budget/commit/208a3111eed7251d8040ee0d8ac927d377be9bf9",
+      "date": "2026-12-27T18:38:35Z",
+      "message": "Use Corepack to provide pnpm in Dockerfile\n\nInstall Corepack via npm (Node 25+ no longer bundles it) and enable its\npnpm shim; disable download prompts in non-interactive builds. Also avoids\nthe cross-platform COPY mismatch from copying the pnpm binary image.",
+      "author_type": "User",
+      "parents": [
+        "0dc3d12216411300d64fba277cd4bebec1622f66"
+      ]
+    },
+    {
+      "sha": "2331ccbeb7fd9814f94734518559029b66f5044b",
+      "url": "https://github.com/carson-networks/budget/commit/2331ccbeb7fd9814f94734518559029b66f5044b",
+      "date": "2026-12-27T18:57:21Z",
+      "message": "Simplify Corepack install line in Dockerfile",
+      "author_type": "User",
+      "parents": [
+        "208a3111eed7251d8040ee0d8ac927d377be9bf9"
+      ]
+    }
+  ],
+  "other_paths": [
+    "Dockerfile",
+    "package.json",
+    "pnpm-lock.yaml",
+    "renovate.json"
+  ]
+}

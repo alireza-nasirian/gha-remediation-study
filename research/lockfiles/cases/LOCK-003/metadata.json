@@ -1,0 +1,87 @@
+{
+  "repository": "dotnet/BenchmarkDotNet",
+  "C0": {
+    "sha": "57e1bc2cba866a8d8f5672f6dc12fcde14f224a7",
+    "url": "https://github.com/dotnet/BenchmarkDotNet/commit/57e1bc2cba866a8d8f5672f6dc12fcde14f224a7",
+    "date": "2026-11-11T22:54:34Z",
+    "message": "chore: add custom testcollection orderer (#3324)",
+    "author_type": "User",
+    "parents": [
+      "56d202af8ecb52f051d05a94b34cd9019c99ed85"
+    ]
+  },
+  "C1": {
+    "sha": "95f89955d3c91478d4c0f233b79ce7f34f34c213",
+    "url": "https://github.com/dotnet/BenchmarkDotNet/commit/95f89955d3c91478d4c0f233b79ce7f34f34c213",
+    "date": "2026-11-11T22:56:57Z",
+    "message": "chore: run command `gh actions-lock --migrate-local-actions` (#3325)",
+    "author_type": "User",
+    "parents": [
+      "57e1bc2cba866a8d8f5672f6dc12fcde14f224a7"
+    ]
+  },
+  "pr": {
+    "url": "https://github.com/dotnet/BenchmarkDotNet/pull/3325",
+    "base": "56d202af8ecb52f051d05a94b34cd9019c99ed85",
+    "head": "c01a1cc02a16e189a05f9cd85311fc53efcaf8b4",
+    "merged": "2026-11-11T22:56:57Z",
+    "merge": "95f89955d3c91478d4c0f233b79ce7f34f34c213",
+    "type": "User",
+    "login": "filzrev",
+    "body": "This PR update existing GitHub Actions workflows to use lock file instead of hash pinning.\n\nhttps://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available\n\n### Command to migrate existing workflow\n> gh actions-lock --migrate-local-actions\n",
+    "title": "chore: Migrate existing GitHub Actions to use lockfiles"
+  },
+  "changed": [
+    ".github/workflows/actions.lock",
+    ".github/workflows/generate-changelog.yaml",
+    ".github/workflows/generate-coverage-report.yaml",
+    ".github/workflows/generate-gh-pages.yaml",
+    ".github/workflows/next-minor-version.yaml",
+    ".github/workflows/publish-nightly.yaml",
+    ".github/workflows/publish-preview.yaml",
+    ".github/workflows/release.yaml",
+    ".github/workflows/run-tests-selected.yaml",
+    ".github/workflows/run-tests.yaml"
+  ],
+  "blobs": [
+    {
+      ".github/workflows/generate-changelog.yaml": "027583b591709763624bcaa897a724a704a16e3c",
+      ".github/workflows/generate-coverage-report.yaml": "9656efd86e7d812e7e920b42be224f222f623a03",
+      ".github/workflows/generate-gh-pages.yaml": "1443f6cb6c0ba5e61a30ca0211d71e40498f83be",
+      ".github/workflows/next-minor-version.yaml": "94c69d5f39ead146c77e914666118021ebc49dba",
+      ".github/workflows/publish-nightly.yaml": "ed7fe4a0c97e5ed796dd48375ff0344b30b2ec57",
+      ".github/workflows/publish-preview.yaml": "b4a42252111369fe17c424fc3583e8f84974e1a1",
+      ".github/workflows/release.yaml": "12d144c78dd93c59d9533027c843050376335643",
+      ".github/workflows/run-tests-selected.yaml": "0f386689875abd7aa613b2f3679ff41249a77d35",
+      ".github/workflows/run-tests.yaml": "ed114a0666ca177384ce433b1f61f6f19a9e6720"
+    },
+    {
+      ".github/workflows/actions.lock": "0c4f33abdc2c8e18f8313613e1ab6666a0ecf5bf",
+      ".github/workflows/generate-changelog.yaml": "ee0e3439fed5653f831b41e455c999b9975d02c0",
+      ".github/workflows/generate-coverage-report.yaml": "85c072dba257bc5f998f4d2d6d864cdb8673c0b8",
+      ".github/workflows/generate-gh-pages.yaml": "0ca35287f80a04e5d4bc100521a1ed6e32d51d52",
+      ".github/workflows/next-minor-version.yaml": "85ebc668e6641aa07d8d0537c4af0f6394fd3a60",
+      ".github/workflows/publish-nightly.yaml": "7100c3eb2ed4ed53f2ffa867dbe120ef542a06b9",
+      ".github/workflows/publish-preview.yaml": "b29b19f5897d6715c5d9de4bef1ab10bf8245594",
+      ".github/workflows/release.yaml": "e86eaa345fe47f2bfea7a02fc6faadbd7f8d9f8b",
+      ".github/workflows/run-tests-selected.yaml": "8ab626e6f983e6483b70f5097b39b7f01ffb42b9",
+      ".github/workflows/run-tests.yaml": "9b4f26d92401d21eb845a7bd73b0aa44c5c1f103"
+    }
+  ],
+  "comments": [],
+  "pr_commits": [
+    {
+      "sha": "c01a1cc02a16e189a05f9cd85311fc53efcaf8b4",
+      "url": "https://github.com/dotnet/BenchmarkDotNet/commit/c01a1cc02a16e189a05f9cd85311fc53efcaf8b4",
+      "date": "2026-11-11T09:42:51Z",
+      "message": "chore: run command `gh actions-lock --migrate-local-actions`",
+      "author_type": "User",
+      "parents": [
+        "87ffea0e14ca3e23ad0436f50d0c277593183696"
+      ]
+    }
+  ],
+  "other_paths": [
+    ".github/actions/report-failed-tests/action.yaml"
+  ]
+}

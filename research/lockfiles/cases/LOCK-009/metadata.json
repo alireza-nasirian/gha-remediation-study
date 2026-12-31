@@ -1,0 +1,148 @@
+{
+  "repository": "qishibo/AnotherRedisDesktopManager",
+  "C0": {
+    "sha": "2763e4c94c25d022654bbf64506e555dd7d93a1f",
+    "url": "https://github.com/qishibo/AnotherRedisDesktopManager/commit/2763e4c94c25d022654bbf64506e555dd7d93a1f",
+    "date": "2026-12-30T11:26:40Z",
+    "message": "update protobufjs to 6.11.6",
+    "author_type": "User",
+    "parents": [
+      "b77b3e2cb57eed6cb807d3ebd4699eba0fffb782"
+    ]
+  },
+  "C1": {
+    "sha": "52ab9564623f3aaaaebadebf5715bdb1ac5dd747",
+    "url": "https://github.com/qishibo/AnotherRedisDesktopManager/commit/52ab9564623f3aaaaebadebf5715bdb1ac5dd747",
+    "date": "2026-12-30T13:18:18Z",
+    "message": "Pr #1440 (#1445)\n\n* Run the release and package builds with a read-only token\n\nThe release builds (Linux, Windows, macOS), the snap and appx builds\nand the WinGet publish job declared no permissions, so each got the\nrepository's default GITHUB_TOKEN, which can push to the repository,\nedit releases and write packages. None of them uses it for that:\nelectron-builder uploads with the GH_TOKEN secret, notarization and\nsigning use the Apple secrets, snapcraft uses its store credentials\nand winget-releaser opens its winget-pkgs pull request with\nWINGET_TOKEN. The job token is only used to read the repository and\nthe release.\n\nSet contents: read on each of these workflows so a compromised build\nstep or action cannot reuse the job token to write here, and stop\nactions/checkout from storing that token in .git/config, since no\nlater step runs a git network command. gen_sponsors keeps its\ncontents: write, it pushes the README update.\n\n* Record the workflow actions in actions.lock\n\nThe release jobs run third-party actions next to the signing, store\nand publish secrets: apple-actions/import-codesign-certs receives the\nApple certificate, winget-releaser runs with WINGET_TOKEN and was\ntaken from the head of its main branch, and the sponsors job hands a\nPAT to the JamesIves actions. A tag or a branch that moves on one of\nthose repositories would run new code with those secrets at the next\nrelease.\n\nactions.lock is GitHub's workflow dependency lockfile, generated with\nthe gh actions-lock extension (gh extension install\ngithub/gh-actions-lock, then gh actions-lock at the repository root).\nIt records the commit each action resolves to, including the actions\nthey call in turn, such as cargo-binstall inside winget-releaser. The\nlock run narrowed each version tag to the exact release it locked.\nwinget-releaser moves from main to its v2 release tag, which points\nat the same commit today, so the workflow follows a release rather\nthan a branch.\n\n* Note how to update actions.lock in the Dev Build section\n\nGitHub expects every action a locked workflow uses to be listed in\nactions.lock, and no update bot here regenerates it. Say next to the\nbuild steps how to install the extension and rerun it after a workflow\nchange. The same English paragraph goes into both READMEs, whose Dev\nBuild sections match.\n\n* update actions lock\n\n* modify readme\n\n* modify build_mac permissions\n\n---------\n\nCo-authored-by: Thibaud-Vdb <thibaud@getplumber.io>",
+    "author_type": "User",
+    "parents": [
+      "2763e4c94c25d022654bbf64506e555dd7d93a1f"
+    ]
+  },
+  "pr": {
+    "url": "https://github.com/qishibo/AnotherRedisDesktopManager/pull/1445",
+    "base": "2763e4c94c25d022654bbf64506e555dd7d93a1f",
+    "head": "9f25b002600cd3793ab4baad38e6d85d1a1f1c8a",
+    "merged": "2026-12-30T13:18:19Z",
+    "merge": "52ab9564623f3aaaaebadebf5715bdb1ac5dd747",
+    "type": "User",
+    "login": "qishibo",
+    "body": null,
+    "title": "Pr #1440"
+  },
+  "changed": [
+    ".github/workflows/actions.lock",
+    ".github/workflows/build_appx.yaml",
+    ".github/workflows/build_linux.yml",
+    ".github/workflows/build_mac.yml",
+    ".github/workflows/build_snap.yml",
+    ".github/workflows/build_windows.yml",
+    ".github/workflows/gen_sponsors.yaml",
+    ".github/workflows/publish_winget.yml",
+    ".github/workflows/test.yml"
+  ],
+  "blobs": [
+    {
+      ".github/workflows/build_appx.yaml": "5d1514e6ff2f614c0a03206c36feb926c07fcfb7",
+      ".github/workflows/build_linux.yml": "dca8f229aaeb9c2f0a8c5e0c9461bca196d81c1e",
+      ".github/workflows/build_mac.yml": "795ab8497a7273a7c792e219e05f9fcb4898dfaf",
+      ".github/workflows/build_snap.yml": "e0e66799ded876676ab27fb6839a76d7cfc131f4",
+      ".github/workflows/build_windows.yml": "6457a5d07048c5c2cae02d2f666bf94f81ecbdd8",
+      ".github/workflows/gen_sponsors.yaml": "2dcac36c0df8416b91473974ca925d81f5274ab4",
+      ".github/workflows/publish_winget.yml": "c4d9048dd8c6c6706d794a2062ab563c15f4b280",
+      ".github/workflows/test.yml": "8895c995897ae0bc95c06e5f58995e7e6110748b"
+    },
+    {
+      ".github/workflows/actions.lock": "8d1140b70ceefd940bd03cfc96f42c49d5d7d9f1",
+      ".github/workflows/build_appx.yaml": "360a4293a346dbf71ceefb893a07700cd743f1bf",
+      ".github/workflows/build_linux.yml": "91561598cb7d40b952e7c0278434b812b1db3c98",
+      ".github/workflows/build_mac.yml": "de0da19b50db6a94203a579689977f2e3f194888",
+      ".github/workflows/build_snap.yml": "50cb95c31f0bc8bf007ebbd30ec0453bd763a5a9",
+      ".github/workflows/build_windows.yml": "045b453fc5047b9e88fbb60063ce67ecd563364a",
+      ".github/workflows/gen_sponsors.yaml": "f11537af2e56ec67983d4ec1058438722ffe077e",
+      ".github/workflows/publish_winget.yml": "f4a9651ad7ed9abc6be7f039904a3be0e269d6c5",
+      ".github/workflows/test.yml": "71be8f86b3aed5d7212299387a83c517f35dc99c"
+    }
+  ],
+  "comments": [
+    [
+      "https://github.com/qishibo/AnotherRedisDesktopManager/pull/1445#issuecomment-8221225930",
+      "<!-- greptile_summary -->\n\n<h2>Confidence Score: 5/5<a href=\"https://app.greptile.com/api/retrigger?[parameters omitted]\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?[parameters omitted]\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?[parameters omitted]\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?[parameters omitted]\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?[parameters omitted]\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?[parameters omitted]\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?[parameters omitted]\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?[parameters omitted]\" align=\"right\"></picture></a><br clear=\"all\"></h2>\n\n**[Medium impact]** The reviewed changes appear safe to merge.\n\n<h3>Summary</h3>\n\nThis PR updates GitHub Actions references and narrows build and publishing token permissions.\n- Workflow actions use specific versions, with their commits recorded in a lock file.\n- Package and WinGet jobs limit the repository token and stop saving checkout credentials.\n\n<!-- greptile_confidence_score:5 -->\n\n<sub>Reviews (1) \u00b7 Last reviewed commit: [\"update actions lock\"](https://github.com/qishibo/anotherredisdesktopmanager/commit/c170ed24e3d33fc1e6622e8e144ac1fe68a361be) \u00b7 [Reviewed by Greptile v5](https://www.greptile.com/?[parameters omitted])</sub>"
+    ]
+  ],
+  "pr_commits": [
+    {
+      "sha": "e96a4847bd31080cb0ea6bb73fcae99f247edfad",
+      "url": "https://github.com/qishibo/AnotherRedisDesktopManager/commit/e96a4847bd31080cb0ea6bb73fcae99f247edfad",
+      "date": "2026-12-16T09:48:16Z",
+      "message": "Run the release and package builds with a read-only token\n\nThe release builds (Linux, Windows, macOS), the snap and appx builds\nand the WinGet publish job declared no permissions, so each got the\nrepository's default GITHUB_TOKEN, which can push to the repository,\nedit releases and write packages. None of them uses it for that:\nelectron-builder uploads with the GH_TOKEN secret, notarization and\nsigning use the Apple secrets, snapcraft uses its store credentials\nand winget-releaser opens its winget-pkgs pull request with\nWINGET_TOKEN. The job token is only used to read the repository and\nthe release.\n\nSet contents: read on each of these workflows so a compromised build\nstep or action cannot reuse the job token to write here, and stop\nactions/checkout from storing that token in .git/config, since no\nlater step runs a git network command. gen_sponsors keeps its\ncontents: write, it pushes the README update.",
+      "author_type": "User",
+      "parents": [
+        "5af7c6216ee70e5e43096b13f4a7aa04ea6841ae"
+      ]
+    },
+    {
+      "sha": "599816ef24584ce9ac47d432c8457dbf6c952d05",
+      "url": "https://github.com/qishibo/AnotherRedisDesktopManager/commit/599816ef24584ce9ac47d432c8457dbf6c952d05",
+      "date": "2026-12-16T09:49:59Z",
+      "message": "Record the workflow actions in actions.lock\n\nThe release jobs run third-party actions next to the signing, store\nand publish secrets: apple-actions/import-codesign-certs receives the\nApple certificate, winget-releaser runs with WINGET_TOKEN and was\ntaken from the head of its main branch, and the sponsors job hands a\nPAT to the JamesIves actions. A tag or a branch that moves on one of\nthose repositories would run new code with those secrets at the next\nrelease.\n\nactions.lock is GitHub's workflow dependency lockfile, generated with\nthe gh actions-lock extension (gh extension install\ngithub/gh-actions-lock, then gh actions-lock at the repository root).\nIt records the commit each action resolves to, including the actions\nthey call in turn, such as cargo-binstall inside winget-releaser. The\nlock run narrowed each version tag to the exact release it locked.\nwinget-releaser moves from main to its v2 release tag, which points\nat the same commit today, so the workflow follows a release rather\nthan a branch.",
+      "author_type": "User",
+      "parents": [
+        "e96a4847bd31080cb0ea6bb73fcae99f247edfad"
+      ]
+    },
+    {
+      "sha": "73cbf46047945de903a8f4694a6d7d355937ddf8",
+      "url": "https://github.com/qishibo/AnotherRedisDesktopManager/commit/73cbf46047945de903a8f4694a6d7d355937ddf8",
+      "date": "2026-12-16T09:51:20Z",
+      "message": "Note how to update actions.lock in the Dev Build section\n\nGitHub expects every action a locked workflow uses to be listed in\nactions.lock, and no update bot here regenerates it. Say next to the\nbuild steps how to install the extension and rerun it after a workflow\nchange. The same English paragraph goes into both READMEs, whose Dev\nBuild sections match.",
+      "author_type": "User",
+      "parents": [
+        "599816ef24584ce9ac47d432c8457dbf6c952d05"
+      ]
+    },
+    {
+      "sha": "464f9a03ea6d522d2eab9f9e3be196a07ca260c7",
+      "url": "https://github.com/qishibo/AnotherRedisDesktopManager/commit/464f9a03ea6d522d2eab9f9e3be196a07ca260c7",
+      "date": "2026-12-30T11:53:28Z",
+      "message": "Merge branch 'master' into release-workflows-read-token",
+      "author_type": "User",
+      "parents": [
+        "73cbf46047945de903a8f4694a6d7d355937ddf8",
+        "2763e4c94c25d022654bbf64506e555dd7d93a1f"
+      ]
+    },
+    {
+      "sha": "c170ed24e3d33fc1e6622e8e144ac1fe68a361be",
+      "url": "https://github.com/qishibo/AnotherRedisDesktopManager/commit/c170ed24e3d33fc1e6622e8e144ac1fe68a361be",
+      "date": "2026-12-30T12:39:48Z",
+      "message": "update actions lock",
+      "author_type": "User",
+      "parents": [
+        "464f9a03ea6d522d2eab9f9e3be196a07ca260c7"
+      ]
+    },
+    {
+      "sha": "184e2351e0fcd6daafd1dfb31216186969e46c45",
+      "url": "https://github.com/qishibo/AnotherRedisDesktopManager/commit/184e2351e0fcd6daafd1dfb31216186969e46c45",
+      "date": "2026-12-30T12:44:09Z",
+      "message": "modify readme",
+      "author_type": "User",
+      "parents": [
+        "c170ed24e3d33fc1e6622e8e144ac1fe68a361be"
+      ]
+    },
+    {
+      "sha": "9f25b002600cd3793ab4baad38e6d85d1a1f1c8a",
+      "url": "https://github.com/qishibo/AnotherRedisDesktopManager/commit/9f25b002600cd3793ab4baad38e6d85d1a1f1c8a",
+      "date": "2026-12-30T13:14:01Z",
+      "message": "modify build_mac permissions",
+      "author_type": "User",
+      "parents": [
+        "184e2351e0fcd6daafd1dfb31216186969e46c45"
+      ]
+    }
+  ],
+  "other_paths": []
+}

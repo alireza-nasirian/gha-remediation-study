@@ -1,0 +1,66 @@
+name: Coverage badge
+
+on:
+  push:
+    branches:
+      - main
+    # The badge commit only touches README.md; ignoring it here stops this
+    # workflow retriggering itself. This replaces the old "[skip ci]" marker,
+    # which also suppressed publish.yml when a release tag landed on the badge
+    # commit.
+    paths-ignore:
+      - README.md
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  coverage:
+    name: Update coverage badge
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      # Credentials stay persisted on purpose: git-auto-commit-action pushes the
+      # badge commit with the checkout token.
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: true # zizmor: ignore[artipacked]
+
+      - name: Set up Go
+        uses: actions/setup-go@v7.0.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Run tests with coverage
+        run: go test -coverprofile=coverage.out ./internal/...
+
+      - name: Exclude non-testable infrastructure packages
+        # The badge should reflect unit-testable application logic. These packages
+        # are generated code (db: sqlc) or thin IO/glue (db connection, cron
+        # scheduler) whose behaviour is exercised only via integration, not units.
+        run: |
+          grep -vE '/internal/(db|cron)/' coverage.out > coverage.filtered.out
+          mv coverage.filtered.out coverage.out
+
+      - name: Update coverage badge in README
+        run: |
+          TOTAL=$(go tool cover -func=coverage.out | grep "^total:" | awk '{print $3}')
+          PCT=${TOTAL/\%/}
+          if awk "BEGIN {exit !($PCT >= 80)}"; then COLOR=brightgreen
+          elif awk "BEGIN {exit !($PCT >= 60)}"; then COLOR=yellow
+          elif awk "BEGIN {exit !($PCT >= 40)}"; then COLOR=orange
+          else COLOR=red
+          fi
+          ENCODED="${TOTAL/\%/%25}"
+          sed -i "s|!\[Coverage\](https://img\.shields\.io/badge/Coverage-[^)]*)|![Coverage](https://img.shields.io/badge/Coverage-${ENCODED}-${COLOR})|" README.md
+
+      - name: Commit badge if changed
+        uses: stefanzweifel/git-auto-commit-action@v7.2.1
+        with:
+          commit_message: "📊 chore: update coverage badge"
+          file_pattern: README.md
+          commit_author: "Patrick Drechsler <patrick@pdrechsler.de>"

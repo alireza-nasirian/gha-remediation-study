@@ -1,0 +1,22 @@
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        required: false
+        description: 'Next version (NOTE: Switch the branch to "release"!)'
+        type: choice
+        default: minor
+        options:
+          - patch
+          - minor
+          - major
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/release'
+    steps:
+      - uses: reearth/actions/release@abd27da2cedc9981fa918b5b4dd94ff939cc212f
+        with:
+          version: ${{ inputs.version }}

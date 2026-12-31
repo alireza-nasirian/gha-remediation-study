@@ -1,0 +1,16 @@
+case,repository,branch,description,first
+LOCK-002,carson-networks/budget,master,,61e6abcd19bab1d6666a2d438f4c1037b2faa987
+LOCK-003,dotnet/BenchmarkDotNet,master,Powerful .NET library for benchmarking,95f89955d3c91478d4c0f233b79ce7f34f34c213
+LOCK-004,square/leakcanary,main,A memory leak detection library for Android.,a8afb647c6b5b41667aa18c53dd4fcfe850bfa7e
+LOCK-005,rizsotto/Bear,master,Generate compile_commands.json for any C or C++ build,d12cb894724d50e703db520e58c820a95135f45b
+LOCK-006,LibChecker/LibChecker,master,An app to view libraries used in apps in your device.,20e97a5b4869641e3a6ebd494a9de1fc4df8b68e
+LOCK-007,tsuru/tsuru,main,Open source and extensible Platform as a Service (PaaS).,779ca9a210571ed219c3295e02944b494d774dbf
+LOCK-008,reearth/scaffold,main,,da49893b9526a441ccdfdba67f34e0c962c11099
+LOCK-009,qishibo/AnotherRedisDesktopManager,master,"🚀🚀🚀A faster, better and more stable Redis desktop manager [GUI client], compatible with Linux, Windows, Mac.",52ab9564623f3aaaaebadebf5715bdb1ac5dd747
+LOCK-010,scottbrown/scruffy,main,CLI app that cleans Cloudflare IP access rules,4d9093180c0cf3c0bfd523fd29407523a92329d0
+LOCK-011,iijlab/ssoview,main,,0b7880f41204b20bcae10671c53dd9a04f53262e
+LOCK-012,Shougo/dein.vim,master,:zap: Dark powered Vim/Neovim plugin manager,22a5f9654ae883e939a880fda45c24c538e648d4
+LOCK-013,home-assistant/apps,master,:toolbox: The official Apps repository for Home Assistant,4774abce853a683a1a356b7b3cb9ba7ffbabe8ad
+LOCK-014,draptik/MediPlan,main,Personal medication reorder reminder app,c066484f13d872a691434249737e13e1f53b1d33
+LOCK-015,tarumzu/dotfiles,main,,c9f063e8f880b1d12fa69cdd6fe80773ff5e028f
+LOCK-016,jluszcz/AdventOfCode-rs,main,Rust utilities for Advent of Code,1aa147d4e45b60a7bef4960890c2c0e0c2cd5920

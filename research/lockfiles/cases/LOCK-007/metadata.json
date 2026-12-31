@@ -1,0 +1,155 @@
+{
+  "repository": "tsuru/tsuru",
+  "C0": {
+    "sha": "c0dcb144147b98953cf3c3f0af51aca651c9eb35",
+    "url": "https://github.com/tsuru/tsuru/commit/c0dcb144147b98953cf3c3f0af51aca651c9eb35",
+    "date": "2026-11-10T18:48:48Z",
+    "message": "fix(deps): resolve govulncheck findings (#2937)\n\nBump Go to 1.26.10 (stdlib GO-2026-6599/6600/6603/6605/6607/6608/6610/6611/6612/6613/6617/6809),\ngolang.org/x/net to v0.62.0 and keda to v2.21.0 (GO-2026-6776), plus\nklauspost/compress to v1.20.2 which surfaced after the keda bump.\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+    "author_type": "User",
+    "parents": [
+      "b7bd2c313bafef86b7286ed01ec8c5dfaa318073"
+    ]
+  },
+  "C1": {
+    "sha": "779ca9a210571ed219c3295e02944b494d774dbf",
+    "url": "https://github.com/tsuru/tsuru/commit/779ca9a210571ed219c3295e02944b494d774dbf",
+    "date": "2026-11-10T23:13:06Z",
+    "message": "ci: lock workflow dependencies with actions.lock and restrict token permissions (#2934)\n\n* ci: pin third-party actions to commit SHAs and restrict token permissions\n\n* ci: lock workflow dependencies with actions.lock\n\nSigned-off-by: Lucas Barros <lucasbarros.kam@gmail.com>\n\n* chore(ci): run integration tests against 1.35\n\n* fix(deps): resolve govulncheck findings (#2937)\n\nBump Go to 1.26.10 (stdlib GO-2026-6599/6600/6603/6605/6607/6608/6610/6611/6612/6613/6617/6809),\ngolang.org/x/net to v0.62.0 and keda to v2.21.0 (GO-2026-6776), plus\nklauspost/compress to v1.20.2 which surfaced after the keda bump.\n\nCo-authored-by: Claude <noreply@anthropic.com>\n\n* ci: actions-lock verify before running actions\n\n* chore(ci): install actions lock extension and verify actions lockfile\n\n* chore: run actions lock verify as part of ci\n\n* ref: yamlfmt\n\n---------\n\nSigned-off-by: Lucas Barros <lucasbarros.kam@gmail.com>\nCo-authored-by: ravilock <ravi.me.professional@hotmail.com>\nCo-authored-by: Wilson J\u00fanior <691587+wpjunior@users.noreply.github.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Raylok <48925043+ravilock@users.noreply.github.com>",
+    "author_type": "User",
+    "parents": [
+      "c0dcb144147b98953cf3c3f0af51aca651c9eb35"
+    ]
+  },
+  "pr": {
+    "url": "https://github.com/tsuru/tsuru/pull/2934",
+    "base": "c0dcb144147b98953cf3c3f0af51aca651c9eb35",
+    "head": "3511edb256c9a79d2552e514fd0c75391b8cd623",
+    "merged": "2026-11-10T23:13:07Z",
+    "merge": "779ca9a210571ed219c3295e02944b494d774dbf",
+    "type": "User",
+    "login": "lbarrosby",
+    "body": "## Why\nThird-party actions are referenced by mutable tags (and `setup-minikube` by `@master`), so the code that runs in CI can change without a commit here, and goreleaser installs whatever `latest` is at release time. The workflow token also gets the repository default permissions on every job.\n\n## What\n- Lock every action used in the workflows with a [workflow lockfile](https://docs.github.com/actions/concepts/security/workflow-dependency-lockfiles) (`.github/workflows/actions.lock`), generated with `gh actions-lock`. It covers 15 actions across `ci.yaml` and `issues.yaml`. `uses:` refs now name full version tags (e.g. `actions/checkout@v4` \u2192 `v4.4.0`); each one resolves to the same commit as the ref it replaces, so no versions change.\n- Set `permissions: contents: read` for `ci.yaml`, with `contents: write` only on `publish-release`.\n- Pin goreleaser to v2.18.2, the version that published v1.33.0.\n\nTo update an action later, change the `uses:` line and rerun `gh actions-lock`.\n\nAlso adds my entry to `CONTRIBUTORS`. Checked with `gh actions-lock --verify` (valid; only warnings for container images not pinned by digest, which the lockfile does not cover), `actionlint` (no new findings) and `make yamllint`.\n",
+    "title": "ci: lock workflow dependencies with actions.lock and restrict token permissions"
+  },
+  "changed": [
+    ".github/workflows/actions.lock",
+    ".github/workflows/ci.yaml"
+  ],
+  "blobs": [
+    {
+      ".github/workflows/ci.yaml": "0bfffa7ed5151e937da471f2a82c5e921b4944c5",
+      ".github/workflows/issues.yaml": "9ba646d5b5eac0b010de3bd18a0f626fbb3692f4"
+    },
+    {
+      ".github/workflows/actions.lock": "9b1253cb7834d50c50a56b632f7d036cc907e6c2",
+      ".github/workflows/ci.yaml": "03f4a4a52b71a82e3ffa182b84481a0379e5de3a",
+      ".github/workflows/issues.yaml": "9ba646d5b5eac0b010de3bd18a0f626fbb3692f4"
+    }
+  ],
+  "comments": [
+    [
+      "https://github.com/tsuru/tsuru/pull/2934#issuecomment-6714369937",
+      "@lbarrosby I was reading a recent article from GitHub https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/\r\n\r\nPTAL\r\n\r\n"
+    ],
+    [
+      "https://github.com/tsuru/tsuru/pull/2934#issuecomment-6714495426",
+      "Thanks for the pointer, lockfiles are a much cleaner fit here. I switched the PR to an actions.lock generated with gh actions-lock, reverted the inline SHAs to full version tags (same commits as before, so no version changes), and kept the permissions changes."
+    ]
+  ],
+  "pr_commits": [
+    {
+      "sha": "c6c4d02487488be8d378150666c0af9b322551ee",
+      "url": "https://github.com/tsuru/tsuru/commit/c6c4d02487488be8d378150666c0af9b322551ee",
+      "date": "2026-11-05T00:38:47Z",
+      "message": "ci: pin third-party actions to commit SHAs and restrict token permissions",
+      "author_type": "User",
+      "parents": [
+        "d23ece2acf062515e253dc2a9a0a2952539eaac1"
+      ]
+    },
+    {
+      "sha": "778853ec7126f589662a2094890b6dcd8d844e06",
+      "url": "https://github.com/tsuru/tsuru/commit/778853ec7126f589662a2094890b6dcd8d844e06",
+      "date": "2026-11-07T23:28:46Z",
+      "message": "ci: lock workflow dependencies with actions.lock\n\nSigned-off-by: Lucas Barros <lucasbarros.kam@gmail.com>",
+      "author_type": "User",
+      "parents": [
+        "c6c4d02487488be8d378150666c0af9b322551ee"
+      ]
+    },
+    {
+      "sha": "a2cc4b4eb75b13eac5dc855fda7d0b7fe05b8220",
+      "url": "https://github.com/tsuru/tsuru/commit/a2cc4b4eb75b13eac5dc855fda7d0b7fe05b8220",
+      "date": "2026-11-10T21:53:16Z",
+      "message": "chore(ci): run integration tests against 1.35",
+      "author_type": "User",
+      "parents": [
+        "778853ec7126f589662a2094890b6dcd8d844e06"
+      ]
+    },
+    {
+      "sha": "a3aa27d52298c0b9557c2b242bc65873a2c56227",
+      "url": "https://github.com/tsuru/tsuru/commit/a3aa27d52298c0b9557c2b242bc65873a2c56227",
+      "date": "2026-11-10T21:55:06Z",
+      "message": "fix(deps): resolve govulncheck findings (#2937)\n\nBump Go to 1.26.10 (stdlib GO-2026-6599/6600/6603/6605/6607/6608/6610/6611/6612/6613/6617/6809),\ngolang.org/x/net to v0.62.0 and keda to v2.21.0 (GO-2026-6776), plus\nklauspost/compress to v1.20.2 which surfaced after the keda bump.\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+      "author_type": "User",
+      "parents": [
+        "a2cc4b4eb75b13eac5dc855fda7d0b7fe05b8220"
+      ]
+    },
+    {
+      "sha": "f560735ab9f6b9beb5c260d132a3711466959858",
+      "url": "https://github.com/tsuru/tsuru/commit/f560735ab9f6b9beb5c260d132a3711466959858",
+      "date": "2026-11-10T21:58:15Z",
+      "message": "Merge branch 'main' into ci/pin-actions",
+      "author_type": "User",
+      "parents": [
+        "a3aa27d52298c0b9557c2b242bc65873a2c56227",
+        "c0dcb144147b98953cf3c3f0af51aca651c9eb35"
+      ]
+    },
+    {
+      "sha": "5e725ff51c117029210d5ce9da9b9f5c9a6c2634",
+      "url": "https://github.com/tsuru/tsuru/commit/5e725ff51c117029210d5ce9da9b9f5c9a6c2634",
+      "date": "2026-11-10T22:10:20Z",
+      "message": "ci: actions-lock verify before running actions",
+      "author_type": "User",
+      "parents": [
+        "f560735ab9f6b9beb5c260d132a3711466959858"
+      ]
+    },
+    {
+      "sha": "daf1a936b8d68a686eb84b2009bf0868458f7ff4",
+      "url": "https://github.com/tsuru/tsuru/commit/daf1a936b8d68a686eb84b2009bf0868458f7ff4",
+      "date": "2026-11-10T22:14:08Z",
+      "message": "chore(ci): install actions lock extension and verify actions lockfile",
+      "author_type": "User",
+      "parents": [
+        "5e725ff51c117029210d5ce9da9b9f5c9a6c2634"
+      ]
+    },
+    {
+      "sha": "fae086adacca8c6a6b411f6bfb3fe0aea6ce4ac6",
+      "url": "https://github.com/tsuru/tsuru/commit/fae086adacca8c6a6b411f6bfb3fe0aea6ce4ac6",
+      "date": "2026-11-10T22:20:27Z",
+      "message": "chore: run actions lock verify as part of ci",
+      "author_type": "User",
+      "parents": [
+        "daf1a936b8d68a686eb84b2009bf0868458f7ff4"
+      ]
+    },
+    {
+      "sha": "3511edb256c9a79d2552e514fd0c75391b8cd623",
+      "url": "https://github.com/tsuru/tsuru/commit/3511edb256c9a79d2552e514fd0c75391b8cd623",
+      "date": "2026-11-10T22:24:11Z",
+      "message": "ref: yamlfmt",
+      "author_type": "User",
+      "parents": [
+        "fae086adacca8c6a6b411f6bfb3fe0aea6ce4ac6"
+      ]
+    }
+  ],
+  "other_paths": [
+    "CONTRIBUTORS"
+  ]
+}

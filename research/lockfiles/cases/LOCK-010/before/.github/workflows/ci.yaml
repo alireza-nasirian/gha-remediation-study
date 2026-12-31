@@ -1,0 +1,20 @@
+---
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: checkout the code
+        uses: actions/checkout@v7
+      - name: install go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Install Task
+        uses: arduino/setup-task@v3
+        with:
+          repo-token: "${{ secrets.GITHUB_TOKEN }}"
+      - name: build a local artifact (also runs tests)
+        run: task build

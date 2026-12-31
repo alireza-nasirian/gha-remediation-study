@@ -1,0 +1,130 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-rc.[0-9]+'
+  # Manual re-run (e.g. after a tag push was dropped). Select the vX.Y.Z (or
+  # vX.Y.Z-rc.N) tag in the "Use workflow from" dropdown; the guard step below
+  # rejects branch refs so github.ref_name remains the tag for the metadata
+  # and release steps.
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  publish:
+    name: Build and push image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+      pull-requests: read
+
+    steps:
+      - name: Require a tag ref
+        if: github.ref_type != 'tag'
+        run: |
+          echo "::error::Publish must run against a tag. Re-run via the Actions tab with a vX.Y.Z (or vX.Y.Z-rc.N) tag selected in the 'Use workflow from' dropdown."
+          exit 1
+
+      # A final release's notes must cover everything since the previous final
+      # release, so git-cliff ignores RC tags for it; otherwise v1.6.0 would only
+      # list the commits made after v1.6.0-rc.N.
+      - name: Detect prerelease
+        id: prerelease
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [[ "$REF_NAME" == *-rc.* ]]; then
+            echo "flag=--prerelease" >> "$GITHUB_OUTPUT"
+            echo "cliff_args=" >> "$GITHUB_OUTPUT"
+          else
+            echo "flag=" >> "$GITHUB_OUTPUT"
+            echo "cliff_args=--tag-pattern '^v[0-9]+\.[0-9]+\.[0-9]+\$'" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4.4.1
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v6.2.0
+        with:
+          images: ghcr.io/draptik/mediplan
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+
+      # Build into the local Docker daemon first so the image can be scanned
+      # before anything is pushed. The push step below reuses the build cache.
+      - name: Build
+        uses: docker/build-push-action@v7.4.0
+        with:
+          context: .
+          load: true
+          tags: mediplan:scan
+          build-args: |
+            VERSION=${{ steps.meta.outputs.version }}
+          provenance: false
+
+      - uses: jdx/mise-action@v5.2.7
+        with:
+          install_args: trivy
+          # No cache in the release workflow (cache-poisoning hardening).
+          cache: false
+
+      # OS packages only: the Go dependencies are already covered (with
+      # reachability analysis) by govulncheck in CI.
+      - name: Scan image
+        run: |
+          trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed \
+            --pkg-types os mediplan:scan
+
+      - name: Push
+        uses: docker/build-push-action@v7.4.0
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            VERSION=${{ steps.meta.outputs.version }}
+          provenance: false
+
+      - name: Generate release notes
+        uses: orhun/git-cliff-action@v4.9.1
+        id: cliff
+        with:
+          config: cliff.toml
+          args: --latest --strip header --output release-notes.md ${{ steps.prerelease.outputs.cliff_args }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create GitHub release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REF_NAME: ${{ github.ref_name }}
+          PRERELEASE_FLAG: ${{ steps.prerelease.outputs.flag }}
+        run: |
+          # PRERELEASE_FLAG is intentionally unquoted: it is empty for a final release.
+          # shellcheck disable=SC2086
+          gh release create "$REF_NAME" \
+            --title "$REF_NAME" \
+            --notes-file release-notes.md \
+            $PRERELEASE_FLAG

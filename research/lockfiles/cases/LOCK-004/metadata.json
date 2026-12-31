@@ -1,0 +1,80 @@
+{
+  "repository": "square/leakcanary",
+  "C0": {
+    "sha": "eb60b0be53732aa016c79b7774b497770ad1e4f3",
+    "url": "https://github.com/square/leakcanary/commit/eb60b0be53732aa016c79b7774b497770ad1e4f3",
+    "date": "2026-10-21T15:19:52Z",
+    "message": "Merge pull request #2993 from square/py/referrers-tool\n\nAdd a referrers tool listing every object pointing at an object",
+    "author_type": "User",
+    "parents": [
+      "5ede20d2c19d9ae3b51bc4f296d48a93e6f5bfd5",
+      "6f16df3ddc297590785e078f175053a64e350707"
+    ]
+  },
+  "C1": {
+    "sha": "145f83b2a7fb5d59d945b6f6c24b54834380d29b",
+    "url": "https://github.com/square/leakcanary/commit/145f83b2a7fb5d59d945b6f6c24b54834380d29b",
+    "date": "2026-12-04T02:20:34Z",
+    "message": "Merge pull request #3030 from square/efoster/actions-lockfile\n\nchore(ci): lock GitHub Actions workflow dependencies",
+    "author_type": "User",
+    "parents": [
+      "eb60b0be53732aa016c79b7774b497770ad1e4f3",
+      "a8afb647c6b5b41667aa18c53dd4fcfe850bfa7e"
+    ]
+  },
+  "pr": {
+    "url": "https://github.com/square/leakcanary/pull/3030",
+    "base": "eb60b0be53732aa016c79b7774b497770ad1e4f3",
+    "head": "a8afb647c6b5b41667aa18c53dd4fcfe850bfa7e",
+    "merged": "2026-12-04T02:20:34Z",
+    "merge": "145f83b2a7fb5d59d945b6f6c24b54834380d29b",
+    "type": "User",
+    "login": "elifoster-block",
+    "body": "## Summary\n- Onboard all 5 workflows to a [GitHub Actions workflow lockfile](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles). `.github/workflows/actions.lock` records every action at a fixed commit, and GitHub checks it when each job starts.\n- This resolves the zizmor `unpinned-uses` findings and is needed before the org can require SHA-pinned actions.\n- `gh actions-lock` narrows partial refs to full tags: `actions/checkout@v7` \u2192 `@v7.0.1`, `actions/download-artifact@v7` \u2192 `@v7.0.0`, `actions/setup-java@v5` \u2192 `@v5.7.0`, `actions/stale@v11` \u2192 `@v11.0.0`, `actions/upload-artifact@v7` \u2192 `@v7.0.2`, `reactivecircus/android-emulator-runner@v2` \u2192 `@v2.38.0`.\n- `gh actions-lock` replaces inline SHA pins with the tag they point to, and the lockfile pins the same commit: `block/apple-codesign-action@679535d1ab7c` \u2192 `@v1.1.0`, `gradle/actions/setup-gradle@072319585640` \u2192 `@v5.0.2`, `gradle/actions/wrapper-validation@072319585640` \u2192 `@v5.0.2`.\n\nMaintainers must run `gh actions-lock` after adding or changing an action, and commit the updated lockfile.\n\n## Testing\n- `gh actions-lock --verify`: all 5 workflows are valid.\n- `git diff --check`: clean.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+    "title": "chore(ci): lock GitHub Actions workflow dependencies"
+  },
+  "changed": [
+    ".github/workflows/actions.lock",
+    ".github/workflows/main.yml",
+    ".github/workflows/promote-shark-dive.yml",
+    ".github/workflows/publish-release.yml",
+    ".github/workflows/release-shark-dive.yml",
+    ".github/workflows/stale.yaml"
+  ],
+  "blobs": [
+    {
+      ".github/workflows/main.yml": "1d2be46564f87aea4ca234df4ecb1a5579a4dd14",
+      ".github/workflows/promote-shark-dive.yml": "0f18dcf63a1baaed36c155b95e40ea36f4aeed1d",
+      ".github/workflows/publish-release.yml": "429470a67fb1f7873420ecc4b195fc2804bd8e31",
+      ".github/workflows/release-shark-dive.yml": "ebfadd089ad1eeb20dfea87580efd97fb49cba3c",
+      ".github/workflows/stale.yaml": "3c6678f1b371df4dcac443ac1a7a975efc7e394e"
+    },
+    {
+      ".github/workflows/actions.lock": "aaa09e05a9814456812d94ff55c71176917cbd41",
+      ".github/workflows/main.yml": "bc3710feb8bbc4a3492bc03816beb9933291944e",
+      ".github/workflows/promote-shark-dive.yml": "d2f9bcf7b8eea808c15d55d9a57cc6a2f9ddb9ce",
+      ".github/workflows/publish-release.yml": "d97fdbd9c6a65b0bedada3fc8340c0a1386f7421",
+      ".github/workflows/release-shark-dive.yml": "659db63e10ecd0949956de1ab12f2aefdff0cedd",
+      ".github/workflows/stale.yaml": "787c735bd7bc0a93c9bf17b769e93b0ff2d5fdd8"
+    }
+  ],
+  "comments": [
+    [
+      "https://github.com/square/leakcanary/pull/3030#issuecomment-7397364394",
+      "[![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/square/leakcanary?[parameters omitted]) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you sign our [Contributor License Agreement](https://cla-assistant.io/square/leakcanary?[parameters omitted]) before we can accept your contribution.<br/><sub>You have signed the CLA already but the status is still pending?[parameters omitted] Let us [recheck](https://cla-assistant.io/check/square/leakcanary?[parameters omitted]) it.</sub>"
+    ]
+  ],
+  "pr_commits": [
+    {
+      "sha": "a8afb647c6b5b41667aa18c53dd4fcfe850bfa7e",
+      "url": "https://github.com/square/leakcanary/commit/a8afb647c6b5b41667aa18c53dd4fcfe850bfa7e",
+      "date": "2026-12-04T00:59:11Z",
+      "message": "chore(ci): lock GitHub Actions workflow dependencies\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Potato <3e26225bd097a2f2c271823e066c1c24357abffd7e6c8c929471ad86f54178bb@buzz.block.builderlab.xyz>",
+      "author_type": "User",
+      "parents": [
+        "eb60b0be53732aa016c79b7774b497770ad1e4f3"
+      ]
+    }
+  ],
+  "other_paths": []
+}

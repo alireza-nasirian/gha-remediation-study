@@ -1,0 +1,67 @@
+[
+  {
+    "sha": "ffee367585170596503b88e06bf6872c8731fdaa",
+    "url": "https://github.com/dotnet/BenchmarkDotNet/commit/ffee367585170596503b88e06bf6872c8731fdaa",
+    "date": "2026-11-19T17:58:18Z",
+    "message": "chore: Migrate tests to use .NET 11 (#3333)\n\n* chore: migrate build infrastructure to .NET 11 SDK\n\n* chore: migrate tests to .NET 11\n\n* chore: add BenchmarkDotNet.IntegrationTests.RuntimeAsync project to the solution\n\n* chore: simplify runtime version detection assertion\n\n* chore: add code to run IntegrationTests.RuntimeAsync project on CI\n\n* chore: add temporary workaround for windows(arm64)\n\n* Remove net10 from MultipleFrameworks test.\n\n* chore: add temporary workaround to skip nativeaot tests on x64\n\n* Update tests/BenchmarkDotNet.IntegrationTests.WasmBenchmarks/BenchmarkDotNet.IntegrationTests.WasmBenchmarks.csproj\n\n---------\n\nCo-authored-by: Tim Cassell <cassell.timothy@gmail.com>",
+    "author_type": "User",
+    "parents": [
+      "102a1e1744eba8f26319ded0b7981c5143f920c6"
+    ],
+    "login": "filzrev",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/generate-coverage-report.yaml",
+      ".github/workflows/run-tests-selected.yaml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -38,9 +38,11 @@ workflows:\n         - 'wyrihaximus/github-action-create-milestone@v1.1.2'\n     '.github/workflows/run-tests-selected.yaml':\n         - 'actions/checkout@v7.0.1'\n+        - 'actions/setup-dotnet@v6.1.0'\n         - 'actions/upload-artifact@v7.0.2'\n     '.github/workflows/run-tests.yaml':\n         - 'actions/checkout@v7.0.1'\n+        - 'actions/setup-dotnet@v6.1.0'\n         - 'actions/setup-node@v7.1.0'\n         - 'actions/upload-artifact@v7.0.2'\n         - 'dorny/test-reporter@v3.2.0'",
+      ".github/workflows/generate-coverage-report.yaml": "@@ -31,7 +31,7 @@ jobs:\n       - uses: actions/setup-dotnet@v6.1.0\n         with:\n           dotnet-version: |\n-            10.x\n+            11.x\n \n       # Setup additional tools\n       - name: Setup additional tools for Wasm/NativeAot tests\n@@ -49,13 +49,18 @@ jobs:\n \n       - name: Collect Code Coverage\n         run: |\n-          dotnet coverage connect bdn_coverage \"dotnet test tests/BenchmarkDotNet.Tests -c Release --no-build --framework net10.0\"\n-          dotnet coverage connect bdn_coverage \"dotnet test tests/BenchmarkDotNet.Analyzers.Tests  -c Release --no-build --framework net10.0\"\n+          dotnet coverage connect bdn_coverage \"dotnet test tests/BenchmarkDotNet.Tests -c Release --no-build --framework net11.0\"\n+          dotnet coverage connect bdn_coverage \"dotnet test tests/BenchmarkDotNet.Analyzers.Tests  -c Release --no-build --framework net11.0\"\n \n       - name: Collect Code Coverage for BenchmarkDotNet.IntegrationTests\n         if: ${{ github.event.inputs.skip_integration_tests == 'false'}}\n         run: |\n-          dotnet coverage connect bdn_coverage \"dotnet test tests/BenchmarkDotNet.IntegrationTests -c Release --no-build --framework net10.0\"\n+          dotnet coverage connect bdn_coverage \"dotnet test tests/BenchmarkDotNet.IntegrationTests -c Release --no-build --framework net11.0\"\n+\n+      - name: Collect Code Coverage for BenchmarkDotNet.IntegrationTests.RuntimeAsync\n+        if: ${{ github.event.inputs.skip_integration_tests == 'false'}}\n+        run: |\n+          dotnet coverage connect bdn_coverage \"dotnet test tests/BenchmarkDotNet.IntegrationTests.RuntimeAsync -c Release --no-build --framework net11.0\"\n \n       - name: Shutdown dotnet-coverage server.\n         run: dotnet coverage shutdown bdn_coverage --timeout 60000",
+      ".github/workflows/run-tests-selected.yaml": "@@ -26,15 +26,17 @@ on:\n           - tests/BenchmarkDotNet.IntegrationTests\n           - tests/BenchmarkDotNet.IntegrationTests.ManualRunning\n           - tests/BenchmarkDotNet.IntegrationTests.ManualRunning.MultipleFrameworks\n+          - tests/BenchmarkDotNet.IntegrationTests.RuntimeAsync\n           - samples/BenchmarkDotNet.Samples\n       framework:\n         type: choice\n         description: Specify target framework\n         required: true\n         options:\n-          - net10.0\n+          - net11.0\n           - net472\n           # Following target framework is used for `MultipleFrameworks` tests\n+          - net10.0\n           - net8.0\n           - net462\n           - net48"
+    }
+  },
+  {
+    "sha": "d29bd0b4fdb0c06932b6f6173b83df2a7e42b16f",
+    "url": "https://github.com/dotnet/BenchmarkDotNet/commit/d29bd0b4fdb0c06932b6f6173b83df2a7e42b16f",
+    "date": "2026-11-26T15:40:30Z",
+    "message": "Weave from the Weaver source instead of a re-packed package (#3355)\n\nProjects that reference the BenchmarkDotNet projects now weave with the\nWeaver built from source, so changes to the Weaver or its targets apply on\nthe next build without bumping a version or re-packing.\n\nThe BenchmarkDotNet.Weaver package is kept only so NuGet flows its targets\nto every project that references BenchmarkDotNet.Annotations, directly or\ntransitively, including projects outside the repository. It contains just a\nlocator, which finds the referenced Annotations project in the restore\nassets file and imports BenchmarkDotNet.Weaver.Source.targets from that\nsource tree.\n\n- The task runs through TaskHostFactory, so MSBuild nodes and Visual Studio\n  never keep the Weaver assembly locked.\n- The Weaver builds to a configuration-independent bin\\netstandard2.0, since\n  a solution that does not contain the Weaver project builds it in its\n  default configuration.\n- A rebuilt Weaver is a compile input (and an UpToDateCheckInput) of the\n  projects it weaves, so they are compiled and woven afresh rather than\n  re-woven on top of the old Weaver's output.\n- Annotations has a ProjectReference to the Weaver for build order.\n  Visual Studio does not build project references, so inside Visual\n  Studio Annotations builds the Weaver itself, and its fast up-to-date\n  check tracks the Weaver's source. Weaver changes therefore apply even\n  when the solution does not contain the Weaver project.\n- The package has its own version (WeaverPackageVersion, 0.1.0-dev),\n  independent of the BenchmarkDotNet version, and only needs re-packing\n  when the locator changes. CI no longer re-packs it before every restore;\n  restore instead checks that the committed package's locator matches the\n  source.\n- The full pack gathers the bundled weaver dlls at pack time; a static glob\n  was expanded before the Weaver was built.\n- The Maui sample no longer references the Weaver package explicitly.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+    "author_type": "User",
+    "parents": [
+      "20a0de02ea06d1834797bed8229f9ac91e158805"
+    ],
+    "login": "timcassell",
+    "files": [
+      ".github/workflows/publish-nightly.yaml",
+      ".github/workflows/publish-preview.yaml",
+      ".github/workflows/release.yaml"
+    ],
+    "lock": "",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/publish-nightly.yaml": "@@ -16,7 +16,7 @@ jobs:\n       - name: Set date\n         run: echo \"DATE=$(date +'%Y%m%d')\" >> $GITHUB_ENV\n       - name: Pack\n-        run: ./build.cmd pack /p:VersionSuffix=nightly.$DATE.$GITHUB_RUN_NUMBER /p:WeaverVersionSuffix=\\\"\\\"\n+        run: ./build.cmd pack /p:VersionSuffix=nightly.$DATE.$GITHUB_RUN_NUMBER\n       - name: Upload nupkg to artifacts\n         uses: actions/upload-artifact@v7.0.2\n         with:",
+      ".github/workflows/publish-preview.yaml": "@@ -25,7 +25,7 @@ jobs:\n         run: echo \"VERSION=$(grep -v '^$' build/versions.txt | tail -n 1)-${{ inputs.suffix }}\" >> $GITHUB_OUTPUT\n \n       - name: Pack\n-        run: ./build.cmd pack /p:VersionSuffix=${{ inputs.suffix }} /p:WeaverVersionSuffix=\\\"\\\"\n+        run: ./build.cmd pack /p:VersionSuffix=${{ inputs.suffix }}\n \n       - name: Upload artifacts\n         uses: actions/upload-artifact@v7.0.2",
+      ".github/workflows/release.yaml": "@@ -35,10 +35,10 @@ jobs:\n       run: git tag v${{ steps.version.outputs.VERSION }}\n \n     - name: Build\n-      run: ./build.cmd build --stable /p:WeaverVersionSuffix=\\\"\\\"\n+      run: ./build.cmd build --stable\n \n     - name: Pack\n-      run: ./build.cmd pack --stable /p:WeaverVersionSuffix=\\\"\\\"\n+      run: ./build.cmd pack --stable\n \n     - name: Upload artifacts\n       uses: actions/upload-artifact@v7.0.2"
+    }
+  },
+  {
+    "sha": "e5bc9d3dba2be07e6f2629d78534c7c87a667228",
+    "url": "https://github.com/dotnet/BenchmarkDotNet/commit/e5bc9d3dba2be07e6f2629d78534c7c87a667228",
+    "date": "2026-12-16T17:39:00Z",
+    "message": "chore: remove temporary workaround .NET SDK installation (#3380)",
+    "author_type": "User",
+    "parents": [
+      "a2905acba67ef37232df8681fc765849ee64f2b0"
+    ],
+    "login": "filzrev",
+    "files": [
+      ".github/workflows/actions.lock"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -38,11 +38,9 @@ workflows:\n         - 'wyrihaximus/github-action-create-milestone@v1.1.2'\n     '.github/workflows/run-tests-selected.yaml':\n         - 'actions/checkout@v7.0.1'\n-        - 'actions/setup-dotnet@v6.1.0'\n         - 'actions/upload-artifact@v7.0.2'\n     '.github/workflows/run-tests.yaml':\n         - 'actions/checkout@v7.0.1'\n-        - 'actions/setup-dotnet@v6.1.0'\n         - 'actions/setup-node@v7.1.0'\n         - 'actions/upload-artifact@v7.0.2'\n         - 'dorny/test-reporter@v3.2.0'"
+    }
+  }
+]

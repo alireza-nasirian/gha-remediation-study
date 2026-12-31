@@ -1,0 +1,601 @@
+query,repository,url,exact_path,subject
+2,freeCodeCamp/freeCodeCamp,https://github.com/freeCodeCamp/freeCodeCamp/blob/08edc915ecdfca7dd56694a56c8800095f8b7b61/.github/workflows/actions.lock,True,
+2,ohmyzsh/ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/fb8eb6ccb610ea99351a3c8bb76d147f2571fd02/.github/workflows/actions.lock,True,
+2,scikit-learn/scikit-learn,https://github.com/scikit-learn/scikit-learn/blob/19ff926374d1c6616749c8af51052e39157ac448/.github/workflows/actions.lock,True,
+2,home-assistant/core,https://github.com/home-assistant/core/blob/1be42ca9bf775efb7202bce3ab6d63b4981a3ae7/.github/workflows/actions.lock,True,
+2,python/cpython,https://github.com/python/cpython/blob/b3fb63549b87092e795c4d514a0a3faf1cc60808/.github/workflows/actions.lock,True,
+2,open-webui/open-webui,https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/.github/workflows/actions.lock,True,
+2,fastapi/fastapi,https://github.com/fastapi/fastapi/blob/0a3e1fb457630be2825290c25cb681d915560c32/.github/workflows/actions.lock,True,
+2,rust-unofficial/awesome-rust,https://github.com/rust-unofficial/awesome-rust/blob/b94c4538183e0c0ebe900168db53077907adcc58/.github/workflows/actions.lock,True,
+2,traefik/traefik,https://github.com/traefik/traefik/blob/b66bd2d9997f3e101644213552880acd6442bf78/.github/workflows/actions.lock,True,
+2,huginn/huginn,https://github.com/huginn/huginn/blob/58a01bc0bd649b4c5b1448235b53de514103903d/.github/workflows/actions.lock,True,
+2,square/leakcanary,https://github.com/square/leakcanary/blob/d130713b7902f622e8c964978a5c82b1a672d063/.github/workflows/actions.lock,True,
+2,WerWolv/ImHex,https://github.com/WerWolv/ImHex/blob/6e03e05576d88dba6b98eb9050af18e8ddd1d967/.github/workflows/actions.lock,True,
+2,storytold/photocraft,https://github.com/storytold/photocraft/blob/dd26bb63904d449da986489be00fd805a901b842/.github/workflows/actions.lock,True,
+2,LadybirdBrowser/ladybird,https://github.com/LadybirdBrowser/ladybird/blob/28ff7c0a2e9f26b302c3df2f75af41cbdcdaebfe/.github/workflows/actions.lock,True,
+2,icsharpcode/ILSpy,https://github.com/icsharpcode/ILSpy/blob/86df30dc16d7ada296d44d1ee4f4715b4044c2b9/.github/workflows/actions.lock,True,
+2,ai-job-search-dev/ai-job-search,https://github.com/ai-job-search-dev/ai-job-search/blob/6af107c30b3b57598b7fd68990655924734b337f/.github/workflows/actions.lock,True,
+2,coollabsio/coolify,https://github.com/coollabsio/coolify/blob/077debbb7ba728a12332f3243424d8cc425e1121/.github/workflows/actions.lock,True,
+2,danielmiessler/Fabric,https://github.com/danielmiessler/Fabric/blob/1658e235b2c4f1e9df50d38fab7133bc1dbed531/.github/workflows/actions.lock,True,
+2,square/picasso,https://github.com/square/picasso/blob/525c524ec961b49150e5b7cb6d5fa0dad70296b2/.github/workflows/actions.lock,True,
+2,jqlang/jq,https://github.com/jqlang/jq/blob/1c990a4770bb524ffe45cbc64e4b37b157d6d98d/.github/workflows/actions.lock,True,
+2,fastapi/full-stack-fastapi-template,https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/.github/workflows/actions.lock,True,
+2,dotnet/efcore,https://github.com/dotnet/efcore/blob/3ee9c3f6a895da5e9888d8c44b5710d9d2761f9e/.github/workflows/actions.lock,True,
+2,micro/go-micro,https://github.com/micro/go-micro/blob/554c29731e3bcbd8129b90e78865065075dccd5e/.github/workflows/actions.lock,True,
+2,multica-ai/multica,https://github.com/multica-ai/multica/blob/264c011402a2d007537af498402fdd416c86d8a8/.github/workflows/actions.lock,True,
+2,cheeriojs/cheerio,https://github.com/cheeriojs/cheerio/blob/adaa19bc053d4cf9f50631c2eb4fd8d6063fefc2/.github/workflows/actions.lock,True,
+2,storytold/artcraft,https://github.com/storytold/artcraft/blob/b010d8e145be4a4b88173d0a21eb45892ea006f3/.github/workflows/actions.lock,True,
+2,janhq/jan,https://github.com/janhq/jan/blob/49a84bdeaebdfc0f36c00f252eb638f516a48432/.github/workflows/actions.lock,True,
+2,vitessio/vitess,https://github.com/vitessio/vitess/blob/f417c082a765cd6a23df714ae515bb93d16c0afb/.github/workflows/actions.lock,True,
+2,omacom/omarchy,https://github.com/omacom/omarchy/blob/546b07df7bef77727d4bc9304d655d520f94e0fb/.github/workflows/actions.lock,True,
+2,oracle/graal,https://github.com/oracle/graal/blob/303b96fef9b26c1a1c4c6d4fe1f80602dd638b57/.github/workflows/actions.lock,True,
+2,microsoft/winget-cli,https://github.com/microsoft/winget-cli/blob/3cd30920bb9b603bf350f92ec8578a9be9d68543/.github/workflows/actions.lock,True,
+2,HeyPuter/puter,https://github.com/HeyPuter/puter/blob/4201cd281da2e635eba3f0961d599bc0f75b2e7b/.github/workflows/actions.lock,True,
+2,juanfont/headscale,https://github.com/juanfont/headscale/blob/fe073de1c621ce3f729145a1271c8c2d70d42fb4/.github/workflows/actions.lock,True,
+2,qishibo/AnotherRedisDesktopManager,https://github.com/qishibo/AnotherRedisDesktopManager/blob/52ab9564623f3aaaaebadebf5715bdb1ac5dd747/.github/workflows/actions.lock,True,
+2,docsifyjs/docsify,https://github.com/docsifyjs/docsify/blob/ff05aaaceb9d6c5d8e7b72dfbcd7b855b6a7dd5c/.github/workflows/actions.lock,True,
+2,crystal-lang/crystal,https://github.com/crystal-lang/crystal/blob/89d8c92a8d49ab7f2bf6661b4d884e24722ad712/.github/workflows/actions.lock,True,
+2,nats-io/nats-server,https://github.com/nats-io/nats-server/blob/164418744058e704ded16bd015c6804e6c06b5c0/.github/workflows/actions.lock,True,
+2,pydantic/pydantic,https://github.com/pydantic/pydantic/blob/46d5cfee040fbf054d1cf761dc834b7c70bcdfbb/.github/workflows/actions.lock,True,
+2,MaterialDesignInXAML/MaterialDesignInXamlToolkit,https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/blob/b003e94d61239b5e417aebdac7e48f5211cdd072/.github/workflows/actions.lock,True,
+2,codecentric/spring-boot-admin,https://github.com/codecentric/spring-boot-admin/blob/9d79006e78efcddeae8234cf199c446531b2941f/.github/workflows/actions.lock,True,
+2,backstage/backstage,https://github.com/backstage/backstage/blob/5e2a79a29fc2677ae5930a53dca588107ca5e33d/.github/workflows/actions.lock,True,
+2,qier222/YesPlayMusic,https://github.com/qier222/YesPlayMusic/blob/e87b5fb4bbb11f84843df4f0d6e8cd2ab85f0ca7/.github/workflows/actions.lock,True,
+2,actix/actix-web,https://github.com/actix/actix-web/blob/abda0a5bf7b0bd49de6bb01a9016584fa11e9876/.github/workflows/actions.lock,True,
+2,PostHog/posthog,https://github.com/PostHog/posthog/blob/91bf421c3992a75773e7b2a5194978f76b57fa22/.github/workflows/actions.lock,True,
+2,apollographql/apollo-client,https://github.com/apollographql/apollo-client/blob/6da69fa5053832fdc507536c07cc535510efb6bf/.github/workflows/actions.lock,True,
+2,go-sql-driver/mysql,https://github.com/go-sql-driver/mysql/blob/ecd0b6f093c6713588a52e27eae1216098146ed5/.github/workflows/actions.lock,True,
+2,ml-explore/mlx,https://github.com/ml-explore/mlx/blob/dc57a4699930bb992b7add01b652207a27971dea/.github/workflows/actions.lock,True,
+2,juspay/hyperswitch,https://github.com/juspay/hyperswitch/blob/d5c283a71c49274127d60655a236e5e1dccdd869/.github/workflows/actions.lock,True,
+2,CodeByZach/pace,https://github.com/CodeByZach/pace/blob/eb7d40c547968c053db902b429aaf35de08d1181/.github/workflows/actions.lock,True,
+2,GopeedLab/gopeed,https://github.com/GopeedLab/gopeed/blob/07a18fab4a534de8e68e20b83e01e92193963fd4/.github/workflows/actions.lock,True,
+2,getzep/graphiti,https://github.com/getzep/graphiti/blob/3141503f1d3bd4890addd024bfb9ea498719c238/.github/workflows/actions.lock,True,
+2,fruitcake/laravel-debugbar,https://github.com/fruitcake/laravel-debugbar/blob/1084bd3af309f84962258418ddd243369ee673cb/.github/workflows/actions.lock,True,
+2,opf/openproject,https://github.com/opf/openproject/blob/2d6b0a3378bd9d9a3e54a157915f80b027b54db2/.github/workflows/actions.lock,True,
+2,DayuanJiang/next-ai-draw-io,https://github.com/DayuanJiang/next-ai-draw-io/blob/274d7d9e19cfe04c9c9ecbba9fc4feed1c2a8e4f/.github/workflows/actions.lock,True,
+2,gitbucket/gitbucket,https://github.com/gitbucket/gitbucket/blob/3413a51a9f64649aebc2e06a26bd1e8ed7dc7e9f/.github/workflows/actions.lock,True,
+2,airbytehq/airbyte,https://github.com/airbytehq/airbyte/blob/ab668d2438f7cbf1a170860bb70e6c143c0c05ff/.github/workflows/actions.lock,True,
+2,Gallopsled/pwntools,https://github.com/Gallopsled/pwntools/blob/c14d7326c1b45b14f660491cd315f08dbae9cc5e/.github/workflows/actions.lock,True,
+2,casey/just,https://github.com/casey/just/blob/54984023f64b1f35dceb82955ac245233f557ac0/.github/workflows/actions.lock,True,
+2,apify/crawlee,https://github.com/apify/crawlee/blob/d6ae190d0507390847e1cfe11c7bfc12a36a5b57/.github/workflows/actions.lock,True,
+2,vega/vega,https://github.com/vega/vega/blob/46984911bff6af61074d55bbf5d5a8e0dd277cf2/.github/workflows/actions.lock,True,
+2,python-pillow/Pillow,https://github.com/python-pillow/Pillow/blob/f34db3e58d77755d15f5b88ea15b45c5520427dc/.github/workflows/actions.lock,True,
+2,bytecodealliance/wasmtime,https://github.com/bytecodealliance/wasmtime/blob/85de7f208d80ddbce37ae7457bd836ed88af250c/.github/workflows/actions.lock,True,
+2,chef/chef,https://github.com/chef/chef/blob/a5409d714535edfeba25e53c667c355f3d447f03/.github/workflows/actions.lock,True,
+2,dotnet/BenchmarkDotNet,https://github.com/dotnet/BenchmarkDotNet/blob/8905ee695955ec2b6d8417fa2674ea11fc878dc6/.github/workflows/actions.lock,True,
+2,ente/ente,https://github.com/ente/ente/blob/70b07520b2da865deec2deb55562dcb39a61b0c0/.github/workflows/actions.lock,True,
+2,renovatebot/renovate,https://github.com/renovatebot/renovate/blob/246410637744e9c7311d87fa729644395bfa7bc7/.github/workflows/actions.lock,True,
+2,atuinsh/atuin,https://github.com/atuinsh/atuin/blob/a08e02d30b6a7fb695474e90d4382f48af304f1b/.github/workflows/actions.lock,True,
+2,karakeep-app/karakeep,https://github.com/karakeep-app/karakeep/blob/77ea55346c6da30bca38e0a4b66417fdf249efc3/.github/workflows/actions.lock,True,
+2,fastapi/sqlmodel,https://github.com/fastapi/sqlmodel/blob/b3b0b36a71ccb43662110e359bcc7a26c1379cda/.github/workflows/actions.lock,True,
+2,diesel-rs/diesel,https://github.com/diesel-rs/diesel/blob/ec31752ba9133b27814064376e5824e5e1f072c6/.github/workflows/actions.lock,True,
+2,storytold/pdfcraft,https://github.com/storytold/pdfcraft/blob/04ca55ba5130260adc25934746d8f6a14d93fc09/.github/workflows/actions.lock,True,
+2,plantuml/plantuml,https://github.com/plantuml/plantuml/blob/961ebc83ee331db3e9b00051d5029e1faf868868/.github/workflows/actions.lock,True,
+2,esphome/esphome,https://github.com/esphome/esphome/blob/52e515148c5b25128dd0f69407c76c2fb7f16056/.github/workflows/actions.lock,True,
+2,jdx/mise,https://github.com/jdx/mise/blob/4be272c690523a3b443ee872e721610a60ab8868/.github/workflows/actions.lock,True,
+2,square/moshi,https://github.com/square/moshi/blob/fda59acd68a0fc884c16f659fcaa899d67d3e7ec/.github/workflows/actions.lock,True,
+2,raspberrypi/documentation,https://github.com/raspberrypi/documentation/blob/691dd2728542b8fe9942d92e195616a04547ee27/.github/workflows/actions.lock,True,
+2,open-policy-agent/opa,https://github.com/open-policy-agent/opa/blob/229de47370d1f7b118a06d6cf7108cccdaef9edf/.github/workflows/actions.lock,True,
+2,openatx/uiautomator2,https://github.com/openatx/uiautomator2/blob/c6e5aed6780cd0446b090eaaf9b5b2448d4d4be7/.github/workflows/actions.lock,True,
+2,storytold/filmcraft,https://github.com/storytold/filmcraft/blob/fe83bceacc9a6f808212da72866065186cff4f64/.github/workflows/actions.lock,True,
+2,fastapi/typer,https://github.com/fastapi/typer/blob/df43d462110b7ae60c85fa1f9012e3ff14b498a2/.github/workflows/actions.lock,True,
+2,storytold/wordcraft,https://github.com/storytold/wordcraft/blob/698928a4827109dd1950440645dc412356da6c59/.github/workflows/actions.lock,True,
+2,nikitabobko/AeroSpace,https://github.com/nikitabobko/AeroSpace/blob/0f0fc0e36e61f3a39a834c2073cb17fad24ad5f7/.github/workflows/actions.lock,True,
+2,vuejs/vitepress,https://github.com/vuejs/vitepress/blob/82705dd4c47e349ca05fab497283b5fa618f43b7/.github/workflows/actions.lock,True,
+2,LibreCAD/LibreCAD,https://github.com/LibreCAD/LibreCAD/blob/100505d70b02b0d0e108ee542d94267081c1db79/.github/workflows/actions.lock,True,
+2,actix/actix,https://github.com/actix/actix/blob/6816b53888049112878ccaad36f7deb89e096e4c/.github/workflows/actions.lock,True,
+2,go-task/task,https://github.com/go-task/task/blob/4c185856d69ca9924e9d7340b9aa2489a62ee4fe/.github/workflows/actions.lock,True,
+2,Cog-Creators/Red-DiscordBot,https://github.com/Cog-Creators/Red-DiscordBot/blob/e508fe8bb1c9345d6ed835450960e9631fdb3e66/.github/workflows/actions.lock,True,
+2,opensourcepos/opensourcepos,https://github.com/opensourcepos/opensourcepos/blob/267c43b4e2389011911cb142d98f014e2f96c0a0/.github/workflows/actions.lock,True,
+2,akitaonrails/ai-memory,https://github.com/akitaonrails/ai-memory/blob/5d22708a12e72bce1e5a69ca947abc1b20a37ad2/.github/workflows/actions.lock,True,
+2,mlfoundations/open_clip,https://github.com/mlfoundations/open_clip/blob/f5808583cc3c751cc1ef5e6626507cd84a0cae7d/.github/workflows/actions.lock,True,
+2,hadley/r4ds,https://github.com/hadley/r4ds/blob/6c72633840568649c0a597f82b648a5eba65f3f5/.github/workflows/actions.lock,True,
+2,go-swagger/go-swagger,https://github.com/go-swagger/go-swagger/blob/4dc04cc16968b9b1f642aba946f8ddb02b7a03f8/.github/workflows/actions.lock,True,
+2,storytold/lightcraft,https://github.com/storytold/lightcraft/blob/72cf178b73ca75a37e72b4267d8fa2fc8e356224/.github/workflows/actions.lock,True,
+2,browserless/browserless,https://github.com/browserless/browserless/blob/80cc0fb34df1062ab6a76205ea9ca2c4a340190b/.github/workflows/actions.lock,True,
+2,simular-ai/Agent-S,https://github.com/simular-ai/Agent-S/blob/0f8e93be3e36d721c63ab332b5feb22c2d29b671/.github/workflows/actions.lock,True,
+2,jeessy2/ddns-go,https://github.com/jeessy2/ddns-go/blob/624785d5d667a4c5d8f7106d24daceef7c16e1aa/.github/workflows/actions.lock,True,
+2,home-assistant/operating-system,https://github.com/home-assistant/operating-system/blob/22fca76ee364ea7d7247bb278e79a06c1f50c85e/.github/workflows/actions.lock,True,
+2,tsuru/tsuru,https://github.com/tsuru/tsuru/blob/9e870d7f7ea10a864a0d24be2a598857e69b9a0b/.github/workflows/actions.lock,True,
+2,Kludex/uvicorn,https://github.com/Kludex/uvicorn/blob/2a9369d442e16d565f51f70d3520dfd7cfcbc87b/.github/workflows/actions.lock,True,
+2,WinMerge/winmerge,https://github.com/WinMerge/winmerge/blob/23c7d27e6135cb399168b8a1e87cc653a1fe6e9d/.github/workflows/actions.lock,True,
+3,macro-inc/macro,https://github.com/macro-inc/macro/blob/2d86135ba261d804377744ce93f55b950b24a2a0/tooling/xtask/crates/xtask_workflows/actions.lock,False,
+3,d2r-mobile/d2r-mobile,https://github.com/d2r-mobile/d2r-mobile/blob/209dcd667fe937d23a153c88fd8fff97bdadc242/ci/actions.lock,False,
+3,future-agi/omega,https://github.com/future-agi/omega/blob/eaabcf49c010e4b585eceede4c8fcd6e2020f2f1/scripts/ci/security/actions.lock.json,False,
+3,aws/neptune-memory,https://github.com/aws/neptune-memory/blob/be35008a5fb38de9e0b403081c15c5c250796c2e/actions.lock,False,
+3,TokTok/toktok-stack,https://github.com/TokTok/toktok-stack/blob/bb1846f595d48343dfddd928dca20250d0e1f07c/tools/project/actions.lock,False,
+3,lilidoxdev/winlestia,https://github.com/lilidoxdev/winlestia/blob/22dcbde5c1c0cd004d3edba983b7054f03c59b49/src/backend/Bridge/QtShellBridge.Actions.Lock.cs,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/es/content/13.automate/01.actions.lock.json,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/it/content/13.automate/01.actions.lock.json,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/fr/content/13.automate/01.actions.lock.json,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/de/content/13.automate/01.actions.lock.json,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/nl/content/13.automate/01.actions.lock.json,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/ja/content/13.automate/01.actions.lock.json,False,
+3,jl-casella/OrbisDesk,https://github.com/jl-casella/OrbisDesk/blob/3e1dce9ddd6f012026e1bbb92f8f4d1bd429b1ce/tools/ci/actions.lock.json,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/pt-BR/content/13.automate/01.actions.lock.json,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/zh-Hans/content/13.automate/01.actions.lock.json,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/nl/content/10.dashboards/01.automation-actions.lock.json,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/fr/content/10.dashboards/01.automation-actions.lock.json,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/es/content/10.dashboards/01.automation-actions.lock.json,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/it/content/10.dashboards/01.automation-actions.lock.json,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/de/content/10.dashboards/01.automation-actions.lock.json,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/ja/content/10.dashboards/01.automation-actions.lock.json,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/pt-BR/content/10.dashboards/01.automation-actions.lock.json,False,
+3,frenck/spook,https://github.com/frenck/spook/blob/65720ea3088c11c6c56a47a247faf416faca0a39/documentation/translations/output/zh-Hans/content/10.dashboards/01.automation-actions.lock.json,False,
+3,albertomh/djereo,https://github.com/albertomh/djereo/blob/bb856c850a8f23a4c615aa5c5a2e4f7651834bb1/template/{%if is_github_project%}.github{%endif%}/workflows/actions.lock,False,
+3,KnudsenMorten/SecurityInsight,https://github.com/KnudsenMorten/SecurityInsight/blob/3ef4ca9c6c309661e98e3c3d39ccd4d8fd6100c8/config/audit-actions.locked.json,False,
+3,Tower-of-Power/topemu,https://github.com/Tower-of-Power/topemu/blob/07caba27ff3e83c9e59d32ccc708b66124dc0e21/actions.lock,False,
+3,CoreBytee/QuotoMoto,https://github.com/CoreBytee/QuotoMoto/blob/673fc281c8ad8613361d9c360120b89e5e16a20d/interactions.lock,False,
+3,albertomh/pycliche,https://github.com/albertomh/pycliche/blob/7fce5ac8520a536468ffade35897bdc94f08c6a9/template/{%if is_github_project%}.github{%endif%}/workflows/actions.lock,False,
+3,ONLYOFFICE/DocSpace-client,https://github.com/ONLYOFFICE/DocSpace-client/blob/71848af53588a8c7a9cc4837528cb244e24a8e3b/public/images/file.actions.locked.react.svg,False,
+3,hyperpolymath/proof-burrower,https://github.com/hyperpolymath/proof-burrower/blob/90a6c2e227150424a1dc2f74d4d631db285b9abe/lockout/actions.lock,False,
+3,hyperpolymath/rsr-template-repo,https://github.com/hyperpolymath/rsr-template-repo/blob/e87fca38d0ca6596a8215788f8f44ef42e1c96da/archetypes/julia-library/actions.lock,False,
+3,madariss5/BLACKSKY,https://github.com/madariss5/BLACKSKY/blob/600e0cc4bc852bee346c1d80bfb53198db1b718a/reload_reactions.lock,False,
+3,CheatEngineNet/CheatEngine.Mcp,https://github.com/CheatEngineNet/CheatEngine.Mcp/blob/0c82b0d654230bb41725e06d17bebebb7cd7d857/eng/locks/net11/CheatEngine.Client.Abstractions.lock.json,False,
+3,le-shi/gitea-runner-offline,https://github.com/le-shi/gitea-runner-offline/blob/8f640343bfcfce17692feec08fe7ab3f27ee5afb/actions.lock,False,
+3,CheatEngineNet/CheatEngine.Mcp,https://github.com/CheatEngineNet/CheatEngine.Mcp/blob/0c82b0d654230bb41725e06d17bebebb7cd7d857/eng/locks/source/CheatEngine.Client.Abstractions.lock.json,False,
+3,metadatastician/bowtie-workbench,https://github.com/metadatastician/bowtie-workbench/blob/38d8f0b4b7aa53629deafb8c5ad1e411c3272912/ci/rsr-reference/actions.lock,False,
+3,kuotunyu/model-delivery-control-plane,https://github.com/kuotunyu/model-delivery-control-plane/blob/af1e7cbda9cf2e9fb081c034d593d1ec7b9c562b/constraints/github-actions.lock,False,
+3,kranthikiran885366/EXamos,https://github.com/kranthikiran885366/EXamos/blob/e9449c648a6758be136a1e386a1dc6bdf59c0932/image/p0/actions.lock,False,
+3,zsumz/rafter,https://github.com/zsumz/rafter/blob/021f4f9bb2f6960cb75b24f5a627f1872a12d430/verification/github-actions.lock,False,
+3,jintell/student_assessment,https://github.com/jintell/student_assessment/blob/9b37f00edb16b9212135914d69f85253f22a3b59/config/ci-actions.lock,False,
+3,herspacefly/LuoJiaKaiYuan,https://github.com/herspacefly/LuoJiaKaiYuan/blob/5a6e1dda81502fbcf122f8c6a7469f793105a9f2/infra/runner/requirements-actions.lock,False,
+3,ToppyMicroServices/YOLOZU,https://github.com/ToppyMicroServices/YOLOZU/blob/355bf947ac8e080e800c7f8c128533a1d13895af/requirements-locks/requirements-docs-actions.lock,False,
+3,ProjectArgus-cc/libargus.cc,https://github.com/ProjectArgus-cc/libargus.cc/blob/b9436bbf5752243681d10e61326ef75910ad61cc/scripts/release/actions.lock.json,False,
+3,seksirakun/Zakun-s-Amert-Reborn,https://github.com/seksirakun/Zakun-s-Amert-Reborn/blob/f0e5e131e68a7e3852ab5ee08838831c8fc58bc2/ZAMERT/Nextgen/Library/DoorActions.Lock.cs,False,
+3,bensonlee5/enso-atlas,https://github.com/bensonlee5/enso-atlas/blob/d58f2b8ae559780669b04e9f3c4ed4d9bddc2991/ingestion/requirements-actions.lock,False,
+3,Hiyabye/SogangFriends,https://github.com/Hiyabye/SogangFriends/blob/b48a5d736abe335198738c6de54fcf47d274f757/scripts/meal-ocr/requirements-actions.lock,False,
+3,kreativ-anders/rechtzeitig,https://github.com/kreativ-anders/rechtzeitig/blob/d313cd7ac6e05245a28a12fb796ad4637048978e/checks/security/actions-pinning/fixtures/actions.lock,False,
+3,zemn-me/monorepo,https://github.com/zemn-me/monorepo/blob/6b569c46acff7286d96ee35a72e6ec11fbee6fc7/ci/workflows/actions.lock.json,False,
+3,AbdelrahmanAA/Diwan-MS,https://github.com/AbdelrahmanAA/Diwan-MS/blob/0b65b8e0eebf27b35632c9d1a95cf598e80792c4/data/diwan-transactions.lock.db,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/contexts/button/actions.lock.json,False,
+3,metaplay-shared/samples,https://github.com/metaplay-shared/samples/blob/5c2d48497ffd94f849437dac95c10622edafab68/Samples/CollectibleCardGame/SharedCode/Player/PlayerActions.Locks.cs,False,
+3,zsumz/zrelease,https://github.com/zsumz/zrelease/blob/9b2b63f1e7cd7b3fbb83bc3cc73c1212ddef926f/actions.lock.json,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/contexts/overflow/actions.lock.json,False,
+3,dto-btn/canchat-labs,https://github.com/dto-btn/canchat-labs/blob/40e8b742c5f1a37144a9bd5e82ec841a8f1e1484/openwebui/github/workflows/actions.lock,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/contexts/timepicker/actions.lock.json,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/contexts/datepicker/actions.lock.json,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/contexts/checkboxes/actions.lock.json,False,
+3,hyperswine/coscad,https://github.com/hyperswine/coscad/blob/69f2ee9234cd73fe2f47e47d01f735d3189c1815/ci-actions.lock.json,False,
+3,Rigoluso/Template-kl-dbutik,https://github.com/Rigoluso/Template-kl-dbutik/blob/5fc8b0765addd060d0da4a3ad1b8766bc1411da4/ci-actions.lock.json,False,
+3,ContainX/openstack4j.com,https://github.com/ContainX/openstack4j.com/blob/94d7bd6a32595cffb93667d3640cb9b279adeea5/javadoc/org/openstack4j/openstack/compute/domain/actions/BasicActions.Lock.html,False,
+3,nijatva/nijatva-templates,https://github.com/nijatva/nijatva-templates/blob/8c342b442e56631fe23e7d6a8af202080f46d29d/pins/actions.lock.yml,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/contexts/users_select/actions.lock.json,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/contexts/static_select/actions.lock.json,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/contexts/radio_buttons/actions.lock.json,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/contexts/datetimepicker/actions.lock.json,False,
+3,rohanparmar/engram,https://github.com/rohanparmar/engram/blob/4151aa63b11a352c9e2c6051beab5f3c41badb66/config/actions.lock.json,False,
+3,orielhaim/Zup,https://github.com/orielhaim/Zup/blob/5522f9c10a12554192ebf058de036e1a7527e395/github-actions.lock.json,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/catalog/input/dispatches-actions.lock.json,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/contexts/external_select/actions.lock.json,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/contexts/channels_select/actions.lock.json,False,
+3,shruggietech/insonic,https://github.com/shruggietech/insonic/blob/7c78c9333586dc7912657ebd04f0b55b30d007f1/scripts/bootstrap-actions.lock.json,False,
+3,amichne/slopsentral,https://github.com/amichne/slopsentral/blob/3cfd7f941588b78c2f8e607c7dd1698a995b7cb1/source/skills/github-ci-operations/scripts/ci_wait_for_actions.lock,False,
+3,akupheaws/End-to-End-DevSecOps-on-AWS,https://github.com/akupheaws/End-to-End-DevSecOps-on-AWS/blob/a9d7c787da780134098771f38dff12ed1d9ba5a9/security/actions.lock.json,False,
+3,sandeshbagmare/prompt-review,https://github.com/sandeshbagmare/prompt-review/blob/09bb04fda8b2c81f7c661751e6fedb7271b31232/docs/site/actions.lock.json,False,
+3,slipalison/github-workflows,https://github.com/slipalison/github-workflows/blob/892e6ef5483569a54b712346ecdb81f69fb808d8/actions.lock.json,False,
+3,sherbondy/unity-polyspecs,https://github.com/sherbondy/unity-polyspecs/blob/d160244cb38589290ff96db39d84d56492a115ce/Validation/actions.lock.json,False,
+3,2718labs/github-repository-template,https://github.com/2718labs/github-repository-template/blob/ae7e1d5afc2d25e7365bbc2638ae9392bec08e4c/governance/actions.lock.json,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/contexts/conversations_select/actions.lock.json,False,
+3,ContainX/openstack4j.com,https://github.com/ContainX/openstack4j.com/blob/94d7bd6a32595cffb93667d3640cb9b279adeea5/javadoc/org/openstack4j/openstack/compute/domain/actions/class-use/BasicActions.Lock.html,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/catalog/input/dispatches-custom-actions.lock.json,False,
+3,QuicklyIterateTheSoftware/qits-projects-goservice,https://github.com/QuicklyIterateTheSoftware/qits-projects-goservice/blob/cbc8267b8314b9d65ca7ff5c283cfed367320fe7/docs/actions.lock.json,False,
+3,Dan1el-M/Aroundate,https://github.com/Dan1el-M/Aroundate/blob/daf94c4ff4d056229c11936175d21c1d1f991053/infra/actions.lock.json,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/extra/fidelity/message-attachments/actions.lock.json,False,
+3,xiao222xian/LEANCLUB,https://github.com/xiao222xian/LEANCLUB/blob/747e40d1247cdbdbc8dafdbad8754d6b47286899/deploy/ci/actions.lock.json,False,
+3,Easton97-Jens/ModSecurity-test-Framework,https://github.com/Easton97-Jens/ModSecurity-test-Framework/blob/421221daff5987e164bb1a748e7fd9ff01e68c10/ci/tooling/connector-actions.lock.json,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/catalog/card-and-carousel/card-header-and-actions.lock.json,False,
+3,nkootstra/block-kit,https://github.com/nkootstra/block-kit/blob/55b200c6c6bcec58ad32dfbad97ba30b6e416133/fixtures/catalog/card-and-carousel/card-with-three-actions.lock.json,False,
+3,felipemenezes25000-spec/cadencia,https://github.com/felipemenezes25000-spec/cadencia/blob/fb14592909c97dcbae872ca46f0f4b6a9c5a5ed8/packages/authz/actions.lock.json,False,
+3,Zach424/MyFitness,https://github.com/Zach424/MyFitness/blob/77fce3e6b1903bb8a781380171e7231dcf9e4d30/infra/ci/github-actions.lock.json,False,
+3,ORESoftware/ores-comparisons,https://github.com/ORESoftware/ores-comparisons/blob/0611a3201d799c17e2a41ed6654982639b7806a5/governance/github-actions.lock.json,False,
+3,CheatEngineNet/CheatEngine.Client,https://github.com/CheatEngineNet/CheatEngine.Client/blob/f5c04ff092cc3bfcdf891ef505f2ad7e720d8cb6/eng/locks/net11/source/CheatEngine.Client.Abstractions.lock.json,False,
+3,webdsl/webdsl-legacy-repo,https://github.com/webdsl/webdsl-legacy-repo/blob/0a78926ff988ed8d56ae90aed782aa16072be87d/mark1/trunk/wiki1/data/EelcoVisser/TransformationsForAbstractions.lock,False,
+3,CheatEngineNet/CheatEngine.Client,https://github.com/CheatEngineNet/CheatEngine.Client/blob/f5c04ff092cc3bfcdf891ef505f2ad7e720d8cb6/eng/locks/net11/packages/CheatEngine.Client.Abstractions.lock.json,False,
+3,vamegah/order-management-platform,https://github.com/vamegah/order-management-platform/blob/52c36b202b3ef656a94a170ba3ef175c03f5a259/infrastructure/release/actions.lock.json,False,
+3,evan-hines-js/hackman-test,https://github.com/evan-hines-js/hackman-test/blob/1907d4045decc3ad7d1535e84052c014ba85dde6/deploy/lab/java-release/actions.lock.json,False,
+3,amichne/slopsentral,https://github.com/amichne/slopsentral/blob/3cfd7f941588b78c2f8e607c7dd1698a995b7cb1/.agents/plugins/software-engineering/skills/github-ci-operations/scripts/ci_wait_for_actions.lock,False,
+3,hyperpolymath/gitbot-fleet,https://github.com/hyperpolymath/gitbot-fleet/blob/39057b03e4dd0ee382ec0bd4939594e3c4bac6a1/docs/migrations/secret-scanner-cicd-suite/patches/actions.lock.patch,False,
+3,JHRubergelocom/BusinessSolutions,https://github.com/JHRubergelocom/BusinessSolutions/blob/d7fa4afc50d1cc542fc4b867fd55a9b6953d88ee/Scripting/datev_accounting/sol.datev.accounting.ix.actions.LockAndUnlockInvoice.js,False,
+3,jaeminsongdev/hwpx-agent,https://github.com/jaeminsongdev/hwpx-agent/blob/1c2e6f69335b76d863b363aab71441ed80410238/security/github-actions.lock.json,False,
+3,Xaxis/blocklore.space,https://github.com/Xaxis/blocklore.space/blob/d457b598bdafa7873489eafe9e01afa13718e30a/knowledge/claims/transactions/transactions.locktime-threshold.yaml,False,
+4,freeCodeCamp/freeCodeCamp,https://github.com/freeCodeCamp/freeCodeCamp/blob/08edc915ecdfca7dd56694a56c8800095f8b7b61/.github/workflows/actions.lock,True,
+4,ohmyzsh/ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/fb8eb6ccb610ea99351a3c8bb76d147f2571fd02/.github/workflows/actions.lock,True,
+4,scikit-learn/scikit-learn,https://github.com/scikit-learn/scikit-learn/blob/19ff926374d1c6616749c8af51052e39157ac448/.github/workflows/actions.lock,True,
+4,home-assistant/core,https://github.com/home-assistant/core/blob/1be42ca9bf775efb7202bce3ab6d63b4981a3ae7/.github/workflows/actions.lock,True,
+4,python/cpython,https://github.com/python/cpython/blob/b3fb63549b87092e795c4d514a0a3faf1cc60808/.github/workflows/actions.lock,True,
+4,open-webui/open-webui,https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/.github/workflows/actions.lock,True,
+4,fastapi/fastapi,https://github.com/fastapi/fastapi/blob/0a3e1fb457630be2825290c25cb681d915560c32/.github/workflows/actions.lock,True,
+4,rust-unofficial/awesome-rust,https://github.com/rust-unofficial/awesome-rust/blob/b94c4538183e0c0ebe900168db53077907adcc58/.github/workflows/actions.lock,True,
+4,traefik/traefik,https://github.com/traefik/traefik/blob/b66bd2d9997f3e101644213552880acd6442bf78/.github/workflows/actions.lock,True,
+4,huginn/huginn,https://github.com/huginn/huginn/blob/58a01bc0bd649b4c5b1448235b53de514103903d/.github/workflows/actions.lock,True,
+4,square/leakcanary,https://github.com/square/leakcanary/blob/d130713b7902f622e8c964978a5c82b1a672d063/.github/workflows/actions.lock,True,
+4,WerWolv/ImHex,https://github.com/WerWolv/ImHex/blob/6e03e05576d88dba6b98eb9050af18e8ddd1d967/.github/workflows/actions.lock,True,
+4,storytold/photocraft,https://github.com/storytold/photocraft/blob/dd26bb63904d449da986489be00fd805a901b842/.github/workflows/actions.lock,True,
+4,LadybirdBrowser/ladybird,https://github.com/LadybirdBrowser/ladybird/blob/28ff7c0a2e9f26b302c3df2f75af41cbdcdaebfe/.github/workflows/actions.lock,True,
+4,icsharpcode/ILSpy,https://github.com/icsharpcode/ILSpy/blob/86df30dc16d7ada296d44d1ee4f4715b4044c2b9/.github/workflows/actions.lock,True,
+4,ai-job-search-dev/ai-job-search,https://github.com/ai-job-search-dev/ai-job-search/blob/6af107c30b3b57598b7fd68990655924734b337f/.github/workflows/actions.lock,True,
+4,coollabsio/coolify,https://github.com/coollabsio/coolify/blob/077debbb7ba728a12332f3243424d8cc425e1121/.github/workflows/actions.lock,True,
+4,danielmiessler/Fabric,https://github.com/danielmiessler/Fabric/blob/1658e235b2c4f1e9df50d38fab7133bc1dbed531/.github/workflows/actions.lock,True,
+4,square/picasso,https://github.com/square/picasso/blob/525c524ec961b49150e5b7cb6d5fa0dad70296b2/.github/workflows/actions.lock,True,
+4,jqlang/jq,https://github.com/jqlang/jq/blob/1c990a4770bb524ffe45cbc64e4b37b157d6d98d/.github/workflows/actions.lock,True,
+4,fastapi/full-stack-fastapi-template,https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/.github/workflows/actions.lock,True,
+4,dotnet/efcore,https://github.com/dotnet/efcore/blob/3ee9c3f6a895da5e9888d8c44b5710d9d2761f9e/.github/workflows/actions.lock,True,
+4,micro/go-micro,https://github.com/micro/go-micro/blob/554c29731e3bcbd8129b90e78865065075dccd5e/.github/workflows/actions.lock,True,
+4,multica-ai/multica,https://github.com/multica-ai/multica/blob/264c011402a2d007537af498402fdd416c86d8a8/.github/workflows/actions.lock,True,
+4,cheeriojs/cheerio,https://github.com/cheeriojs/cheerio/blob/adaa19bc053d4cf9f50631c2eb4fd8d6063fefc2/.github/workflows/actions.lock,True,
+4,storytold/artcraft,https://github.com/storytold/artcraft/blob/b010d8e145be4a4b88173d0a21eb45892ea006f3/.github/workflows/actions.lock,True,
+4,janhq/jan,https://github.com/janhq/jan/blob/49a84bdeaebdfc0f36c00f252eb638f516a48432/.github/workflows/actions.lock,True,
+4,vitessio/vitess,https://github.com/vitessio/vitess/blob/f417c082a765cd6a23df714ae515bb93d16c0afb/.github/workflows/actions.lock,True,
+4,omacom/omarchy,https://github.com/omacom/omarchy/blob/546b07df7bef77727d4bc9304d655d520f94e0fb/.github/workflows/actions.lock,True,
+4,oracle/graal,https://github.com/oracle/graal/blob/303b96fef9b26c1a1c4c6d4fe1f80602dd638b57/.github/workflows/actions.lock,True,
+4,microsoft/winget-cli,https://github.com/microsoft/winget-cli/blob/3cd30920bb9b603bf350f92ec8578a9be9d68543/.github/workflows/actions.lock,True,
+4,HeyPuter/puter,https://github.com/HeyPuter/puter/blob/4201cd281da2e635eba3f0961d599bc0f75b2e7b/.github/workflows/actions.lock,True,
+4,juanfont/headscale,https://github.com/juanfont/headscale/blob/fe073de1c621ce3f729145a1271c8c2d70d42fb4/.github/workflows/actions.lock,True,
+4,qishibo/AnotherRedisDesktopManager,https://github.com/qishibo/AnotherRedisDesktopManager/blob/52ab9564623f3aaaaebadebf5715bdb1ac5dd747/.github/workflows/actions.lock,True,
+4,docsifyjs/docsify,https://github.com/docsifyjs/docsify/blob/ff05aaaceb9d6c5d8e7b72dfbcd7b855b6a7dd5c/.github/workflows/actions.lock,True,
+4,crystal-lang/crystal,https://github.com/crystal-lang/crystal/blob/89d8c92a8d49ab7f2bf6661b4d884e24722ad712/.github/workflows/actions.lock,True,
+4,nats-io/nats-server,https://github.com/nats-io/nats-server/blob/164418744058e704ded16bd015c6804e6c06b5c0/.github/workflows/actions.lock,True,
+4,pydantic/pydantic,https://github.com/pydantic/pydantic/blob/46d5cfee040fbf054d1cf761dc834b7c70bcdfbb/.github/workflows/actions.lock,True,
+4,MaterialDesignInXAML/MaterialDesignInXamlToolkit,https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/blob/b003e94d61239b5e417aebdac7e48f5211cdd072/.github/workflows/actions.lock,True,
+4,codecentric/spring-boot-admin,https://github.com/codecentric/spring-boot-admin/blob/9d79006e78efcddeae8234cf199c446531b2941f/.github/workflows/actions.lock,True,
+4,backstage/backstage,https://github.com/backstage/backstage/blob/5e2a79a29fc2677ae5930a53dca588107ca5e33d/.github/workflows/actions.lock,True,
+4,qier222/YesPlayMusic,https://github.com/qier222/YesPlayMusic/blob/e87b5fb4bbb11f84843df4f0d6e8cd2ab85f0ca7/.github/workflows/actions.lock,True,
+4,actix/actix-web,https://github.com/actix/actix-web/blob/abda0a5bf7b0bd49de6bb01a9016584fa11e9876/.github/workflows/actions.lock,True,
+4,PostHog/posthog,https://github.com/PostHog/posthog/blob/91bf421c3992a75773e7b2a5194978f76b57fa22/.github/workflows/actions.lock,True,
+4,apollographql/apollo-client,https://github.com/apollographql/apollo-client/blob/6da69fa5053832fdc507536c07cc535510efb6bf/.github/workflows/actions.lock,True,
+4,go-sql-driver/mysql,https://github.com/go-sql-driver/mysql/blob/ecd0b6f093c6713588a52e27eae1216098146ed5/.github/workflows/actions.lock,True,
+4,ml-explore/mlx,https://github.com/ml-explore/mlx/blob/dc57a4699930bb992b7add01b652207a27971dea/.github/workflows/actions.lock,True,
+4,juspay/hyperswitch,https://github.com/juspay/hyperswitch/blob/d5c283a71c49274127d60655a236e5e1dccdd869/.github/workflows/actions.lock,True,
+4,CodeByZach/pace,https://github.com/CodeByZach/pace/blob/eb7d40c547968c053db902b429aaf35de08d1181/.github/workflows/actions.lock,True,
+4,GopeedLab/gopeed,https://github.com/GopeedLab/gopeed/blob/07a18fab4a534de8e68e20b83e01e92193963fd4/.github/workflows/actions.lock,True,
+4,getzep/graphiti,https://github.com/getzep/graphiti/blob/3141503f1d3bd4890addd024bfb9ea498719c238/.github/workflows/actions.lock,True,
+4,fruitcake/laravel-debugbar,https://github.com/fruitcake/laravel-debugbar/blob/1084bd3af309f84962258418ddd243369ee673cb/.github/workflows/actions.lock,True,
+4,opf/openproject,https://github.com/opf/openproject/blob/2d6b0a3378bd9d9a3e54a157915f80b027b54db2/.github/workflows/actions.lock,True,
+4,DayuanJiang/next-ai-draw-io,https://github.com/DayuanJiang/next-ai-draw-io/blob/274d7d9e19cfe04c9c9ecbba9fc4feed1c2a8e4f/.github/workflows/actions.lock,True,
+4,gitbucket/gitbucket,https://github.com/gitbucket/gitbucket/blob/3413a51a9f64649aebc2e06a26bd1e8ed7dc7e9f/.github/workflows/actions.lock,True,
+4,airbytehq/airbyte,https://github.com/airbytehq/airbyte/blob/ab668d2438f7cbf1a170860bb70e6c143c0c05ff/.github/workflows/actions.lock,True,
+4,Gallopsled/pwntools,https://github.com/Gallopsled/pwntools/blob/c14d7326c1b45b14f660491cd315f08dbae9cc5e/.github/workflows/actions.lock,True,
+4,casey/just,https://github.com/casey/just/blob/54984023f64b1f35dceb82955ac245233f557ac0/.github/workflows/actions.lock,True,
+4,apify/crawlee,https://github.com/apify/crawlee/blob/d6ae190d0507390847e1cfe11c7bfc12a36a5b57/.github/workflows/actions.lock,True,
+4,vega/vega,https://github.com/vega/vega/blob/46984911bff6af61074d55bbf5d5a8e0dd277cf2/.github/workflows/actions.lock,True,
+4,python-pillow/Pillow,https://github.com/python-pillow/Pillow/blob/f34db3e58d77755d15f5b88ea15b45c5520427dc/.github/workflows/actions.lock,True,
+4,bytecodealliance/wasmtime,https://github.com/bytecodealliance/wasmtime/blob/85de7f208d80ddbce37ae7457bd836ed88af250c/.github/workflows/actions.lock,True,
+4,chef/chef,https://github.com/chef/chef/blob/a5409d714535edfeba25e53c667c355f3d447f03/.github/workflows/actions.lock,True,
+4,dotnet/BenchmarkDotNet,https://github.com/dotnet/BenchmarkDotNet/blob/8905ee695955ec2b6d8417fa2674ea11fc878dc6/.github/workflows/actions.lock,True,
+4,ente/ente,https://github.com/ente/ente/blob/70b07520b2da865deec2deb55562dcb39a61b0c0/.github/workflows/actions.lock,True,
+4,renovatebot/renovate,https://github.com/renovatebot/renovate/blob/246410637744e9c7311d87fa729644395bfa7bc7/.github/workflows/actions.lock,True,
+4,atuinsh/atuin,https://github.com/atuinsh/atuin/blob/a08e02d30b6a7fb695474e90d4382f48af304f1b/.github/workflows/actions.lock,True,
+4,karakeep-app/karakeep,https://github.com/karakeep-app/karakeep/blob/77ea55346c6da30bca38e0a4b66417fdf249efc3/.github/workflows/actions.lock,True,
+4,fastapi/sqlmodel,https://github.com/fastapi/sqlmodel/blob/b3b0b36a71ccb43662110e359bcc7a26c1379cda/.github/workflows/actions.lock,True,
+4,diesel-rs/diesel,https://github.com/diesel-rs/diesel/blob/ec31752ba9133b27814064376e5824e5e1f072c6/.github/workflows/actions.lock,True,
+4,storytold/pdfcraft,https://github.com/storytold/pdfcraft/blob/04ca55ba5130260adc25934746d8f6a14d93fc09/.github/workflows/actions.lock,True,
+4,plantuml/plantuml,https://github.com/plantuml/plantuml/blob/961ebc83ee331db3e9b00051d5029e1faf868868/.github/workflows/actions.lock,True,
+4,esphome/esphome,https://github.com/esphome/esphome/blob/52e515148c5b25128dd0f69407c76c2fb7f16056/.github/workflows/actions.lock,True,
+4,jdx/mise,https://github.com/jdx/mise/blob/4be272c690523a3b443ee872e721610a60ab8868/.github/workflows/actions.lock,True,
+4,square/moshi,https://github.com/square/moshi/blob/fda59acd68a0fc884c16f659fcaa899d67d3e7ec/.github/workflows/actions.lock,True,
+4,raspberrypi/documentation,https://github.com/raspberrypi/documentation/blob/691dd2728542b8fe9942d92e195616a04547ee27/.github/workflows/actions.lock,True,
+4,open-policy-agent/opa,https://github.com/open-policy-agent/opa/blob/229de47370d1f7b118a06d6cf7108cccdaef9edf/.github/workflows/actions.lock,True,
+4,openatx/uiautomator2,https://github.com/openatx/uiautomator2/blob/c6e5aed6780cd0446b090eaaf9b5b2448d4d4be7/.github/workflows/actions.lock,True,
+4,storytold/filmcraft,https://github.com/storytold/filmcraft/blob/fe83bceacc9a6f808212da72866065186cff4f64/.github/workflows/actions.lock,True,
+4,fastapi/typer,https://github.com/fastapi/typer/blob/df43d462110b7ae60c85fa1f9012e3ff14b498a2/.github/workflows/actions.lock,True,
+4,storytold/wordcraft,https://github.com/storytold/wordcraft/blob/698928a4827109dd1950440645dc412356da6c59/.github/workflows/actions.lock,True,
+4,nikitabobko/AeroSpace,https://github.com/nikitabobko/AeroSpace/blob/0f0fc0e36e61f3a39a834c2073cb17fad24ad5f7/.github/workflows/actions.lock,True,
+4,vuejs/vitepress,https://github.com/vuejs/vitepress/blob/82705dd4c47e349ca05fab497283b5fa618f43b7/.github/workflows/actions.lock,True,
+4,LibreCAD/LibreCAD,https://github.com/LibreCAD/LibreCAD/blob/100505d70b02b0d0e108ee542d94267081c1db79/.github/workflows/actions.lock,True,
+4,actix/actix,https://github.com/actix/actix/blob/6816b53888049112878ccaad36f7deb89e096e4c/.github/workflows/actions.lock,True,
+4,go-task/task,https://github.com/go-task/task/blob/4c185856d69ca9924e9d7340b9aa2489a62ee4fe/.github/workflows/actions.lock,True,
+4,Cog-Creators/Red-DiscordBot,https://github.com/Cog-Creators/Red-DiscordBot/blob/e508fe8bb1c9345d6ed835450960e9631fdb3e66/.github/workflows/actions.lock,True,
+4,opensourcepos/opensourcepos,https://github.com/opensourcepos/opensourcepos/blob/267c43b4e2389011911cb142d98f014e2f96c0a0/.github/workflows/actions.lock,True,
+4,akitaonrails/ai-memory,https://github.com/akitaonrails/ai-memory/blob/5d22708a12e72bce1e5a69ca947abc1b20a37ad2/.github/workflows/actions.lock,True,
+4,mlfoundations/open_clip,https://github.com/mlfoundations/open_clip/blob/f5808583cc3c751cc1ef5e6626507cd84a0cae7d/.github/workflows/actions.lock,True,
+4,hadley/r4ds,https://github.com/hadley/r4ds/blob/6c72633840568649c0a597f82b648a5eba65f3f5/.github/workflows/actions.lock,True,
+4,go-swagger/go-swagger,https://github.com/go-swagger/go-swagger/blob/4dc04cc16968b9b1f642aba946f8ddb02b7a03f8/.github/workflows/actions.lock,True,
+4,storytold/lightcraft,https://github.com/storytold/lightcraft/blob/72cf178b73ca75a37e72b4267d8fa2fc8e356224/.github/workflows/actions.lock,True,
+4,browserless/browserless,https://github.com/browserless/browserless/blob/80cc0fb34df1062ab6a76205ea9ca2c4a340190b/.github/workflows/actions.lock,True,
+4,simular-ai/Agent-S,https://github.com/simular-ai/Agent-S/blob/0f8e93be3e36d721c63ab332b5feb22c2d29b671/.github/workflows/actions.lock,True,
+4,jeessy2/ddns-go,https://github.com/jeessy2/ddns-go/blob/624785d5d667a4c5d8f7106d24daceef7c16e1aa/.github/workflows/actions.lock,True,
+4,home-assistant/operating-system,https://github.com/home-assistant/operating-system/blob/22fca76ee364ea7d7247bb278e79a06c1f50c85e/.github/workflows/actions.lock,True,
+4,tsuru/tsuru,https://github.com/tsuru/tsuru/blob/9e870d7f7ea10a864a0d24be2a598857e69b9a0b/.github/workflows/actions.lock,True,
+4,Kludex/uvicorn,https://github.com/Kludex/uvicorn/blob/2a9369d442e16d565f51f70d3520dfd7cfcbc87b/.github/workflows/actions.lock,True,
+4,WinMerge/winmerge,https://github.com/WinMerge/winmerge/blob/23c7d27e6135cb399168b8a1e87cc653a1fe6e9d/.github/workflows/actions.lock,True,
+5,ohmyzsh/ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/fb8eb6ccb610ea99351a3c8bb76d147f2571fd02/.github/workflows/actions.lock,True,
+5,freeCodeCamp/freeCodeCamp,https://github.com/freeCodeCamp/freeCodeCamp/blob/08edc915ecdfca7dd56694a56c8800095f8b7b61/.github/workflows/actions.lock,True,
+5,rust-unofficial/awesome-rust,https://github.com/rust-unofficial/awesome-rust/blob/b94c4538183e0c0ebe900168db53077907adcc58/.github/workflows/actions.lock,True,
+5,storytold/photocraft,https://github.com/storytold/photocraft/blob/dd26bb63904d449da986489be00fd805a901b842/.github/workflows/actions.lock,True,
+5,open-webui/open-webui,https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/.github/workflows/actions.lock,True,
+5,fastapi/fastapi,https://github.com/fastapi/fastapi/blob/0a3e1fb457630be2825290c25cb681d915560c32/.github/workflows/actions.lock,True,
+5,square/picasso,https://github.com/square/picasso/blob/525c524ec961b49150e5b7cb6d5fa0dad70296b2/.github/workflows/actions.lock,True,
+5,python/cpython,https://github.com/python/cpython/blob/b3fb63549b87092e795c4d514a0a3faf1cc60808/.github/workflows/actions.lock,True,
+5,scikit-learn/scikit-learn,https://github.com/scikit-learn/scikit-learn/blob/19ff926374d1c6616749c8af51052e39157ac448/.github/workflows/actions.lock,True,
+5,ai-job-search-dev/ai-job-search,https://github.com/ai-job-search-dev/ai-job-search/blob/6af107c30b3b57598b7fd68990655924734b337f/.github/workflows/actions.lock,True,
+5,danielmiessler/Fabric,https://github.com/danielmiessler/Fabric/blob/1658e235b2c4f1e9df50d38fab7133bc1dbed531/.github/workflows/actions.lock,True,
+5,omacom/omarchy,https://github.com/omacom/omarchy/blob/546b07df7bef77727d4bc9304d655d520f94e0fb/.github/workflows/actions.lock,True,
+5,microsoft/winget-cli,https://github.com/microsoft/winget-cli/blob/3cd30920bb9b603bf350f92ec8578a9be9d68543/.github/workflows/actions.lock,True,
+5,icsharpcode/ILSpy,https://github.com/icsharpcode/ILSpy/blob/86df30dc16d7ada296d44d1ee4f4715b4044c2b9/.github/workflows/actions.lock,True,
+5,square/leakcanary,https://github.com/square/leakcanary/blob/d130713b7902f622e8c964978a5c82b1a672d063/.github/workflows/actions.lock,True,
+5,docsifyjs/docsify,https://github.com/docsifyjs/docsify/blob/ff05aaaceb9d6c5d8e7b72dfbcd7b855b6a7dd5c/.github/workflows/actions.lock,True,
+5,huginn/huginn,https://github.com/huginn/huginn/blob/58a01bc0bd649b4c5b1448235b53de514103903d/.github/workflows/actions.lock,True,
+5,qier222/YesPlayMusic,https://github.com/qier222/YesPlayMusic/blob/e87b5fb4bbb11f84843df4f0d6e8cd2ab85f0ca7/.github/workflows/actions.lock,True,
+5,home-assistant/core,https://github.com/home-assistant/core/blob/1be42ca9bf775efb7202bce3ab6d63b4981a3ae7/.github/workflows/actions.lock,True,
+5,go-sql-driver/mysql,https://github.com/go-sql-driver/mysql/blob/ecd0b6f093c6713588a52e27eae1216098146ed5/.github/workflows/actions.lock,True,
+5,storytold/artcraft,https://github.com/storytold/artcraft/blob/b010d8e145be4a4b88173d0a21eb45892ea006f3/.github/workflows/actions.lock,True,
+5,CodeByZach/pace,https://github.com/CodeByZach/pace/blob/eb7d40c547968c053db902b429aaf35de08d1181/.github/workflows/actions.lock,True,
+5,getzep/graphiti,https://github.com/getzep/graphiti/blob/3141503f1d3bd4890addd024bfb9ea498719c238/.github/workflows/actions.lock,True,
+5,dotnet/efcore,https://github.com/dotnet/efcore/blob/3ee9c3f6a895da5e9888d8c44b5710d9d2761f9e/.github/workflows/actions.lock,True,
+5,fastapi/full-stack-fastapi-template,https://github.com/fastapi/full-stack-fastapi-template/blob/7578e890e346fad139e34ce8900fd6b72ef7ccb1/.github/workflows/actions.lock,True,
+5,traefik/traefik,https://github.com/traefik/traefik/blob/b66bd2d9997f3e101644213552880acd6442bf78/.github/workflows/actions.lock,True,
+5,chef/chef,https://github.com/chef/chef/blob/a5409d714535edfeba25e53c667c355f3d447f03/.github/workflows/actions.lock,True,
+5,coollabsio/coolify,https://github.com/coollabsio/coolify/blob/077debbb7ba728a12332f3243424d8cc425e1121/.github/workflows/actions.lock,True,
+5,MaterialDesignInXAML/MaterialDesignInXamlToolkit,https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/blob/b003e94d61239b5e417aebdac7e48f5211cdd072/.github/workflows/actions.lock,True,
+5,qishibo/AnotherRedisDesktopManager,https://github.com/qishibo/AnotherRedisDesktopManager/blob/52ab9564623f3aaaaebadebf5715bdb1ac5dd747/.github/workflows/actions.lock,True,
+5,jqlang/jq,https://github.com/jqlang/jq/blob/1c990a4770bb524ffe45cbc64e4b37b157d6d98d/.github/workflows/actions.lock,True,
+5,WerWolv/ImHex,https://github.com/WerWolv/ImHex/blob/6e03e05576d88dba6b98eb9050af18e8ddd1d967/.github/workflows/actions.lock,True,
+5,fruitcake/laravel-debugbar,https://github.com/fruitcake/laravel-debugbar/blob/1084bd3af309f84962258418ddd243369ee673cb/.github/workflows/actions.lock,True,
+5,square/moshi,https://github.com/square/moshi/blob/fda59acd68a0fc884c16f659fcaa899d67d3e7ec/.github/workflows/actions.lock,True,
+5,raspberrypi/documentation,https://github.com/raspberrypi/documentation/blob/691dd2728542b8fe9942d92e195616a04547ee27/.github/workflows/actions.lock,True,
+5,LadybirdBrowser/ladybird,https://github.com/LadybirdBrowser/ladybird/blob/28ff7c0a2e9f26b302c3df2f75af41cbdcdaebfe/.github/workflows/actions.lock,True,
+5,cheeriojs/cheerio,https://github.com/cheeriojs/cheerio/blob/adaa19bc053d4cf9f50631c2eb4fd8d6063fefc2/.github/workflows/actions.lock,True,
+5,oracle/graal,https://github.com/oracle/graal/blob/303b96fef9b26c1a1c4c6d4fe1f80602dd638b57/.github/workflows/actions.lock,True,
+5,micro/go-micro,https://github.com/micro/go-micro/blob/554c29731e3bcbd8129b90e78865065075dccd5e/.github/workflows/actions.lock,True,
+5,ml-explore/mlx,https://github.com/ml-explore/mlx/blob/dc57a4699930bb992b7add01b652207a27971dea/.github/workflows/actions.lock,True,
+5,storytold/filmcraft,https://github.com/storytold/filmcraft/blob/fe83bceacc9a6f808212da72866065186cff4f64/.github/workflows/actions.lock,True,
+5,storytold/wordcraft,https://github.com/storytold/wordcraft/blob/698928a4827109dd1950440645dc412356da6c59/.github/workflows/actions.lock,True,
+5,HeyPuter/puter,https://github.com/HeyPuter/puter/blob/4201cd281da2e635eba3f0961d599bc0f75b2e7b/.github/workflows/actions.lock,True,
+5,nikitabobko/AeroSpace,https://github.com/nikitabobko/AeroSpace/blob/0f0fc0e36e61f3a39a834c2073cb17fad24ad5f7/.github/workflows/actions.lock,True,
+5,casey/just,https://github.com/casey/just/blob/54984023f64b1f35dceb82955ac245233f557ac0/.github/workflows/actions.lock,True,
+5,Gallopsled/pwntools,https://github.com/Gallopsled/pwntools/blob/c14d7326c1b45b14f660491cd315f08dbae9cc5e/.github/workflows/actions.lock,True,
+5,multica-ai/multica,https://github.com/multica-ai/multica/blob/264c011402a2d007537af498402fdd416c86d8a8/.github/workflows/actions.lock,True,
+5,codecentric/spring-boot-admin,https://github.com/codecentric/spring-boot-admin/blob/9d79006e78efcddeae8234cf199c446531b2941f/.github/workflows/actions.lock,True,
+5,nats-io/nats-server,https://github.com/nats-io/nats-server/blob/164418744058e704ded16bd015c6804e6c06b5c0/.github/workflows/actions.lock,True,
+5,vuejs/vitepress,https://github.com/vuejs/vitepress/blob/82705dd4c47e349ca05fab497283b5fa618f43b7/.github/workflows/actions.lock,True,
+5,hadley/r4ds,https://github.com/hadley/r4ds/blob/6c72633840568649c0a597f82b648a5eba65f3f5/.github/workflows/actions.lock,True,
+5,storytold/lightcraft,https://github.com/storytold/lightcraft/blob/72cf178b73ca75a37e72b4267d8fa2fc8e356224/.github/workflows/actions.lock,True,
+5,WinMerge/winmerge,https://github.com/WinMerge/winmerge/blob/23c7d27e6135cb399168b8a1e87cc653a1fe6e9d/.github/workflows/actions.lock,True,
+5,storytold/pdfcraft,https://github.com/storytold/pdfcraft/blob/04ca55ba5130260adc25934746d8f6a14d93fc09/.github/workflows/actions.lock,True,
+5,gitbucket/gitbucket,https://github.com/gitbucket/gitbucket/blob/3413a51a9f64649aebc2e06a26bd1e8ed7dc7e9f/.github/workflows/actions.lock,True,
+5,crystal-lang/crystal,https://github.com/crystal-lang/crystal/blob/89d8c92a8d49ab7f2bf6661b4d884e24722ad712/.github/workflows/actions.lock,True,
+5,mlfoundations/open_clip,https://github.com/mlfoundations/open_clip/blob/f5808583cc3c751cc1ef5e6626507cd84a0cae7d/.github/workflows/actions.lock,True,
+5,openatx/uiautomator2,https://github.com/openatx/uiautomator2/blob/c6e5aed6780cd0446b090eaaf9b5b2448d4d4be7/.github/workflows/actions.lock,True,
+5,abraham/twitteroauth,https://github.com/abraham/twitteroauth/blob/311cc9c34eeee97c113643c02c64ffa5246dcd1d/.github/workflows/actions.lock,True,
+5,GopeedLab/gopeed,https://github.com/GopeedLab/gopeed/blob/07a18fab4a534de8e68e20b83e01e92193963fd4/.github/workflows/actions.lock,True,
+5,jeessy2/ddns-go,https://github.com/jeessy2/ddns-go/blob/624785d5d667a4c5d8f7106d24daceef7c16e1aa/.github/workflows/actions.lock,True,
+5,juanfont/headscale,https://github.com/juanfont/headscale/blob/fe073de1c621ce3f729145a1271c8c2d70d42fb4/.github/workflows/actions.lock,True,
+5,fastapi/sqlmodel,https://github.com/fastapi/sqlmodel/blob/b3b0b36a71ccb43662110e359bcc7a26c1379cda/.github/workflows/actions.lock,True,
+5,apollographql/apollo-client,https://github.com/apollographql/apollo-client/blob/6da69fa5053832fdc507536c07cc535510efb6bf/.github/workflows/actions.lock,True,
+5,DayuanJiang/next-ai-draw-io,https://github.com/DayuanJiang/next-ai-draw-io/blob/274d7d9e19cfe04c9c9ecbba9fc4feed1c2a8e4f/.github/workflows/actions.lock,True,
+5,juspay/hyperswitch,https://github.com/juspay/hyperswitch/blob/d5c283a71c49274127d60655a236e5e1dccdd869/.github/workflows/actions.lock,True,
+5,storytold/cadcraft,https://github.com/storytold/cadcraft/blob/7db6e1cccb304e5ac1a02d7d9654bbc023434d61/.github/workflows/actions.lock,True,
+5,pydantic/pydantic,https://github.com/pydantic/pydantic/blob/46d5cfee040fbf054d1cf761dc834b7c70bcdfbb/.github/workflows/actions.lock,True,
+5,spring-io/initializr,https://github.com/spring-io/initializr/blob/c3845c7fe6419b1576ec11db23f23e2141b84110/.github/workflows/actions.lock,True,
+5,ZLMediaKit/ZLMediaKit,https://github.com/ZLMediaKit/ZLMediaKit/blob/8f3293b9c00e4d19eab2c17fc97736c1ce671fdf/.github/workflows/actions.lock,True,
+5,janhq/jan,https://github.com/janhq/jan/blob/49a84bdeaebdfc0f36c00f252eb638f516a48432/.github/workflows/actions.lock,True,
+5,dotnet/BenchmarkDotNet,https://github.com/dotnet/BenchmarkDotNet/blob/8905ee695955ec2b6d8417fa2674ea11fc878dc6/.github/workflows/actions.lock,True,
+5,vitessio/vitess,https://github.com/vitessio/vitess/blob/f417c082a765cd6a23df714ae515bb93d16c0afb/.github/workflows/actions.lock,True,
+5,actix/actix-web,https://github.com/actix/actix-web/blob/abda0a5bf7b0bd49de6bb01a9016584fa11e9876/.github/workflows/actions.lock,True,
+5,fastapi/typer,https://github.com/fastapi/typer/blob/df43d462110b7ae60c85fa1f9012e3ff14b498a2/.github/workflows/actions.lock,True,
+5,adamchainz/django-cors-headers,https://github.com/adamchainz/django-cors-headers/blob/e85f82858b321feac379c24ff98e6e5ac2062c9f/.github/workflows/actions.lock,True,
+5,bytecodealliance/wasmtime,https://github.com/bytecodealliance/wasmtime/blob/85de7f208d80ddbce37ae7457bd836ed88af250c/.github/workflows/actions.lock,True,
+5,backstage/backstage,https://github.com/backstage/backstage/blob/5e2a79a29fc2677ae5930a53dca588107ca5e33d/.github/workflows/actions.lock,True,
+5,actix/actix,https://github.com/actix/actix/blob/6816b53888049112878ccaad36f7deb89e096e4c/.github/workflows/actions.lock,True,
+5,storytold/gridcraft,https://github.com/storytold/gridcraft/blob/5b4f12c124b5f926ea4fdb6708f13f50ec67d0be/.github/workflows/actions.lock,True,
+5,apify/crawlee,https://github.com/apify/crawlee/blob/d6ae190d0507390847e1cfe11c7bfc12a36a5b57/.github/workflows/actions.lock,True,
+5,marytts/marytts,https://github.com/marytts/marytts/blob/59eaf04f901bcce666c0c609d683d645b46903ff/.github/workflows/actions.lock,True,
+5,opf/openproject,https://github.com/opf/openproject/blob/2d6b0a3378bd9d9a3e54a157915f80b027b54db2/.github/workflows/actions.lock,True,
+5,vega/vega,https://github.com/vega/vega/blob/46984911bff6af61074d55bbf5d5a8e0dd277cf2/.github/workflows/actions.lock,True,
+5,python-pillow/Pillow,https://github.com/python-pillow/Pillow/blob/f34db3e58d77755d15f5b88ea15b45c5520427dc/.github/workflows/actions.lock,True,
+5,karakeep-app/karakeep,https://github.com/karakeep-app/karakeep/blob/77ea55346c6da30bca38e0a4b66417fdf249efc3/.github/workflows/actions.lock,True,
+5,storytold/effectcraft,https://github.com/storytold/effectcraft/blob/c2edff5987e95295b69b6b0d1051792c9dec4205/.github/workflows/actions.lock,True,
+5,diesel-rs/diesel,https://github.com/diesel-rs/diesel/blob/ec31752ba9133b27814064376e5824e5e1f072c6/.github/workflows/actions.lock,True,
+5,PostHog/posthog,https://github.com/PostHog/posthog/blob/91bf421c3992a75773e7b2a5194978f76b57fa22/.github/workflows/actions.lock,True,
+5,LibChecker/LibChecker,https://github.com/LibChecker/LibChecker/blob/85b9269f4dffd2db6c9afdbba6d4db55135f5667/.github/workflows/actions.lock,True,
+5,pypa/pipx,https://github.com/pypa/pipx/blob/0804e40807c333b5fac3a3432747054ae26eed91/.github/workflows/actions.lock,True,
+5,storytold/figcraft,https://github.com/storytold/figcraft/blob/b60d368a2b85c2311cba94b400b4c52b5d4f75f7/.github/workflows/actions.lock,True,
+5,tsuru/tsuru,https://github.com/tsuru/tsuru/blob/9e870d7f7ea10a864a0d24be2a598857e69b9a0b/.github/workflows/actions.lock,True,
+5,Cog-Creators/Red-DiscordBot,https://github.com/Cog-Creators/Red-DiscordBot/blob/e508fe8bb1c9345d6ed835450960e9631fdb3e66/.github/workflows/actions.lock,True,
+5,atuinsh/atuin,https://github.com/atuinsh/atuin/blob/a08e02d30b6a7fb695474e90d4382f48af304f1b/.github/workflows/actions.lock,True,
+5,Shougo/dein.vim,https://github.com/Shougo/dein.vim/blob/d7cadc0644a72dd5cdb7cc147fdfd869f0f0c71b/.github/workflows/actions.lock,True,
+5,actix/examples,https://github.com/actix/examples/blob/a544230c06766e5abe9c440a7f601967195d385f/.github/workflows/actions.lock,True,
+5,rizsotto/Bear,https://github.com/rizsotto/Bear/blob/b2c3e7d0d0ffdd4bc1c81cca1a3b0b5d46049b96/.github/workflows/actions.lock,True,
+5,spring-io/start.spring.io,https://github.com/spring-io/start.spring.io/blob/a6ee3a367e4400526a0b6920befd0012604fe078/.github/workflows/actions.lock,True,
+5,kennethreitz/maya,https://github.com/kennethreitz/maya/blob/5493124f46a1e447c4910e0b674f6169dfa8dda0/.github/workflows/actions.lock,True,
+6,IndrajeetPatil/md2linkedin,https://github.com/IndrajeetPatil/md2linkedin/commit/7d10006783d26d7f7137a072c8629d3eb1f216c3,False,ci(actions): add workflow dependency lockfile (#179)
+6,carson-networks/budget,https://github.com/carson-networks/budget/commit/61e6abcd19bab1d6666a2d438f4c1037b2faa987,False,Migrate GitHub Actions from inline SHAs to actions.lock
+6,IndrajeetPatil/crosszip,https://github.com/IndrajeetPatil/crosszip/commit/0d1021c2e56de1c47717cc0be4f4f4269ff45c00,False,ci(actions): add workflow dependency lockfile (#178)
+6,openfoodfacts/openfoodfacts-web,https://github.com/openfoodfacts/openfoodfacts-web/commit/81963c835d14c64ea63a407dfe3b404cb4000f94,False,ci: add Verify Actions Lock workflow and update actions.lock (#1202)
+6,IndrajeetPatil/fuehrerscheintest,https://github.com/IndrajeetPatil/fuehrerscheintest/commit/fc98eceb651e96b5b03c13a82381b26b6e57204b,False,ci(actions): add workflow dependency lockfile and upgrade actions (#35)
+6,jluszcz/Elonulator,https://github.com/jluszcz/Elonulator/commit/4a59f4387534617f648d5ab2cfd5f7901d21e2e3,False,chore(actions): lock action versions in actions.lock (#60)
+6,openfoodfacts/openfoodfacts-ruby,https://github.com/openfoodfacts/openfoodfacts-ruby/commit/721356f29a021dc634c21d61f9d75ebd15721871,False,Merge pull request #190 from openfoodfacts/ci/actions-lock
+6,openfoodfacts/openfoodfacts-ai,https://github.com/openfoodfacts/openfoodfacts-ai/commit/bc5ef4150cc7eb726c428f4c4b69860c0e58eb22,False,ci: add gh-actions-lock workflow and lockfile (#391)
+6,jluszcz/AdventOfCode-rs,https://github.com/jluszcz/AdventOfCode-rs/commit/1aa147d4e45b60a7bef4960890c2c0e0c2cd5920,False,chore(actions): lock action versions in actions.lock (#53)
+6,spar100/repo,https://github.com/spar100/repo/commit/62e7ac679565e0dfa0cd31c4266bc9a633d76833,False,Generate actions.lock for trial workflows
+6,jluszcz/Seen,https://github.com/jluszcz/Seen/commit/35b0c674c804890f768703ff24aa66d379d01774,False,chore(actions): lock action versions in actions.lock (#64)
+6,IndrajeetPatil/local-llm-coding,https://github.com/IndrajeetPatil/local-llm-coding/commit/00c7eb5bc9a9d88ce6b07d4680343bad2c82c144,False,ci(actions): add workflow dependency lockfile and upgrade upload-pages-artifact (#29)
+6,CC-David-CC/texturecraft,https://github.com/CC-David-CC/texturecraft/commit/524b221a0dcb70686a23849ca6b7959564ec982e,False,ci: lock workflow actions through an actions.lock lockfile (#441)
+6,Prabhav-sys/filmcraft-automated,https://github.com/Prabhav-sys/filmcraft-automated/commit/d38888bbac7c28559a08272ecd4b76c45450f92f,False,ci: lock workflow actions through an actions.lock lockfile (#4721)
+6,jluszcz/LottoCheck,https://github.com/jluszcz/LottoCheck/commit/34cc423c5a9546ad8cb1585e5ad5bef06b236557,False,chore(actions): lock action versions in actions.lock (#88)
+6,openfoodfacts/nutripatrol,https://github.com/openfoodfacts/nutripatrol/commit/7e5a0279456fa2dddf112b320bad3bd9e7cc7bf0,False,ci: add Verify Actions Lock workflow and update actions.lock (#236)
+6,jluszcz/JakeSky-rs,https://github.com/jluszcz/JakeSky-rs/commit/5f961f592d11ad0ca42bb2b14871b32d299c7a4f,False,chore(actions): lock action versions in actions.lock (#157)
+6,valeriobelli/opencode-openrouter-budget,https://github.com/valeriobelli/opencode-openrouter-budget/commit/7b0d30faafe6c1394c57ef3c36f6afe744bb435c,False,chore(ci): switch GitHub Actions to actions.lock (#10)
+6,jluszcz/ListOfLists-rs,https://github.com/jluszcz/ListOfLists-rs/commit/1df7b468beb6b12bb79c321fb1f157824206b0ea,False,chore(actions): lock action versions in actions.lock (#168)
+6,devops-actions/load-available-actions,https://github.com/devops-actions/load-available-actions/commit/a475db89af2c03cd73d80ada03f31f5ec54a29ed,False,ci: lock workflow actions with actions.lock
+6,ObolNetwork/skills,https://github.com/ObolNetwork/skills/commit/97eddd192712d65514e9cfe82254116daa0e53fa,False,ci: lock GitHub Actions dependencies with actions.lock (#29)
+6,jluszcz/Funder,https://github.com/jluszcz/Funder/commit/7d6d900b9e887765deb8ae3cf7f90471476b19a6,False,chore(actions): lock action versions in actions.lock (#29)
+6,openfort-xyz/shamir-secret-sharing-go,https://github.com/openfort-xyz/shamir-secret-sharing-go/commit/4f06396eaf1d77071e0114840abe7e2052b5a4e9,False,ci: lock GitHub Actions with actions.lock (#3)
+6,iijlab/ssoview,https://github.com/iijlab/ssoview/commit/0b7880f41204b20bcae10671c53dd9a04f53262e,False,Lock workflow dependencies with gh-actions-lock
+6,jluszcz/rust-utils,https://github.com/jluszcz/rust-utils/commit/8ed20f09ea4636fd2c816813d035587d82d7021e,False,chore(actions): lock action versions in actions.lock (#78)
+6,LGD-Eval/evaluation-evidence,https://github.com/LGD-Eval/evaluation-evidence/commit/77039c782e4366b0a8b11eeec589d253f04ec763,False,fix(ci): readable action refs + complete actions.lock (#23)
+6,spar100/repo,https://github.com/spar100/repo/commit/f9af985140d0e0de9ef4c9d19a1e8c038b9de884,False,Use generated actions.lock v0.0.3
+6,Aetherion-Nation-Builders/atelier-blueprint,https://github.com/Aetherion-Nation-Builders/atelier-blueprint/commit/8534c4a13c913a38ded43e764c8f8c1471854210,False,Pin our release.yml actions for upstream's actions.lock
+6,storytold/filmcraft,https://github.com/storytold/filmcraft/commit/d38888bbac7c28559a08272ecd4b76c45450f92f,False,ci: lock workflow actions through an actions.lock lockfile (#4721)
+6,LGD-Eval/evaluation-evidence,https://github.com/LGD-Eval/evaluation-evidence/commit/2d6ab0af921a34ec5f2e3016b89b2bf62a6e250f,False,fix(ci): readable action refs + complete actions.lock (#22)
+6,jluszcz/plexport,https://github.com/jluszcz/plexport/commit/816f3a527d1cf18f8a0306aca9b10c8302b3410b,False,chore(actions): lock action versions in actions.lock (#45)
+6,apify/got-scraping,https://github.com/apify/got-scraping/commit/9f62d98a7ca32efdee00f41a8eb52b8a6e4afed7,False,ci: fail pull requests whose `actions.lock` is out of date (#191)
+6,jluszcz/github-utils,https://github.com/jluszcz/github-utils/commit/f0bfb9338a10b3cc5954619af0b5266cc7183833,False,feat(actions): lock action versions in actions.lock (#64)
+6,openfoodfacts/openfoodfacts-infrastructure,https://github.com/openfoodfacts/openfoodfacts-infrastructure/commit/ff66f4e4cef04f4fb84227f432e9538a196b84b8,False,ci: add Verify Actions Lock workflow (#763)
+6,scottbrown/scruffy,https://github.com/scottbrown/scruffy/commit/4d9093180c0cf3c0bfd523fd29407523a92329d0,False,Locking GitHub Actions dependencies with actions.lock (#22)
+6,jluszcz/finance-utils,https://github.com/jluszcz/finance-utils/commit/81a1dc79e8d96b2622dcd818d2db810f834143cc,False,chore(actions): lock action versions in actions.lock (#39)
+6,jluszcz/Paychecker,https://github.com/jluszcz/Paychecker/commit/6f246dc99c4e105689d6f90bf8a1d942d05b8eb1,False,chore(actions): lock action versions in actions.lock (#38)
+6,openfoodfacts/facets-knowledge-panels,https://github.com/openfoodfacts/facets-knowledge-panels/commit/5b75ddf3026e75eda77180e42e340f81a160a45f,False,ci: add Verify Actions Lock workflow (#214)
+6,storytold/storyteller-ml,https://github.com/storytold/storyteller-ml/commit/3700205084f2f6e63b1da2799edbf110ff70d13e,False,ci: lock workflow actions through an actions.lock lockfile (#66)
+6,jluszcz/dotfiles,https://github.com/jluszcz/dotfiles/commit/6daee67d2c05c0090692b81ef3e09f38d4998b00,False,chore(actions): lock action versions in actions.lock (#90)
+6,IndrajeetPatil/save-indy,https://github.com/IndrajeetPatil/save-indy/commit/bc46fcd6b3ac5d26a410e3ffcb22e071224d8caa,False,ci(actions): add workflow dependency lockfile and upgrade actions (#61)
+6,melodic-software/ci-workflows,https://github.com/melodic-software/ci-workflows/commit/ee8b669bad0c6866b2c96bcddc956e8657da7d07,False,fix(sync): register newly synced managed workflows in actions.lock (#1693)
+6,openfort-xyz/metrics,https://github.com/openfort-xyz/metrics/commit/d6f609428b483f5df4311de1a81eea54f24166b8,False,ci: lock GitHub Actions with actions.lock (#6)
+6,actions-marketplace-validations/devops-actions_github-copilot-pr-analysis,https://github.com/actions-marketplace-validations/devops-actions_github-copilot-pr-analysis/commit/bd205d125a6270076a1f3b621b72470326143d66,False,ci: lock workflow actions with actions.lock
+6,navikt/klage-dlt-consumer,https://github.com/navikt/klage-dlt-consumer/commit/00db99855f8ec8ce7a649f9ff7ccd4d8bbd50ccb,False,ci: move actions/cache pin to actions.lock
+6,devops-actions/json-to-file,https://github.com/devops-actions/json-to-file/commit/3055073e6aa9c8b924e5d872c6f2b3e05d803749,False,ci: lock workflow actions with actions.lock
+6,openfoodfacts/robotoff,https://github.com/openfoodfacts/robotoff/commit/ef4604f73467c9af5891e420dda25d3022982b5f,False,ci: regenerate actions.lock for auto-assign-pr (#2012)
+6,RikiyaOta/kaidoki,https://github.com/RikiyaOta/kaidoki/commit/53ad1f2c5145733d598706e12773df1b91d87fc0,False,アクションを actions.lock で固定する (#8)
+6,actions-marketplace-validations/devops-actions_action-get-tag,https://github.com/actions-marketplace-validations/devops-actions_action-get-tag/commit/030ffcfa5630cb8c380f70c993ac1caf0f0831b5,False,ci: lock workflow actions with actions.lock
+6,jluszcz/mbtalerts,https://github.com/jluszcz/mbtalerts/commit/f7edb4e432960f84b5b6b316ae6aba2f3d85ab99,False,chore(actions): lock action versions in actions.lock (#102)
+6,CC-David-CC/wordcraft,https://github.com/CC-David-CC/wordcraft/commit/1d07b75fec9e4c751301f87e15b71b06543c614a,False,ci: lock workflow actions through an actions.lock lockfile (#6417)
+6,poporonnet/Que,https://github.com/poporonnet/Que/commit/cd308f22a417ec440271d622040eaa0db7934f54,False,chore: actions.lockによる検証を追加 (#867)
+6,openfort-xyz/shield,https://github.com/openfort-xyz/shield/commit/eb3b2d8c985c10cebcc055fff1b8ac8f7e2e3444,False,ci: lock GitHub Actions with actions.lock (#150)
+6,Rein-Security/actions,https://github.com/Rein-Security/actions/commit/d0154ed25582c042ccce1f2643ede71ac827715c,False,chore(PLAT-782): lock workflow actions with actions.lock (#3)
+6,hyperpolymath/gitbot-fleet,https://github.com/hyperpolymath/gitbot-fleet/commit/f18aef202c6e2ede0a0c08ffe805e2e3680de266,False,fix(ci): regenerate the stale actions.lock (#753)
+6,wayneashleyberry/gh-act,https://github.com/wayneashleyberry/gh-act/commit/e3dae03fac4cf7a9283d7f77768546f16c9ce4a4,False,Support actions.lock workflow lockfiles
+6,actions-marketplace-validations/devops-actions_load-available-actions,https://github.com/actions-marketplace-validations/devops-actions_load-available-actions/commit/a475db89af2c03cd73d80ada03f31f5ec54a29ed,False,ci: lock workflow actions with actions.lock
+6,storytold/designcraft,https://github.com/storytold/designcraft/commit/0f47b279db1c604d13aeea1e2ac22ab59258d518,False,ci: lock workflow actions through an actions.lock lockfile (#2693)
+6,apify/apify-eslint-config,https://github.com/apify/apify-eslint-config/commit/824f38b41217eac331da2e8d1a251c145421fa81,False,ci: fail pull requests whose `actions.lock` is out of date (#49)
+6,dkubb/symbiote,https://github.com/dkubb/symbiote/commit/c4534b9a76ef53eacd068b6b8b8fd6c8ad121dc8,False,Change GitHub Actions pinning to actions.lock and enforce in xtask verify
+6,devops-actions/issue-comment-tag,https://github.com/devops-actions/issue-comment-tag/commit/18181306da057c618a0bdd24492d6b70e4ddce3f,False,ci: lock workflow actions with actions.lock
+6,apify/apify-cli,https://github.com/apify/apify-cli/commit/754ac5ffef59da564eff5d625e9d0d0f51c76e0d,False,ci: fail pull requests whose `actions.lock` is out of date (#1694)
+6,storytold/wordcraft,https://github.com/storytold/wordcraft/commit/1d07b75fec9e4c751301f87e15b71b06543c614a,False,ci: lock workflow actions through an actions.lock lockfile (#6417)
+6,apify/crawlee-python,https://github.com/apify/crawlee-python/commit/23d03cb0db00b7f8cc2c9c1af1bb69b450fe369d,False,ci: fail pull requests whose `actions.lock` is out of date (#2776)
+6,openfoodfacts/openfoodfacts-webcomponents,https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/e4b8cb285d53234f985521276c874a0bf5561b38,False,ci: add Verify Actions Lock workflow (#866)
+6,devops-actions/load-used-actions,https://github.com/devops-actions/load-used-actions/commit/bbb42d8c57806aeadd5c867a7ae8fc185129b3b0,False,ci: lock workflow actions with actions.lock
+6,scottbrown/pulse,https://github.com/scottbrown/pulse/commit/a64057e323a202e61535482fb47c4a2b5d4bb4f6,False,Locking GitHub Actions dependencies with actions.lock (#38)
+6,IndrajeetPatil/science-curiosity,https://github.com/IndrajeetPatil/science-curiosity/commit/c0c2d360b0abc8618c90fc6dc06b01453d87facf,False,ci(actions): add workflow dependency lockfile and upgrade actions (#17)
+6,scottbrown/tangled,https://github.com/scottbrown/tangled/commit/df1a43ca5d0e0d91436856182601b8c2fb3f7c43,False,Locking GitHub Actions dependencies with actions.lock (#17)
+6,home-assistant/apps,https://github.com/home-assistant/apps/commit/4774abce853a683a1a356b7b3cb9ba7ffbabe8ad,False,Lock workflow actions with an actions.lock file (#4943)
+6,Rein-Security/valley-update-action,https://github.com/Rein-Security/valley-update-action/commit/c1386f176e54c99d67276e9faebd759a06a602b0,False,chore(PLAT-782): lock workflow actions with actions.lock (#17)
+6,blimmer/benlimmer.com,https://github.com/blimmer/benlimmer.com/commit/aa1f09a5e835cbdc34117499fc20cd52c5ca9d60,False,ci: add zizmor and lock GitHub Actions with actions.lock (#287)
+6,haruki7049/lightmix,https://github.com/haruki7049/lightmix/commit/b18ccc5f94786eb85dd22c2a6bfc10fa930797bb,False,ci(GitHub Actions): Create actions.lock via `gh actions-lock` (#424)
+6,alkofu/ai-tavern,https://github.com/alkofu/ai-tavern/commit/2c3bcad8c41099849ee53d68d56168d3fd42d8637bf05b45e50894b0710f2cb0,False,ci(actions): add workflow actions lockfile (#5)
+6,ManoelVictorD/nota-certa,https://github.com/ManoelVictorD/nota-certa/commit/f8da92474d9b3c1ef820f618b4e6378451f8e35a,False,auditoria 10/12 A43/A44 (correção): regenerar actions.lock — codeql-action/upload-sarif com subpath e remover checkout obsoleto de fuzz/pre-commit/socket (job Verificar actions.loc
+6,ManoelVictorD/nota-certa,https://github.com/ManoelVictorD/nota-certa/commit/a0d40da219747804c15887f148d3b59bd0c69e58,False,auditoria 10/12 A43/A44 (correção): regenerar actions.lock — codeql-action/upload-sarif com subpath e remover checkout obsoleto de fuzz/pre-commit/socket (job Verificar actions.loc
+6,storytold/effectcraft,https://github.com/storytold/effectcraft/commit/3012a1088bf4bed642258d638cd27a0b83e77f03,False,ci: lock workflow actions through an actions.lock lockfile (#3583)
+6,hyperpolymath/feedback-o-tron,https://github.com/hyperpolymath/feedback-o-tron/commit/e6581fff0c5f9b498609407acf2951a8bf320878,False,fix(ci): regenerate the stale actions.lock (#161)
+6,apify/actor-templates,https://github.com/apify/actor-templates/commit/f79ead056ba238ceb4b1b484ea605c532db20b59,False,ci: fail pull requests whose `actions.lock` is out of date (#1454)
+6,apify/apify-sdk-js,https://github.com/apify/apify-sdk-js/commit/dd3497798beb2b9e84ee6d593c40543f521f648f,False,ci: fail pull requests whose actions.lock is out of date (#937)
+6,hyperpolymath/php-aegis,https://github.com/hyperpolymath/php-aegis/commit/2579dc74eceb00a05ab5cc5fc05010e6539da749,False,fix(ci): regenerate the stale actions.lock (#115)
+6,hyperpolymath/misinformation-defence-platform,https://github.com/hyperpolymath/misinformation-defence-platform/commit/3e5a81338a4d1126d2f27e298cd87132024c86e6,False,fix(ci): regenerate the stale actions.lock (#103)
+6,scottbrown/aws-stack-tools,https://github.com/scottbrown/aws-stack-tools/commit/501ad14db135481456944da4bb11f7bb186e60b8,False,Locking GitHub Actions dependencies with actions.lock (#52)
+6,hyperpolymath/anvomidav,https://github.com/hyperpolymath/anvomidav/commit/5c139634eab2e7caa52ff45d60077bb1fec5b9c1,False,fix(ci): regenerate the stale actions.lock
+6,actions-marketplace-validations/devops-actions_load-runner-info,https://github.com/actions-marketplace-validations/devops-actions_load-runner-info/commit/d19d80c3ce7c83ba6e6da345872fd2443fd8427a,False,ci: lock workflow actions with actions.lock
+6,actions-marketplace-validations/devops-actions_actionlint,https://github.com/actions-marketplace-validations/devops-actions_actionlint/commit/e2fc2b6cf514b87d9e4372625f5df91df994d2c7,False,ci: lock workflow actions with actions.lock
+6,conao3/rust-lsp-touchstone,https://github.com/conao3/rust-lsp-touchstone/commit/d1fdc526909572c39616bcfe9c474d038ba88872,False,Sync actions.lock and run actions-lock and editors checks in CI
+6,apify/camoufox-js,https://github.com/apify/camoufox-js/commit/2ca8ce539387ad7415f00f553e4066aac1d337a2,False,ci: fail pull requests whose `actions.lock` is out of date (#355)
+6,apify/apify-oxlint-config,https://github.com/apify/apify-oxlint-config/commit/f897da994c41d351e3b9972402c8b72b442ddd60,False,ci: fail pull requests whose `actions.lock` is out of date (#26)
+6,earthly/lunar-lib,https://github.com/earthly/lunar-lib/commit/4e63af0f55682c1144c30240b35729410f4048d7,False,[ENG-2452] github-actions: add an actions-locked check for actions not pinned to a commit SHA or locked in actions.lock (#419)
+6,ph0ryn/gitto-desktop,https://github.com/ph0ryn/gitto-desktop/commit/b1032e644386201fe271ce9d1fdd416efa3b2541,False,ci: switch workflow action refs to tags and add actions.lock
+6,yteraoka/chrome-cappy,https://github.com/yteraoka/chrome-cappy/commit/fc3b868b9d750c1cc38c11a190c79c550350aa2b6daf52e6b38dbf9ee19b8366,False,Lock the workflows' actions with a workflow lockfile
+6,scottbrown/cfnex,https://github.com/scottbrown/cfnex/commit/afecceca4992a0f3664f9e15595d302729c9c441,False,Locking GitHub Actions dependencies with actions.lock (#15)
+6,devops-actions/load-dependents-count,https://github.com/devops-actions/load-dependents-count/commit/13383655a373f597ac81714f1e30baba9bc33734,False,ci: lock workflow actions with actions.lock
+6,storytold/craft-fonts,https://github.com/storytold/craft-fonts/commit/1e673feb67de59af0a2449277c7381822247298a,False,ci: lock workflow actions through an actions.lock lockfile (#69)
+6,scottbrown/aws-rekey,https://github.com/scottbrown/aws-rekey/commit/f783707d8bcc9f83b3c888aed3471f6ddc9174f7,False,Locking GitHub Actions dependencies with actions.lock (#3)
+6,IndrajeetPatil/sprachpartner,https://github.com/IndrajeetPatil/sprachpartner/commit/046508e8ab951de9793c236edf587a188dc7d343,False,ci(workflows): add actions.lock verification and workflow audit (#17)
+6,blimmer/justtakecolfax.com,https://github.com/blimmer/justtakecolfax.com/commit/35fb47d2f8eec2987d679c0a368f26ac4e132eab,False,ci: add zizmor (#5)
+6,hyperpolymath/anvomidav,https://github.com/hyperpolymath/anvomidav/commit/5bb0c677c6ec7e898b3a5ef2cf8c84531386c676,False,fix(ci): regenerate the stale actions.lock (#100)
+6,Zerya-Dev/renovate,https://github.com/Zerya-Dev/renovate/commit/1aedab7e0f8b3c7220617a0075d6c800b001e0df,False,feat(ci): lock GitHub Actions with actions.lock
+7,opendefence/core,https://github.com/opendefence/core/commit/ef6a1bc428e3c26513b3721e0997d25cdf367421,False,ci: install gh-actions-lock with mise
+7,brofranks/headwire-apple,https://github.com/brofranks/headwire-apple/commit/7670e869127c94fc77f2e6ed0a7ff8ddf2dd0e30,False,Bump github.com/github/gh-actions-lock in /tools/check
+7,yuys13/zshcs,https://github.com/yuys13/zshcs/commit/fedc6639192e836c0e8eb22ccb0178bb97f951ae,False,chore(agents): remove vendored gh-actions-lock skill
+7,haruki7049/lightmix,https://github.com/haruki7049/lightmix/commit/b18ccc5f94786eb85dd22c2a6bfc10fa930797bb,False,ci(GitHub Actions): Create actions.lock via `gh actions-lock` (#424)
+7,civitaspo/herdr-linear-agent,https://github.com/civitaspo/herdr-linear-agent/commit/8ef1f9625e854d637ddd88edb824fbd607c5dbea,False,chore(deps): update dependency github:github/gh-actions-lock to v0.3.0 (#190)
+7,tricknotes/starseeker,https://github.com/tricknotes/starseeker/commit/bd6ce17ea78e280441e0939676b510b5aded8a3f,False,Verify actions.lock with the gh-actions-lock verify action
+7,openfoodfacts/openfoodfacts-upptime,https://github.com/openfoodfacts/openfoodfacts-upptime/commit/d3a933ed2a6fac8dfa1417960e13f4b6da05c5ed,False,chore: pin GitHub Actions with workflow lockfile (actions.lock) (#14215)
+7,xballoy/coros-api,https://github.com/xballoy/coros-api/commit/af0b12357367526b6800763965ea5e18d45fca2d,False,build(deps): Update dependency github/gh-actions-lock to v0.5.1 (#1001)
+7,brofranks/headwire-apple,https://github.com/brofranks/headwire-apple/commit/4a969d89a28d4f74b98ad043cc346f0d21508d3d,False,Bump github.com/github/gh-actions-lock in /tools/check
+7,tricknotes/ember-cli-rails,https://github.com/tricknotes/ember-cli-rails/commit/e84a5e6f3fc76fd1004bb727d53e94b7a19f8bde,False,Verify actions.lock with the gh-actions-lock verify action
+7,civitaspo/hook-relay-client-rs,https://github.com/civitaspo/hook-relay-client-rs/commit/47d53a01629a3db5ff63b7a94e2b7ba4065689b2,False,chore(deps): update dependency github:github/gh-actions-lock to v0.5.1 (#99)
+7,brofranks/headwire-apple,https://github.com/brofranks/headwire-apple/commit/9dbdd694c239a6efc513e70e969c9c5772b824d9,False,Bump github.com/github/gh-actions-lock in /tools/check
+7,civitaspo/rex-agent-relay,https://github.com/civitaspo/rex-agent-relay/commit/628f2db3a763ad58e1afafbecd5a09b2554f0c41,False,chore(deps): update dependency github:github/gh-actions-lock to v0.5.0 (#60)
+7,civitaspo/herdr-linear-agent,https://github.com/civitaspo/herdr-linear-agent/commit/d365c66d9d1f760cabd6634d1e74fd64eb433912,False,chore(deps): update dependency github:github/gh-actions-lock to v0.5.0 (#262)
+7,ivy/dotfiles,https://github.com/ivy/dotfiles/commit/58dcb326c7220af8460da38ce69927e448810027,False,chore(deps): update dependency github/gh-actions-lock to v0.5.1 (#543)
+7,next-colors/jakartaee-framework,https://github.com/next-colors/jakartaee-framework/commit/ff46d9e99462d34a38b82325ed661a0f184bd5f2,False,chore: install gh-actions-lock from the mise registry
+7,zendern/pre-commit-hooks,https://github.com/zendern/pre-commit-hooks/commit/cb3feef6aa5b1864d521e8bc84acc35391146974,False,feat: add gh-actions-lock-verify-local and gh-actions-lock-verify hooks (#20)
+7,h-terao/nix-configs,https://github.com/h-terao/nix-configs/commit/19aa1b158ed5513b9f520ce513b72ae0d9897359,False,Install gh-actions-lock as a GitHub CLI extension
+7,xballoy/vscode-gzip-unzip-text,https://github.com/xballoy/vscode-gzip-unzip-text/commit/50a145d5079fe036ca7fec6389758002d8bf76d5,False,build(deps): Update dependency github/gh-actions-lock to v0.5.1 (#935)
+7,gigabit-clowns/rexlib,https://github.com/gigabit-clowns/rexlib/commit/bf823c223b52837d97df5e3f0ccf31967f310732,False,Update dependency github/gh-actions-lock to v0.5.0 (#528)
+7,tricknotes/ember-cli-rails-assets,https://github.com/tricknotes/ember-cli-rails-assets/commit/5f0fe3879b9c2da9b15d8cba431d77f4ecb20549,False,Verify actions.lock with the gh-actions-lock verify action
+7,civitaspo/rex-agent-relay,https://github.com/civitaspo/rex-agent-relay/commit/99584544e39feacb142e04c7232672ccc477a7c4,False,chore(deps): update dependency github:github/gh-actions-lock to v0.5.1 (#62)
+7,civitaspo/herdr-linear-agent,https://github.com/civitaspo/herdr-linear-agent/commit/6e0eacc37c685250cc645f4bc7a489708db57a13,False,chore(deps): update dependency github:github/gh-actions-lock to v0.5.1 (#263)
+7,openfoodfacts/score-my-recipe,https://github.com/openfoodfacts/score-my-recipe/commit/e2eff7f18ccadcf15cd6c05cb58d9f1600274ae2,False,ci: adopt GitHub Actions workflow lockfile (actions.lock) (#122)
+7,civitaspo/hook-relay-client-rs,https://github.com/civitaspo/hook-relay-client-rs/commit/b06b3ab7e78101f9ce7cd1f2101903409847eaf0,False,chore(deps): update dependency github:github/gh-actions-lock to v0.4.1 (#85)
+7,openfoodfacts/openfoodfacts-ai,https://github.com/openfoodfacts/openfoodfacts-ai/commit/bc5ef4150cc7eb726c428f4c4b69860c0e58eb22,False,ci: add gh-actions-lock workflow and lockfile (#391)
+7,civitaspo/terraform-provider-sigma,https://github.com/civitaspo/terraform-provider-sigma/commit/74e64d8e9787421b7efe13745b86f3a479c002fa,False,chore(deps): update dependency github:github/gh-actions-lock to v0.5.0 (#243)
+7,open-government-design-system/ogds-elements,https://github.com/open-government-design-system/ogds-elements/commit/aba6fc645770437cb6cf6815ca5cddcfd818f5dd,False,Add GitHub Actions lockfile
+7,gigabit-clowns/rexlib,https://github.com/gigabit-clowns/rexlib/commit/9973bb51d9c2ed81329e0883eda73dfd53b830ac,False,Update dependency github/gh-actions-lock to v0.5.1 (#535)
+7,rigortype/rigor,https://github.com/rigortype/rigor/commit/50a39b1b96c92369e3c1821a280972daa8e58863,False,"Pin gh-actions-lock by SHA, document actions.lock rerun, and update checkout to v7"
+7,akiomik/dotfiles,https://github.com/akiomik/dotfiles/commit/7e7bfbed885c2d4f5fca1274acba229767ff8871,False,Merge pull request #8 from akiomik/update-gh-actions-lock
+7,otTATto/setup-tex,https://github.com/otTATto/setup-tex/commit/ee90a9ec1440998ab14bbe450013d95eed493ec5,False,ci: workflow dependency lockfile でアクションのコミットを固定
+7,civitaspo/rex-agent-relay,https://github.com/civitaspo/rex-agent-relay/commit/09338ebb896d67c7b8e931f71f6acb8080fc56fa,False,chore(deps): update dependency github:github/gh-actions-lock to v0.4.1 (#28)
+7,ahamana/canvas-lms-docker,https://github.com/ahamana/canvas-lms-docker/commit/b3302d459e4b5ab67e497d6b2ddbf1e2c3c02a14,False,chore: install gh-actions-lock from the mise registry
+7,civitaspo/herdr-linear-agent,https://github.com/civitaspo/herdr-linear-agent/commit/b22bd3a52740e500fecc73f7971f5bca90f79ca7,False,chore(deps): update dependency github:github/gh-actions-lock to v0.4.1 (#218)
+7,aquaproj/aqua-registry,https://github.com/aquaproj/aqua-registry/commit/c53f171e714e9c0b01576424c0a917e02d8b3574,False,feat: add `github/gh-actions-lock` (#64106)
+7,civitaspo/terraform-provider-sigma,https://github.com/civitaspo/terraform-provider-sigma/commit/b3bcf4439028761286b6761b17d03a5e464cba8f,False,chore(deps): update dependency github:github/gh-actions-lock to v0.5.1 (#245)
+7,yuys13/zshcs,https://github.com/yuys13/zshcs/commit/9e9d572b0f1e8566864968d1ece01ea3f1085abf,False,Merge pull request #240 from yuys13/chore/remove-vendored-gh-actions-lock-skill
+7,maxjacobson/seasoning,https://github.com/maxjacobson/seasoning/commit/f3796d341ad51a7372f3cd867c6b5019305c2b58,False,Add GitHub Actions lockfile
+7,civitaspo/herdr-linear-agent,https://github.com/civitaspo/herdr-linear-agent/commit/91d3adc492a2418cfed253e402d3d209db65e765,False,chore(deps): update dependency github:github/gh-actions-lock to v0.4.0 (#193)
+7,yteraoka/chrome-cappy,https://github.com/yteraoka/chrome-cappy/commit/fc3b868b9d750c1cc38c11a190c79c550350aa2b6daf52e6b38dbf9ee19b8366,False,Lock the workflows' actions with a workflow lockfile
+7,steading-ai/almanac,https://github.com/steading-ai/almanac/commit/23d67aa826cd3f214a9bad145aab7017648d6e7b,False,chore(deps): update dependency github/gh-actions-lock to v0.5.0 (#40)
+7,tricknotes/koroku,https://github.com/tricknotes/koroku/commit/c71b843fb467caac85a5cfcf76faa833752263d6,False,Verify actions.lock with the gh-actions-lock verify action
+7,karupanerura/Time-Strptime,https://github.com/karupanerura/Time-Strptime/commit/836bc978032f94cebb291b54bf4d6f20cc5ca8a8,False,ci: lock GitHub Actions with gh-actions-lock
+7,steading-ai/mill,https://github.com/steading-ai/mill/commit/dad37532952b3306996e2266e4f1c99d3edcdad3,False,chore(deps): update dependency github/gh-actions-lock to v0.5.0 (#81)
+7,yuys13/agystatusline,https://github.com/yuys13/agystatusline/commit/389fa30a3bd48b5be07fc6485f4fbc44eb271f89,False,docs(agents): install official gh-actions-lock agent skill
+7,ivy/renovate-config,https://github.com/ivy/renovate-config/commit/41b3f3edf766a29b8e0f6c2d5b9e03c49e8d621f,False,chore(deps): update dependency github/gh-actions-lock to v0.5.1 (#16)
+7,ahamana/relate-docker,https://github.com/ahamana/relate-docker/commit/35502cfa61235f5c370fbc77e16c193faf822f06,False,chore: install gh-actions-lock from the mise registry
+7,steading-ai/almanac,https://github.com/steading-ai/almanac/commit/c084a9c7492e5db7101ee3446c76c673e916ddef,False,chore(deps): update dependency github/gh-actions-lock to v0.5.1 (#41)
+7,civitaspo/terraform-provider-sigma,https://github.com/civitaspo/terraform-provider-sigma/commit/1f68774ceb1259d13b9ef1197c25aa466a43c4cc,False,chore(deps): update dependency github:github/gh-actions-lock to v0.4.1 (#231)
+7,steading-ai/mill,https://github.com/steading-ai/mill/commit/10f0ef69e9ca59923f22bf891cc0beb23a49ae2f,False,chore(deps): update dependency github/gh-actions-lock to v0.5.1 (#82)
+7,yuys13/dotfiles,https://github.com/yuys13/dotfiles/commit/7f9d2f7edef0892b2781a6248d5680dee4b9587d,False,Merge pull request #72 from yuys13/chore/remove-gh-actions-lock-skill
+7,Diiva-Szk/devcontainer-env-core,https://github.com/Diiva-Szk/devcontainer-env-core/commit/3497537e1f84aab689e281f0e54725bd6eaed711,False,Merge pull request #172 from Diiva-Szk/renovate/github-gh-actions-lock-0.x
+7,civitaspo/csm-ci-actions,https://github.com/civitaspo/csm-ci-actions/commit/ef574102e4b9c7dbfbfa3a4d692ec04d5db5f16c,False,chore(deps): update dependency github:github/gh-actions-lock to v0.4.1 (#220)
+7,ridiekel/symmetrical-enigma,https://github.com/ridiekel/symmetrical-enigma/commit/56452c77c17cc60a378caacba152c311e53328cb,False,Bundle the gh actions-lock extension
+7,embryo-zero/embryo-messaging,https://github.com/embryo-zero/embryo-messaging/commit/9e2bf9b9744f298d065684b3f14937190d873d2f,False,Switch to GitHub Actions lockfile (#8891)
+7,luochen1990/log-skimmer-rules,https://github.com/luochen1990/log-skimmer-rules/commit/e5ff35e33e17419c10c1bbf9c81167fa246c1bec,False,"fix: DG 闭环 — sphinx-lint / gh-actions-lock / php (sphinx-lint-finding, gh-actions-lock-verify-drift, php-heap-init-failed) (#382)"
+7,RichardoC/gh-action-lock-ts,https://github.com/RichardoC/gh-action-lock-ts/commit/ff42b636951851dc1f07b4eb58637be6ac5da45c,False,"npm trusted publishing: @gh-action-lock-ts scope, RichardoC repo, OIDC publish workflow (#1)"
+7,renovatebot/renovate,https://github.com/renovatebot/renovate/commit/9e0bc64e3e524ca92044404406cea1e12a8df551,False,chore(renovate): don't automerge breaking gh-actions-lock updates (#47379)
+7,erickguan/ffi-icu,https://github.com/erickguan/ffi-icu/commit/65a48b58f9d487f7a9badddab1c556230e05066d,False,Lock GitHub Actions dependencies and verify them in CI (#101)
+7,tricknotes/starseeker,https://github.com/tricknotes/starseeker/commit/d7dfacc2135176dfe23f70d1dc9cfa0a415872c8,False,Merge pull request #208 from tricknotes/use-gh-actions-lock-verify-action
+7,reearth/reearth-flow,https://github.com/reearth/reearth-flow/commit/50ede1195427390687f57f4c7b938bc818fe5ad7,False,ci: lock workflow dependencies with gh-actions-lock (#2857)
+7,reearth/scaffold,https://github.com/reearth/scaffold/commit/da49893b9526a441ccdfdba67f34e0c962c11099,False,ci: lock workflow dependencies with gh-actions-lock (#72)
+7,draptik/MediPlan,https://github.com/draptik/MediPlan/commit/c066484f13d872a691434249737e13e1f53b1d33,False,👷 ci: lock GitHub Actions with gh actions-lock (#253)
+7,reearth/reearth-marketplace,https://github.com/reearth/reearth-marketplace/commit/55de561b674d11711b7c12c7e38352ad72fa488a,False,ci: lock workflow dependencies with gh-actions-lock (#197)
+7,jdx/mise,https://github.com/jdx/mise/commit/315d00d66ddd0881d4ae64897272a735655aabfd,False,registry: add gh-stack and gh-actions-lock (#16616)
+7,renovatebot/renovate,https://github.com/renovatebot/renovate/commit/3224da991abea28014b6c25a950bad6d8e9a560e,False,docs: update references to github/gh-actions-lock to v0.5.1 (main) (#48294)
+7,reearth/cli,https://github.com/reearth/cli/commit/5147689415099f61f651f89000c954a390a28e28,False,ci: lock workflow dependencies with gh-actions-lock (#26)
+7,yagihash/fsw-calendar,https://github.com/yagihash/fsw-calendar/commit/bc2b775d9311ebf347ac8530ecc8eed87235a670,False,chore(deps): update dependency github/gh-actions-lock to v0.5.1 (#444)
+7,mozilla/glean_parser,https://github.com/mozilla/glean_parser/commit/06522335a456c6d3755181c74143181ab789302a,False,CI: Lock workflows using GitHub Action's own lockfile
+7,tamakiii/dotfiles,https://github.com/tamakiii/dotfiles/commit/6c1616d498d4f1aed97f9f0766227da6f99fc877,False,Merge pull request #286 from tamakiii/claude/dec5-gh-actions-lock
+7,tarumzu/dotfiles,https://github.com/tarumzu/dotfiles/commit/6622f44af2d1eb62cd7223d7e95274b482fc8b83,False,Merge pull request #84 from tarumzu/renovate/github-gh-actions-lock-0.x
+7,renovatebot/renovate,https://github.com/renovatebot/renovate/commit/456dca94c58dd09352927cb8e1a8c97e8fff490e,False,fix(deps): update dependency github/gh-actions-lock to v0.5.1 (main) (#48239)
+7,yuys13/zshcs,https://github.com/yuys13/zshcs/commit/d9182baf139528d83c8c0debdbdc04459cfcd999,False,ci: lock GitHub Actions dependencies with gh-actions-lock
+7,renovatebot/renovate,https://github.com/renovatebot/renovate/commit/9bfbfc3c1b36b4acae50dc684ba054025fbf3f51,False,fix(deps): update dependency github/gh-actions-lock to v0.5.0 (main) (#48212)
+7,autodesk-forks/renovate,https://github.com/autodesk-forks/renovate/commit/9e0bc64e3e524ca92044404406cea1e12a8df551,False,chore(renovate): don't automerge breaking gh-actions-lock updates (#47379)
+7,mikinovation/mikinovation,https://github.com/mikinovation/mikinovation/commit/5d4669795e14b96337ae9b1d8ee8f49fae5f2f3b,False,Merge pull request #489 from mikinovation/renovate/github-gh-actions-lock-0.x
+7,skanehira/dotfiles,https://github.com/skanehira/dotfiles/commit/771b0d88233fb96a41a747c2fa43c99684d0a025,False,🔧 chore: [BEHAVIORAL] nixpkgs を更新して gh-actions-lock を gh の extension に追加
+7,zhcndoc/mise,https://github.com/zhcndoc/mise/commit/315d00d66ddd0881d4ae64897272a735655aabfd,False,registry: add gh-stack and gh-actions-lock (#16616)
+7,tamakiii/dotfiles,https://github.com/tamakiii/dotfiles/commit/4103a7b0a23d1d1d8e06b7b55eea0d6a3d11df79,False,"Provide gh-actions-lock through mise, run as a gh extension"
+7,tricknotes/ember-cli-rails,https://github.com/tricknotes/ember-cli-rails/commit/38626f50f960c81f2be37ea6ddac142f1aaed1ff,False,Merge pull request #705 from tricknotes/use-gh-actions-lock-verify-action
+7,luochen1990/log-skimmer-rules,https://github.com/luochen1990/log-skimmer-rules/commit/eaf4702c619af9e35dab97156a30cffd4ef03334,False,"fix: DG 闭环 — stack/docker/gh-actions-lock (stack-subprocess-exit-failure, docker-daemon-connect-failed, gh-actions-lock-token-not-found) (#328)"
+7,mozilla/glean,https://github.com/mozilla/glean/commit/bef460a352bd0259fa1b31f042327f0fa6706743,False,CI: Lock workflows using GitHub Action's own lockfile
+7,hugovk/hugovk.github.io,https://github.com/hugovk/hugovk.github.io/commit/ee3afcc9c39e3782191de70cbd229945ca84632f,False,Note lockfiles lock transitive actions. Replace 'gh actions-lock' with github/gh-actions-lock in validation CI.
+7,3-yuma-3/practice-self-hosted-runner,https://github.com/3-yuma-3/practice-self-hosted-runner/commit/2c98b99f3af436b54073b9705eeb5412bfe90f4e,False,apm install 'github/gh-actions-lock/skills/gh-actions-lock#v0.5.1'
+7,nats-io/nats-server,https://github.com/nats-io/nats-server/commit/9e2bf9b9744f298d065684b3f14937190d873d2f,False,Switch to GitHub Actions lockfile (#8891)
+7,reearth/okibi,https://github.com/reearth/okibi/commit/807c5926d5981b1ca93273999377dc115e05994e,False,ci: lock workflow dependencies with gh-actions-lock (#8)
+7,ahamana/tauri-app,https://github.com/ahamana/tauri-app/commit/480f1517f16e31395153c84413c24f63d165c146,False,chore: install gh-actions-lock from the mise registry
+7,gkzz/maestro-playground,https://github.com/gkzz/maestro-playground/commit/7cdbb50a2b8cf2a824f66859587c415067d435b3,False,chore(deps): update dependency github/gh-actions-lock to v0.5.1 (#84)
+7,actions-marketplace-validations/shogo82148_actions-github-app-token,https://github.com/actions-marketplace-validations/shogo82148_actions-github-app-token/commit/066db0af7cebb8d208ddb0be560e1656faf4e615,False,Merge pull request #1239 from shogo82148/gh-actions-lock
+7,kachick/dotfiles,https://github.com/kachick/dotfiles/commit/1e5f9bcfbbe64907f8d3d7a4abdb88ef2094a380,False,gh-actions-lock: 0.5.0 -> 0.5.1 (#1826)
+7,reearth/mokuji,https://github.com/reearth/mokuji/commit/b8919a4a04a1bab717e35bc527f7314b2fa827a5,False,ci: lock workflow dependencies with gh-actions-lock (#12)
+7,kachick/dotfiles,https://github.com/kachick/dotfiles/commit/2dfe1b9c9b65fc15a2a5108357b3534395994a42,False,gh-actions-lock: 0.4.1 -> 0.5.0 (#1824)
+7,steading-ai/skift,https://github.com/steading-ai/skift/commit/322ab9fb4204cdd10ebda63079f2630ee8d3065d,False,chore(deps): update dependency github/gh-actions-lock to v0.5.0 (#84)
+7,Patajuade/librar-e-book,https://github.com/Patajuade/librar-e-book/commit/7764cce1b32a1bf77310f2fd839d325cb64f33df,False,ci: lock the workflow actions with gh actions-lock
+7,diego-castilho/dev-standards,https://github.com/diego-castilho/dev-standards/commit/42b549015bc33710632033944750b769e9fa7294,False,feat(ci): pin actions in a lockfile and add Dependabot (#4)
+7,omnissary/nixpkgs,https://github.com/omnissary/nixpkgs/commit/d629eab9bfaa6ea6a36250f1d1f9f97830766431,False,gh-actions-lock: 0.4.1 -> 0.5.1
+7,shogo82148/actions-create-release,https://github.com/shogo82148/actions-create-release/commit/6cef3b4974c69cb11acf22f9313146ace17ade90,False,Merge pull request #2549 from shogo82148/gh-actions-lock
+7,yuys13/zshcs,https://github.com/yuys13/zshcs/commit/9999d3f048c20cb35bcae8cc2fcf3610c612b1ad,False,Merge pull request #185 from yuys13/chore/gh-actions-lock
+7,renovatebot/renovate,https://github.com/renovatebot/renovate/commit/8cff79271722cdb1fe70bf8dd9574665d68ea1e5,False,docs: update references to github/gh-actions-lock to v0.4.1 (main) (#47850)

@@ -1,0 +1,76 @@
+{
+  "repository": "draptik/MediPlan",
+  "C0": {
+    "sha": "796d8f6ec51d7b5e2168d86bf94ad6620f97181f",
+    "url": "https://github.com/draptik/MediPlan/commit/796d8f6ec51d7b5e2168d86bf94ad6620f97181f",
+    "date": "2026-11-12T03:07:23Z",
+    "message": "\ud83d\udd27 chore(renovate): Update jdx/mise-action action to v5.2.7 (#252)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "d483ef30c50c9c74ec0f3d66458f871aec424ce2"
+    ]
+  },
+  "C1": {
+    "sha": "c066484f13d872a691434249737e13e1f53b1d33",
+    "url": "https://github.com/draptik/MediPlan/commit/c066484f13d872a691434249737e13e1f53b1d33",
+    "date": "2026-11-14T01:45:46Z",
+    "message": "\ud83d\udc77 ci: lock GitHub Actions with gh actions-lock (#253)\n\nReplace inline SHA pins with version tags plus a generated\n.github/workflows/actions.lock that pins every direct and transitive\naction to a commit SHA. The recorded SHAs match the previous pins.\n\n- CI: new \"Verify actions lockfile\" job runs `gh actions-lock --verify`\n- lefthook: pre-commit `gh actions-lock --no-fix` on workflow changes\n- Renovate: stop re-pinning digests in workflows (the lockfile holds\n  them) and track the gh-actions-lock version pinned in CI",
+    "author_type": "User",
+    "parents": [
+      "796d8f6ec51d7b5e2168d86bf94ad6620f97181f"
+    ]
+  },
+  "pr": {
+    "url": "https://github.com/draptik/MediPlan/pull/253",
+    "base": "796d8f6ec51d7b5e2168d86bf94ad6620f97181f",
+    "head": "0525be9d43344e8a85b3e8cce53857fd165606a6",
+    "merged": "2026-11-14T01:45:46Z",
+    "merge": "c066484f13d872a691434249737e13e1f53b1d33",
+    "type": "User",
+    "login": "draptik",
+    "body": "Adopts GitHub Actions workflow lockfiles, following https://hugovk.dev/blog/2026/lock-github-actions/.\n\n- Workflows now reference actions by version tag (`actions/checkout@v7.0.1`). The exact commit SHAs, including those of transitive dependencies, live in the generated `.github/workflows/actions.lock`. The recorded SHAs are identical to the previous inline pins.\n- New CI job **Verify actions lockfile** (`gh actions-lock --verify`). It fails if the lockfile is out of sync or a locked commit no longer verifies upstream.\n- lefthook pre-commit hook runs `gh actions-lock --no-fix` when workflow files change.\n- Renovate: `pinDigests: false` for the `github-actions` manager so it doesn't put SHAs back into the workflows, plus a regex custom manager that tracks the `gh-actions-lock` version pinned in CI.\n\nWhen adding or editing a workflow, run `gh actions-lock` and commit the updated lockfile.\n\nWorth checking after merge: the first Renovate GitHub Actions PR should update `actions.lock` along with the tag.",
+    "title": "\ud83d\udc77 ci: lock GitHub Actions with gh actions-lock"
+  },
+  "changed": [
+    ".github/workflows/actions.lock",
+    ".github/workflows/ci.yml",
+    ".github/workflows/coverage.yml",
+    ".github/workflows/image-scan.yml",
+    ".github/workflows/mutation.yml",
+    ".github/workflows/publish.yml"
+  ],
+  "blobs": [
+    {
+      ".github/workflows/ci.yml": "44fa573ca08603e0188b5ba4384ccea2160329f0",
+      ".github/workflows/coverage.yml": "1d666e5c118ecad8cc803c85e4f8ada9842cd9df",
+      ".github/workflows/image-scan.yml": "b16dfcf509dd746464103c8b0a49c9f400dcdb04",
+      ".github/workflows/mutation.yml": "2e93d62d1626f21f8373d809c2afba09b914867a",
+      ".github/workflows/publish.yml": "111f5896e215f0d26bcdb9eb5d1fe2a0e635181e"
+    },
+    {
+      ".github/workflows/actions.lock": "2baa9c874fb1be4597c4d2a76fb7dcee09a6d86d",
+      ".github/workflows/ci.yml": "db19fe4a742b28dc1bfd547cdef60659b7ff385a",
+      ".github/workflows/coverage.yml": "981322bf4cc5cdb65110e096dddaf6447dc86024",
+      ".github/workflows/image-scan.yml": "5eca7f9a129216e162b5389cf689e7c9f51ed734",
+      ".github/workflows/mutation.yml": "9c18a2a6115ca1173a6b78afda3a5010bbf31409",
+      ".github/workflows/publish.yml": "6481b51c1f1d6587d830b50657459e742ef4d5a6"
+    }
+  ],
+  "comments": [],
+  "pr_commits": [
+    {
+      "sha": "0525be9d43344e8a85b3e8cce53857fd165606a6",
+      "url": "https://github.com/draptik/MediPlan/commit/0525be9d43344e8a85b3e8cce53857fd165606a6",
+      "date": "2026-11-14T01:45:09Z",
+      "message": "\ud83d\udc77 ci: lock GitHub Actions with gh actions-lock\n\nReplace inline SHA pins with version tags plus a generated\n.github/workflows/actions.lock that pins every direct and transitive\naction to a commit SHA. The recorded SHAs match the previous pins.\n\n- CI: new \"Verify actions lockfile\" job runs `gh actions-lock --verify`\n- lefthook: pre-commit `gh actions-lock --no-fix` on workflow changes\n- Renovate: stop re-pinning digests in workflows (the lockfile holds\n  them) and track the gh-actions-lock version pinned in CI",
+      "author_type": "User",
+      "parents": [
+        "796d8f6ec51d7b5e2168d86bf94ad6620f97181f"
+      ]
+    }
+  ],
+  "other_paths": [
+    "lefthook.yml",
+    "renovate.json"
+  ]
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "sha": "48c2ed9ecaecd5b473cfc2334747fa43421d9203",
+    "url": "https://github.com/jluszcz/AdventOfCode-rs/commit/48c2ed9ecaecd5b473cfc2334747fa43421d9203",
+    "date": "2026-11-24T13:36:22Z",
+    "message": "chore(actions): use the stock Claude workflows (#54)\n\nThe shared workflows in github-utils are being removed, so each repo carries the templates that Claude Code's /install-github-app generates. Dependabot PRs skip the review, since their runs cannot read Actions secrets.",
+    "author_type": "User",
+    "parents": [
+      "1aa147d4e45b60a7bef4960890c2c0e0c2cd5920"
+    ],
+    "login": "jluszcz",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/claude-code-review.yml",
+      ".github/workflows/claude.yml"
+    ],
+    "lock": "modified",
+    "coverage": [
+      [
+        "-",
+        ".github/workflows/claude-code-review.yml"
+      ],
+      [
+        "-",
+        ".github/workflows/claude.yml"
+      ],
+      [
+        "+",
+        ".github/workflows/claude-code-review.yml"
+      ],
+      [
+        "+",
+        ".github/workflows/claude.yml"
+      ]
+    ],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -6,5 +6,27 @@ workflows:\n     '.github/workflows/actions-lock.yml': []\n     '.github/workflows/auto-merge.yml': []\n     '.github/workflows/ci.yml': []\n-    '.github/workflows/claude-code-review.yml': []\n-    '.github/workflows/claude.yml': []\n+    '.github/workflows/claude-code-review.yml':\n+        - 'actions/checkout@v7.0.1'\n+        - 'anthropics/claude-code-action@v1.0.264'\n+    '.github/workflows/claude.yml':\n+        - 'actions/checkout@v7.0.1'\n+        - 'anthropics/claude-code-action@v1.0.264'\n+dependencies:\n+    'actions/checkout@v7.0.1':\n+        ref: 'v7.0.1'\n+        commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'\n+        owner_id: 44036562\n+        repo_id: 197814629\n+    'anthropics/claude-code-action@v1.0.264':\n+        ref: 'v1.0.264'\n+        commit: 'sha1-d70510b174a1244958df0b03166a54912811f3e6'\n+        owner_id: 76263028\n+        repo_id: 986421638\n+        uses:\n+            - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'\n+    'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6':\n+        ref: 'v2.2.0'\n+        commit: 'sha1-0c5077e51419868618aeaa5fe8019c62421857d6'\n+        owner_id: 108928776\n+        repo_id: 512644635",
+      ".github/workflows/claude-code-review.yml": "@@ -1,13 +1,41 @@\n name: Claude Code Review\n+\n on:\n   pull_request:\n     types: [opened, synchronize, ready_for_review, reopened]\n-permissions:\n-  contents: read\n-  pull-requests: write\n-  issues: read\n-  id-token: write\n+    # Optional: Only run on specific file changes\n+    # paths:\n+    #   - \"src/**/*.ts\"\n+    #   - \"src/**/*.tsx\"\n+    #   - \"src/**/*.js\"\n+    #   - \"src/**/*.jsx\"\n+\n jobs:\n   claude-review:\n-    uses: jluszcz/github-utils/.github/workflows/claude-code-review.yml@v2\n-    secrets: inherit\n+    # Dependabot runs cannot read Actions secrets, so the review would fail and\n+    # block auto-merge. A skipped job still satisfies the required check.\n+    if: github.event.pull_request.user.login != 'dependabot[bot]'\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v7.0.1\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code Review\n+        id: claude-review\n+        uses: anthropics/claude-code-action@v1.0.264\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+          plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'\n+          plugins: 'code-review@claude-code-plugins'\n+          prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'\n+          claude_args: '--allowedTools \"mcp__github_inline_comment__create_inline_comment\"'\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options",
+      ".github/workflows/claude.yml": "@@ -1,16 +1,49 @@\n name: Claude Code\n+\n on:\n-  issue_comment: { types: [created] }\n-  pull_request_review_comment: { types: [created] }\n-  issues: { types: [opened, assigned] }\n-  pull_request_review: { types: [submitted] }\n-permissions:\n-  contents: read\n-  pull-requests: read\n-  issues: read\n-  id-token: write\n-  actions: read\n+  issue_comment:\n+    types: [created]\n+  pull_request_review_comment:\n+    types: [created]\n+  issues:\n+    types: [opened, assigned]\n+  pull_request_review:\n+    types: [submitted]\n+\n jobs:\n   claude:\n-    uses: jluszcz/github-utils/.github/workflows/claude.yml@v2\n-    secrets: inherit\n+    if: |\n+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||\n+      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+      actions: read # Required for Claude to read CI results on PRs\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v7.0.1\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code\n+        id: claude\n+        uses: anthropics/claude-code-action@v1.0.264\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+\n+          # This is an optional setting that allows Claude to read CI results on PRs\n+          additional_permissions: |\n+            actions: read\n+\n+          # Optional: Give a custom prompt to Claude. If this is not specified, Claude will perform the instructions specified in the comment that tagged it.\n+          # prompt: 'Update the pull request description to include a summary of changes.'\n+\n+          # Optional: Add claude_args to customize behavior and configuration\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+          # claude_args: '--allowed-tools Bash(gh pr *)'"
+    }
+  },
+  {
+    "sha": "b29f1de86c84b7e66a972d209d08e7434aebcfe1",
+    "url": "https://github.com/jluszcz/AdventOfCode-rs/commit/b29f1de86c84b7e66a972d209d08e7434aebcfe1",
+    "date": "2026-12-01T06:55:05Z",
+    "message": "chore(deps): bump anthropics/claude-code-action (#56)\n\nBumps the all-actions group with 1 update: [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action).\n\n\nUpdates `anthropics/claude-code-action` from 1.0.264 to 1.0.290\n- [Release notes](https://github.com/anthropics/claude-code-action/releases)\n- [Commits](https://github.com/anthropics/claude-code-action/compare/v1.0.264...v1.0.290)\n\n---\nupdated-dependencies:\n- dependency-name: anthropics/claude-code-action\n  dependency-version: 1.0.290\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n  dependency-group: all-actions\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "48a8ce8b6ec49ca071a1c2411fb4fbe991ce4ee7"
+    ],
+    "login": "dependabot[bot]",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/claude-code-review.yml",
+      ".github/workflows/claude.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -8,19 +8,19 @@ workflows:\n     '.github/workflows/ci.yml': []\n     '.github/workflows/claude-code-review.yml':\n         - 'actions/checkout@v7.0.1'\n-        - 'anthropics/claude-code-action@v1.0.264'\n+        - 'anthropics/claude-code-action@v1.0.290'\n     '.github/workflows/claude.yml':\n         - 'actions/checkout@v7.0.1'\n-        - 'anthropics/claude-code-action@v1.0.264'\n+        - 'anthropics/claude-code-action@v1.0.290'\n dependencies:\n     'actions/checkout@v7.0.1':\n         ref: 'v7.0.1'\n         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'\n         owner_id: 44036562\n         repo_id: 197814629\n-    'anthropics/claude-code-action@v1.0.264':\n-        ref: 'v1.0.264'\n-        commit: 'sha1-d70510b174a1244958df0b03166a54912811f3e6'\n+    'anthropics/claude-code-action@v1.0.290':\n+        ref: 'v1.0.290'\n+        commit: 'sha1-4411a9e9b0283becf4b924f7bce360fd7756c78c'\n         owner_id: 76263028\n         repo_id: 986421638\n         uses:",
+      ".github/workflows/claude-code-review.yml": "@@ -30,7 +30,7 @@ jobs:\n \n       - name: Run Claude Code Review\n         id: claude-review\n-        uses: anthropics/claude-code-action@v1.0.264\n+        uses: anthropics/claude-code-action@v1.0.290\n         with:\n           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'",
+      ".github/workflows/claude.yml": "@@ -32,7 +32,7 @@ jobs:\n \n       - name: Run Claude Code\n         id: claude\n-        uses: anthropics/claude-code-action@v1.0.264\n+        uses: anthropics/claude-code-action@v1.0.290\n         with:\n           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n "
+    }
+  },
+  {
+    "sha": "f75783e96dd0b9c38c8406dbe8a956fb9fc70ba4",
+    "url": "https://github.com/jluszcz/AdventOfCode-rs/commit/f75783e96dd0b9c38c8406dbe8a956fb9fc70ba4",
+    "date": "2026-12-24T12:59:10Z",
+    "message": "ci(review): call the shared Claude review workflow (#64)\n\n* ci(review): make the Claude review run its subagents\n\nThe stock prompt let Claude skip the plugin's multi-agent procedure and skim the\ndiff once on Sonnet, so reviews posted \"No issues found\" on nearly every PR. Ask\nfor the subagents explicitly, in the foreground so the headless run does not end\nbefore they finish, and point the compliance check at AGENTS.md too.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n\n* ci(review): call the shared Claude review workflow\n\nThe prompt lives in github-utils, so changing it no longer takes a PR here. The\nstatus check becomes `claude-review / claude-review`.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
+    "author_type": "User",
+    "parents": [
+      "2c5a216b9e51dcfb00cddfbfb412c18f5d7552b5"
+    ],
+    "login": "jluszcz",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/claude-code-review.yml"
+    ],
+    "lock": "modified",
+    "coverage": [
+      [
+        "-",
+        ".github/workflows/claude-code-review.yml"
+      ],
+      [
+        "+",
+        ".github/workflows/claude-code-review.yml"
+      ]
+    ],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -6,9 +6,7 @@ workflows:\n     '.github/workflows/actions-lock.yml': []\n     '.github/workflows/auto-merge.yml': []\n     '.github/workflows/ci.yml': []\n-    '.github/workflows/claude-code-review.yml':\n-        - 'actions/checkout@v7.0.1'\n-        - 'anthropics/claude-code-action@v1.0.290'\n+    '.github/workflows/claude-code-review.yml': []\n     '.github/workflows/claude.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'anthropics/claude-code-action@v1.0.290'",
+      ".github/workflows/claude-code-review.yml": "@@ -1,41 +1,13 @@\n name: Claude Code Review\n-\n on:\n   pull_request:\n     types: [opened, synchronize, ready_for_review, reopened]\n-    # Optional: Only run on specific file changes\n-    # paths:\n-    #   - \"src/**/*.ts\"\n-    #   - \"src/**/*.tsx\"\n-    #   - \"src/**/*.js\"\n-    #   - \"src/**/*.jsx\"\n-\n+permissions:\n+  contents: read\n+  pull-requests: read\n+  issues: read\n+  id-token: write\n jobs:\n   claude-review:\n-    # Dependabot runs cannot read Actions secrets, so the review would fail and\n-    # block auto-merge. A skipped job still satisfies the required check.\n-    if: github.event.pull_request.user.login != 'dependabot[bot]'\n-    runs-on: ubuntu-latest\n-    permissions:\n-      contents: read\n-      pull-requests: read\n-      issues: read\n-      id-token: write\n-\n-    steps:\n-      - name: Checkout repository\n-        uses: actions/checkout@v7.0.1\n-        with:\n-          fetch-depth: 1\n-\n-      - name: Run Claude Code Review\n-        id: claude-review\n-        uses: anthropics/claude-code-action@v1.0.290\n-        with:\n-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n-          plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'\n-          plugins: 'code-review@claude-code-plugins'\n-          prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'\n-          claude_args: '--allowedTools \"mcp__github_inline_comment__create_inline_comment\"'\n-          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n-          # or https://code.claude.com/docs/en/cli-reference for available options\n+    uses: jluszcz/github-utils/.github/workflows/claude-code-review.yml@v2\n+    secrets: inherit"
+    }
+  },
+  {
+    "sha": "786800cf8a43252e6129fa0d93740f931409c5ac",
+    "url": "https://github.com/jluszcz/AdventOfCode-rs/commit/786800cf8a43252e6129fa0d93740f931409c5ac",
+    "date": "2026-12-24T13:19:46Z",
+    "message": "ci(review): let the review workflow comment on PRs (#65)\n\nThe shared workflow warns on the PR when a Claude review fails or falls short, and\nits warning job needs pull-requests: write from the caller.\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
+    "author_type": "User",
+    "parents": [
+      "f75783e96dd0b9c38c8406dbe8a956fb9fc70ba4"
+    ],
+    "login": "jluszcz",
+    "files": [
+      ".github/workflows/claude-code-review.yml"
+    ],
+    "lock": "",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/claude-code-review.yml": "@@ -4,7 +4,7 @@ on:\n     types: [opened, synchronize, ready_for_review, reopened]\n permissions:\n   contents: read\n-  pull-requests: read\n+  pull-requests: write\n   issues: read\n   id-token: write\n jobs:"
+    }
+  }
+]

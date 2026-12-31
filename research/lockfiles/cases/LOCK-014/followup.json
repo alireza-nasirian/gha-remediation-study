@@ -1,0 +1,421 @@
+[
+  {
+    "sha": "7958c82fef7a2daceeee4e7298c1233cfdc30673",
+    "url": "https://github.com/draptik/MediPlan/commit/7958c82fef7a2daceeee4e7298c1233cfdc30673",
+    "date": "2026-11-18T04:08:46Z",
+    "message": "\ud83d\udd27 chore(renovate): Update jdx/mise-action action to v5.2.8 (#258)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "566a1427422328fa9d2fafdf52854e62b3723d71"
+    ],
+    "login": "renovate[bot]",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/ci.yml",
+      ".github/workflows/image-scan.yml",
+      ".github/workflows/publish.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -9,14 +9,14 @@ workflows:\n         - 'actions/setup-node@v7.1.0'\n         - 'davidanson/markdownlint-cli2-action@v25.0.0'\n         - 'golangci/golangci-lint-action@v9.3.0'\n-        - 'jdx/mise-action@v5.2.7'\n+        - 'jdx/mise-action@v5.2.8'\n     '.github/workflows/coverage.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.0.0'\n         - 'stefanzweifel/git-auto-commit-action@v7.2.1'\n     '.github/workflows/image-scan.yml':\n         - 'actions/checkout@v7.0.1'\n-        - 'jdx/mise-action@v5.2.7'\n+        - 'jdx/mise-action@v5.2.8'\n     '.github/workflows/mutation.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.0.0'\n@@ -27,7 +27,7 @@ workflows:\n         - 'docker/login-action@v4.8.0'\n         - 'docker/metadata-action@v6.2.0'\n         - 'docker/setup-buildx-action@v4.4.1'\n-        - 'jdx/mise-action@v5.2.7'\n+        - 'jdx/mise-action@v5.2.8'\n         - 'orhun/git-cliff-action@v4.9.1'\n dependencies:\n     'actions/checkout@v7.0.1':\n@@ -80,9 +80,9 @@ dependencies:\n         commit: 'sha1-ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a'\n         owner_id: 35628013\n         repo_id: 232539879\n-    'jdx/mise-action@v5.2.7':\n-        ref: 'v5.2.7'\n-        commit: 'sha1-b44d12e7d0d8ee7461bb893e1b1993500433185b'\n+    'jdx/mise-action@v5.2.8':\n+        ref: 'v5.2.8'\n+        commit: 'sha1-d5574b52816a478f9d4e6529a3f6ff17a8a36785'\n         owner_id: 216188\n         repo_id: 738284564\n     'orhun/git-cliff-action@v4.9.1':",
+      ".github/workflows/ci.yml": "@@ -97,7 +97,7 @@ jobs:\n \n       # Installs the zizmor/hadolint/trivy versions pinned in mise.toml, so CI and\n       # the lefthook pre-commit checks always run the same versions.\n-      - uses: jdx/mise-action@v5.2.7\n+      - uses: jdx/mise-action@v5.2.8\n         with:\n           install_args: zizmor hadolint trivy\n ",
+      ".github/workflows/image-scan.yml": "@@ -23,7 +23,7 @@ jobs:\n         with:\n           persist-credentials: false\n \n-      - uses: jdx/mise-action@v5.2.7\n+      - uses: jdx/mise-action@v5.2.8\n         with:\n           install_args: trivy\n ",
+      ".github/workflows/publish.yml": "@@ -83,7 +83,7 @@ jobs:\n             VERSION=${{ steps.meta.outputs.version }}\n           provenance: false\n \n-      - uses: jdx/mise-action@v5.2.7\n+      - uses: jdx/mise-action@v5.2.8\n         with:\n           install_args: trivy\n           # No cache in the release workflow (cache-poisoning hardening)."
+    }
+  },
+  {
+    "sha": "153cee35baa0ce23a08acdc09ba27aaa3d63154f",
+    "url": "https://github.com/draptik/MediPlan/commit/153cee35baa0ce23a08acdc09ba27aaa3d63154f",
+    "date": "2026-11-21T04:46:03Z",
+    "message": "\ud83d\udd27 chore(renovate): Update jdx/mise-action action to v5.2.9 (#261)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "4535dc121208aeac0404fe680cfbf07d110a45fd"
+    ],
+    "login": "renovate[bot]",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/ci.yml",
+      ".github/workflows/image-scan.yml",
+      ".github/workflows/publish.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -9,14 +9,14 @@ workflows:\n         - 'actions/setup-node@v7.1.0'\n         - 'davidanson/markdownlint-cli2-action@v25.0.0'\n         - 'golangci/golangci-lint-action@v9.3.0'\n-        - 'jdx/mise-action@v5.2.8'\n+        - 'jdx/mise-action@v5.2.9'\n     '.github/workflows/coverage.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.0.0'\n         - 'stefanzweifel/git-auto-commit-action@v7.2.1'\n     '.github/workflows/image-scan.yml':\n         - 'actions/checkout@v7.0.1'\n-        - 'jdx/mise-action@v5.2.8'\n+        - 'jdx/mise-action@v5.2.9'\n     '.github/workflows/mutation.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.0.0'\n@@ -27,7 +27,7 @@ workflows:\n         - 'docker/login-action@v4.8.0'\n         - 'docker/metadata-action@v6.2.0'\n         - 'docker/setup-buildx-action@v4.4.1'\n-        - 'jdx/mise-action@v5.2.8'\n+        - 'jdx/mise-action@v5.2.9'\n         - 'orhun/git-cliff-action@v4.9.1'\n dependencies:\n     'actions/checkout@v7.0.1':\n@@ -80,9 +80,9 @@ dependencies:\n         commit: 'sha1-ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a'\n         owner_id: 35628013\n         repo_id: 232539879\n-    'jdx/mise-action@v5.2.8':\n-        ref: 'v5.2.8'\n-        commit: 'sha1-d5574b52816a478f9d4e6529a3f6ff17a8a36785'\n+    'jdx/mise-action@v5.2.9':\n+        ref: 'v5.2.9'\n+        commit: 'sha1-236a21c3b91f5db6d4e174b348674a0f0caac06d'\n         owner_id: 216188\n         repo_id: 738284564\n     'orhun/git-cliff-action@v4.9.1':",
+      ".github/workflows/ci.yml": "@@ -97,7 +97,7 @@ jobs:\n \n       # Installs the zizmor/hadolint/trivy versions pinned in mise.toml, so CI and\n       # the lefthook pre-commit checks always run the same versions.\n-      - uses: jdx/mise-action@v5.2.8\n+      - uses: jdx/mise-action@v5.2.9\n         with:\n           install_args: zizmor hadolint trivy\n ",
+      ".github/workflows/image-scan.yml": "@@ -23,7 +23,7 @@ jobs:\n         with:\n           persist-credentials: false\n \n-      - uses: jdx/mise-action@v5.2.8\n+      - uses: jdx/mise-action@v5.2.9\n         with:\n           install_args: trivy\n ",
+      ".github/workflows/publish.yml": "@@ -83,7 +83,7 @@ jobs:\n             VERSION=${{ steps.meta.outputs.version }}\n           provenance: false\n \n-      - uses: jdx/mise-action@v5.2.8\n+      - uses: jdx/mise-action@v5.2.9\n         with:\n           install_args: trivy\n           # No cache in the release workflow (cache-poisoning hardening)."
+    }
+  },
+  {
+    "sha": "e027626667a9ebcc78d3856005d9cadaf7ec0c5c",
+    "url": "https://github.com/draptik/MediPlan/commit/e027626667a9ebcc78d3856005d9cadaf7ec0c5c",
+    "date": "2026-11-22T08:51:22Z",
+    "message": "\ud83d\udd27 chore(renovate): Update actions/setup-go action to v7.1.0 (#264)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "df7f846f0e5abb24f86777229c402feb82765043"
+    ],
+    "login": "renovate[bot]",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/ci.yml",
+      ".github/workflows/coverage.yml",
+      ".github/workflows/mutation.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -5,21 +5,21 @@ version: 'v0.0.3'\n workflows:\n     '.github/workflows/ci.yml':\n         - 'actions/checkout@v7.0.1'\n-        - 'actions/setup-go@v7.0.0'\n+        - 'actions/setup-go@v7.1.0'\n         - 'actions/setup-node@v7.1.0'\n         - 'davidanson/markdownlint-cli2-action@v25.0.0'\n         - 'golangci/golangci-lint-action@v9.3.0'\n         - 'jdx/mise-action@v5.2.9'\n     '.github/workflows/coverage.yml':\n         - 'actions/checkout@v7.0.1'\n-        - 'actions/setup-go@v7.0.0'\n+        - 'actions/setup-go@v7.1.0'\n         - 'stefanzweifel/git-auto-commit-action@v7.2.1'\n     '.github/workflows/image-scan.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'jdx/mise-action@v5.2.9'\n     '.github/workflows/mutation.yml':\n         - 'actions/checkout@v7.0.1'\n-        - 'actions/setup-go@v7.0.0'\n+        - 'actions/setup-go@v7.1.0'\n         - 'actions/upload-artifact@v7.0.2'\n     '.github/workflows/publish.yml':\n         - 'actions/checkout@v7.0.1'\n@@ -35,9 +35,9 @@ dependencies:\n         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'\n         owner_id: 44036562\n         repo_id: 197814629\n-    'actions/setup-go@v7.0.0':\n-        ref: 'v7.0.0'\n-        commit: 'sha1-b7ad1dad31e06c5925ef5d2fc7ad053ef454303e'\n+    'actions/setup-go@v7.1.0':\n+        ref: 'v7.1.0'\n+        commit: 'sha1-d8cbb8045d7f43706b9177cceb36c1f91a6644d5'\n         owner_id: 44036562\n         repo_id: 192624594\n     'actions/setup-node@v7.1.0':",
+      ".github/workflows/ci.yml": "@@ -25,7 +25,7 @@ jobs:\n           persist-credentials: false\n \n       - name: Set up Go\n-        uses: actions/setup-go@v7.0.0\n+        uses: actions/setup-go@v7.1.0\n         with:\n           go-version-file: go.mod\n           cache: true",
+      ".github/workflows/coverage.yml": "@@ -30,7 +30,7 @@ jobs:\n           persist-credentials: true # zizmor: ignore[artipacked]\n \n       - name: Set up Go\n-        uses: actions/setup-go@v7.0.0\n+        uses: actions/setup-go@v7.1.0\n         with:\n           go-version-file: go.mod\n           cache: true",
+      ".github/workflows/mutation.yml": "@@ -22,7 +22,7 @@ jobs:\n           persist-credentials: false\n \n       - name: Set up Go\n-        uses: actions/setup-go@v7.0.0\n+        uses: actions/setup-go@v7.1.0\n         with:\n           go-version-file: go.mod\n           cache: true"
+    }
+  },
+  {
+    "sha": "b8279a5deca13ea3bb6bb90a810f4a0f978a37d3",
+    "url": "https://github.com/draptik/MediPlan/commit/b8279a5deca13ea3bb6bb90a810f4a0f978a37d3",
+    "date": "2026-11-28T09:33:43Z",
+    "message": "\ud83d\udd27 chore(renovate): Update dependency github/gh-actions-lock to v0.5.1 (#268)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "92440927768421c323e604730fd536aec4772cac"
+    ],
+    "login": "renovate[bot]",
+    "files": [
+      ".github/workflows/ci.yml"
+    ],
+    "lock": "",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/ci.yml": "@@ -126,7 +126,7 @@ jobs:\n       - name: Install gh-actions-lock\n         env:\n           GH_TOKEN: ${{ github.token }}\n-        run: gh extension install github/gh-actions-lock --pin v0.4.1\n+        run: gh extension install github/gh-actions-lock --pin v0.5.1\n \n       - name: gh actions-lock --verify\n         env:"
+    }
+  },
+  {
+    "sha": "c33afa8818993c1e68dd0e1413f78bdc5f4d2dd4",
+    "url": "https://github.com/draptik/MediPlan/commit/c33afa8818993c1e68dd0e1413f78bdc5f4d2dd4",
+    "date": "2026-11-28T09:36:13Z",
+    "message": "\ud83d\udd27 chore(renovate): Update GitHub Actions (#267)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "b8279a5deca13ea3bb6bb90a810f4a0f978a37d3"
+    ],
+    "login": "renovate[bot]",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/ci.yml",
+      ".github/workflows/image-scan.yml",
+      ".github/workflows/publish.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -7,16 +7,16 @@ workflows:\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n         - 'actions/setup-node@v7.1.0'\n-        - 'davidanson/markdownlint-cli2-action@v25.0.0'\n+        - 'davidanson/markdownlint-cli2-action@v25.1.0'\n         - 'golangci/golangci-lint-action@v9.3.0'\n-        - 'jdx/mise-action@v5.2.9'\n+        - 'jdx/mise-action@v5.3.0'\n     '.github/workflows/coverage.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n         - 'stefanzweifel/git-auto-commit-action@v7.2.1'\n     '.github/workflows/image-scan.yml':\n         - 'actions/checkout@v7.0.1'\n-        - 'jdx/mise-action@v5.2.9'\n+        - 'jdx/mise-action@v5.3.0'\n     '.github/workflows/mutation.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n@@ -27,7 +27,7 @@ workflows:\n         - 'docker/login-action@v4.8.0'\n         - 'docker/metadata-action@v6.2.0'\n         - 'docker/setup-buildx-action@v4.4.1'\n-        - 'jdx/mise-action@v5.2.9'\n+        - 'jdx/mise-action@v5.3.0'\n         - 'orhun/git-cliff-action@v4.9.1'\n dependencies:\n     'actions/checkout@v7.0.1':\n@@ -50,9 +50,9 @@ dependencies:\n         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'\n         owner_id: 44036562\n         repo_id: 192625955\n-    'davidanson/markdownlint-cli2-action@v25.0.0':\n-        ref: 'v25.0.0'\n-        commit: 'sha1-696eb3f2509270d7b882d2aa68347bc676e7af34'\n+    'davidanson/markdownlint-cli2-action@v25.1.0':\n+        ref: 'v25.1.0'\n+        commit: 'sha1-3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7'\n         owner_id: 1828270\n         repo_id: 329203602\n     'docker/build-push-action@v7.4.0':\n@@ -80,9 +80,9 @@ dependencies:\n         commit: 'sha1-ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a'\n         owner_id: 35628013\n         repo_id: 232539879\n-    'jdx/mise-action@v5.2.9':\n-        ref: 'v5.2.9'\n-        commit: 'sha1-236a21c3b91f5db6d4e174b348674a0f0caac06d'\n+    'jdx/mise-action@v5.3.0':\n+        ref: 'v5.3.0'\n+        commit: 'sha1-924e7c586e33d7d4bae9c14e26c5d22e2beb6e78'\n         owner_id: 216188\n         repo_id: 738284564\n     'orhun/git-cliff-action@v4.9.1':",
+      ".github/workflows/ci.yml": "@@ -82,7 +82,7 @@ jobs:\n           persist-credentials: false\n \n       - name: markdownlint-cli2\n-        uses: DavidAnson/markdownlint-cli2-action@v25.0.0\n+        uses: DavidAnson/markdownlint-cli2-action@v25.1.0\n         with:\n           globs: \"**/*.md\"\n \n@@ -97,7 +97,7 @@ jobs:\n \n       # Installs the zizmor/hadolint/trivy versions pinned in mise.toml, so CI and\n       # the lefthook pre-commit checks always run the same versions.\n-      - uses: jdx/mise-action@v5.2.9\n+      - uses: jdx/mise-action@v5.3.0\n         with:\n           install_args: zizmor hadolint trivy\n ",
+      ".github/workflows/image-scan.yml": "@@ -23,7 +23,7 @@ jobs:\n         with:\n           persist-credentials: false\n \n-      - uses: jdx/mise-action@v5.2.9\n+      - uses: jdx/mise-action@v5.3.0\n         with:\n           install_args: trivy\n ",
+      ".github/workflows/publish.yml": "@@ -83,7 +83,7 @@ jobs:\n             VERSION=${{ steps.meta.outputs.version }}\n           provenance: false\n \n-      - uses: jdx/mise-action@v5.2.9\n+      - uses: jdx/mise-action@v5.3.0\n         with:\n           install_args: trivy\n           # No cache in the release workflow (cache-poisoning hardening)."
+    }
+  },
+  {
+    "sha": "9057426b35ab34dbdd84116c495e52689fbc5475",
+    "url": "https://github.com/draptik/MediPlan/commit/9057426b35ab34dbdd84116c495e52689fbc5475",
+    "date": "2026-12-04T22:15:08Z",
+    "message": "\ud83d\udd27 chore(renovate): Update jdx/mise-action action to v5.4.0 (#282)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "4d236d87285714cd2abcbc5b91f3c809d6950e75"
+    ],
+    "login": "renovate[bot]",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/ci.yml",
+      ".github/workflows/image-scan.yml",
+      ".github/workflows/publish.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -9,14 +9,14 @@ workflows:\n         - 'actions/setup-node@v7.1.0'\n         - 'davidanson/markdownlint-cli2-action@v25.1.0'\n         - 'golangci/golangci-lint-action@v9.3.0'\n-        - 'jdx/mise-action@v5.3.0'\n+        - 'jdx/mise-action@v5.4.0'\n     '.github/workflows/coverage.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n         - 'stefanzweifel/git-auto-commit-action@v7.2.1'\n     '.github/workflows/image-scan.yml':\n         - 'actions/checkout@v7.0.1'\n-        - 'jdx/mise-action@v5.3.0'\n+        - 'jdx/mise-action@v5.4.0'\n     '.github/workflows/mutation.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n@@ -27,7 +27,7 @@ workflows:\n         - 'docker/login-action@v4.8.0'\n         - 'docker/metadata-action@v6.2.0'\n         - 'docker/setup-buildx-action@v4.4.1'\n-        - 'jdx/mise-action@v5.3.0'\n+        - 'jdx/mise-action@v5.4.0'\n         - 'orhun/git-cliff-action@v4.9.1'\n dependencies:\n     'actions/checkout@v7.0.1':\n@@ -80,9 +80,9 @@ dependencies:\n         commit: 'sha1-ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a'\n         owner_id: 35628013\n         repo_id: 232539879\n-    'jdx/mise-action@v5.3.0':\n-        ref: 'v5.3.0'\n-        commit: 'sha1-924e7c586e33d7d4bae9c14e26c5d22e2beb6e78'\n+    'jdx/mise-action@v5.4.0':\n+        ref: 'v5.4.0'\n+        commit: 'sha1-3277a0f272901982804abc53abd93520db809be4'\n         owner_id: 216188\n         repo_id: 738284564\n     'orhun/git-cliff-action@v4.9.1':",
+      ".github/workflows/ci.yml": "@@ -97,7 +97,7 @@ jobs:\n \n       # Installs the zizmor/hadolint/trivy versions pinned in mise.toml, so CI and\n       # the lefthook pre-commit checks always run the same versions.\n-      - uses: jdx/mise-action@v5.3.0\n+      - uses: jdx/mise-action@v5.4.0\n         with:\n           install_args: zizmor hadolint trivy\n ",
+      ".github/workflows/image-scan.yml": "@@ -23,7 +23,7 @@ jobs:\n         with:\n           persist-credentials: false\n \n-      - uses: jdx/mise-action@v5.3.0\n+      - uses: jdx/mise-action@v5.4.0\n         with:\n           install_args: trivy\n ",
+      ".github/workflows/publish.yml": "@@ -83,7 +83,7 @@ jobs:\n             VERSION=${{ steps.meta.outputs.version }}\n           provenance: false\n \n-      - uses: jdx/mise-action@v5.3.0\n+      - uses: jdx/mise-action@v5.4.0\n         with:\n           install_args: trivy\n           # No cache in the release workflow (cache-poisoning hardening)."
+    }
+  },
+  {
+    "sha": "6309594e0a2994adbff26184c41b61d7e3be0436",
+    "url": "https://github.com/draptik/MediPlan/commit/6309594e0a2994adbff26184c41b61d7e3be0436",
+    "date": "2026-12-04T22:27:44Z",
+    "message": "\ud83d\udc77 ci: harden pipeline triggers, pin CI tools, move coverage badge off main (#280)\n\n* \ud83d\udc77 ci: harden pipeline triggers, pin CI tools, move coverage badge off main\n\n- CI runs on pull requests and on pushes to main (no more duplicate push +\n  pull_request runs per branch; squash-merged commits on main are now checked).\n- Concurrency groups: superseded PR runs are cancelled; publish never is.\n- govulncheck, golangci-lint and Gremlins are installed from mise.toml, so CI\n  and local hooks share one pinned version (govulncheck was @latest).\n- Node version for the Playwright job comes from .node-version.\n- The coverage badge is a shields.io endpoint JSON on an orphan `badges`\n  branch, so the workflow no longer commits to main or persists credentials.\n\n* \ud83d\udc77 ci: pin markdownlint-cli2 in package.json for CI and hooks\n\nCI used the markdownlint-cli2 bundled with DavidAnson/markdownlint-cli2-action\nwhile the pre-commit hook used a globally installed copy, so the two could\ndrift. Both now run the version pinned in package.json (tracked by Renovate\nwith the other npm dev dependencies). node_modules is ignored in the config\ninstead of on the command line.\n\n* \ud83d\udc77 ci: address review findings on the pipeline changes\n\n- CI concurrency: group main runs by SHA so rapid successive merges each get\n  checked instead of a pending run being replaced.\n- cut-release preflight and Git hooks setup use the package.json markdownlint.\n- Restore FORCE_JAVASCRIPT_ACTIONS_TO_NODE24 in coverage.yml; fix a comment\n  that implied govulncheck runs as a pre-commit hook.\n\n* \ud83d\udc77 ci: use mise-action v5.4.0 in the newly added steps",
+    "author_type": "User",
+    "parents": [
+      "9057426b35ab34dbdd84116c495e52689fbc5475"
+    ],
+    "login": "draptik",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/ci.yml",
+      ".github/workflows/coverage.yml",
+      ".github/workflows/image-scan.yml",
+      ".github/workflows/mutation.yml",
+      ".github/workflows/publish.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -7,20 +7,19 @@ workflows:\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n         - 'actions/setup-node@v7.1.0'\n-        - 'davidanson/markdownlint-cli2-action@v25.1.0'\n         - 'golangci/golangci-lint-action@v9.3.0'\n         - 'jdx/mise-action@v5.4.0'\n     '.github/workflows/coverage.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n-        - 'stefanzweifel/git-auto-commit-action@v7.2.1'\n     '.github/workflows/image-scan.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'jdx/mise-action@v5.4.0'\n     '.github/workflows/mutation.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n         - 'actions/upload-artifact@v7.0.2'\n+        - 'jdx/mise-action@v5.4.0'\n     '.github/workflows/publish.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'docker/build-push-action@v7.4.0'\n@@ -50,11 +49,6 @@ dependencies:\n         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'\n         owner_id: 44036562\n         repo_id: 192625955\n-    'davidanson/markdownlint-cli2-action@v25.1.0':\n-        ref: 'v25.1.0'\n-        commit: 'sha1-3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7'\n-        owner_id: 1828270\n-        repo_id: 329203602\n     'docker/build-push-action@v7.4.0':\n         ref: 'v7.4.0'\n         commit: 'sha1-c3c9e263c25d99ce0380d002d59b67737d91b0dc'\n@@ -90,8 +84,3 @@ dependencies:\n         commit: 'sha1-a9a95522b26fe6403f7bb24031f21fb573d0f5ff'\n         owner_id: 24392180\n         repo_id: 377964066\n-    'stefanzweifel/git-auto-commit-action@v7.2.1':\n-        ref: 'v7.2.1'\n-        commit: 'sha1-d0b01107b5db882071f96de5dd4b54961ea93f4c'\n-        owner_id: 1080923\n-        repo_id: 191163758",
+      ".github/workflows/ci.yml": "@@ -1,8 +1,11 @@\n name: CI\n \n+# Branches are checked through their pull request; pushes to main are checked\n+# too, because a squash merge of a branch that was behind main produces a commit\n+# that never ran CI as a PR.\n on:\n   push:\n-    branches-ignore:\n+    branches:\n       - main\n   pull_request:\n     branches:\n@@ -11,6 +14,13 @@ on:\n permissions:\n   contents: read\n \n+# A new push to a PR supersedes the run in progress. Every commit on main gets its\n+# own group (by SHA), so quick successive merges are each checked rather than a\n+# pending run being replaced by a newer one.\n+concurrency:\n+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}\n+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n+\n env:\n   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true\n \n@@ -36,15 +46,20 @@ jobs:\n       - name: go test\n         run: go test ./...\n \n+      # Installs the golangci-lint and govulncheck versions pinned in mise.toml, so\n+      # CI runs the same versions as a local `mise install` (and the lefthook\n+      # golangci-lint check).\n+      - uses: jdx/mise-action@v5.4.0\n+        with:\n+          install_args: golangci-lint go:golang.org/x/vuln/cmd/govulncheck\n+\n       - name: govulncheck\n-        run: |\n-          go install golang.org/x/vuln/cmd/govulncheck@latest\n-          govulncheck ./...\n+        run: govulncheck ./...\n \n       - name: golangci-lint\n         uses: golangci/golangci-lint-action@v9.3.0\n         with:\n-          version: v2.15.0\n+          install-mode: none\n \n   js:\n     name: JS lint and browser tests\n@@ -57,7 +72,7 @@ jobs:\n \n       - uses: actions/setup-node@v7.1.0\n         with:\n-          node-version: '26'\n+          node-version-file: .node-version\n           cache: 'npm'\n \n       - name: Install dependencies\n@@ -81,10 +96,18 @@ jobs:\n         with:\n           persist-credentials: false\n \n-      - name: markdownlint-cli2\n-        uses: DavidAnson/markdownlint-cli2-action@v25.1.0\n+      - uses: actions/setup-node@v7.1.0\n         with:\n-          globs: \"**/*.md\"\n+          node-version-file: .node-version\n+          cache: 'npm'\n+\n+      - name: Install dependencies\n+        run: npm ci --ignore-scripts\n+\n+      # The markdownlint-cli2 version pinned in package.json, the same one the\n+      # lefthook pre-commit check runs.\n+      - name: markdownlint-cli2\n+        run: node_modules/.bin/markdownlint-cli2 \"**/*.md\"\n \n   security-lint:\n     name: Workflow and Dockerfile lint",
+      ".github/workflows/coverage.yml": "@@ -1,19 +1,24 @@\n name: Coverage badge\n \n+# Publishes the coverage figure as a shields.io endpoint JSON on the orphan\n+# `badges` branch, which README.md's badge reads. Nothing is committed to main,\n+# so main can require status checks without this workflow needing a bypass.\n on:\n   push:\n     branches:\n       - main\n-    # The badge commit only touches README.md; ignoring it here stops this\n-    # workflow retriggering itself. This replaces the old \"[skip ci]\" marker,\n-    # which also suppressed publish.yml when a release tag landed on the badge\n-    # commit.\n-    paths-ignore:\n-      - README.md\n+\n+permissions:\n+  contents: read\n \n env:\n   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true\n \n+# Only the newest figure matters; a superseded run can be dropped.\n+concurrency:\n+  group: ${{ github.workflow }}\n+  cancel-in-progress: true\n+\n jobs:\n   coverage:\n     name: Update coverage badge\n@@ -23,11 +28,9 @@ jobs:\n       contents: write\n \n     steps:\n-      # Credentials stay persisted on purpose: git-auto-commit-action pushes the\n-      # badge commit with the checkout token.\n       - uses: actions/checkout@v7.0.1\n         with:\n-          persist-credentials: true # zizmor: ignore[artipacked]\n+          persist-credentials: false\n \n       - name: Set up Go\n         uses: actions/setup-go@v7.1.0\n@@ -46,7 +49,7 @@ jobs:\n           grep -vE '/internal/(db|cron)/' coverage.out > coverage.filtered.out\n           mv coverage.filtered.out coverage.out\n \n-      - name: Update coverage badge in README\n+      - name: Write badge JSON\n         run: |\n           TOTAL=$(go tool cover -func=coverage.out | grep \"^total:\" | awk '{print $3}')\n           PCT=${TOTAL/\\%/}\n@@ -55,12 +58,25 @@ jobs:\n           elif awk \"BEGIN {exit !($PCT >= 40)}\"; then COLOR=orange\n           else COLOR=red\n           fi\n-          ENCODED=\"${TOTAL/\\%/%25}\"\n-          sed -i \"s|!\\[Coverage\\](https://img\\.shields\\.io/badge/Coverage-[^)]*)|![Coverage](https://img.shields.io/badge/Coverage-${ENCODED}-${COLOR})|\" README.md\n+          mkdir badges\n+          jq -n --arg msg \"$TOTAL\" --arg color \"$COLOR\" \\\n+            '{schemaVersion: 1, label: \"Coverage\", message: $msg, color: $color}' \\\n+            > badges/coverage.json\n+          echo \"Coverage: **$TOTAL**\" >> \"$GITHUB_STEP_SUMMARY\"\n \n-      - name: Commit badge if changed\n-        uses: stefanzweifel/git-auto-commit-action@v7.2.1\n-        with:\n-          commit_message: \"\ud83d\udcca chore: update coverage badge\"\n-          file_pattern: README.md\n-          commit_author: \"Patrick Drechsler <patrick@pdrechsler.de>\"\n+      # The branch holds a single commit that is replaced on every run, so it never\n+      # accumulates history. The token is passed only to this push, never written\n+      # into a checkout's git config. Pushes made with GITHUB_TOKEN don't trigger\n+      # other workflows.\n+      - name: Publish to the badges branch\n+        working-directory: badges\n+        env:\n+          GH_TOKEN: ${{ github.token }}\n+          REPO: ${{ github.repository }}\n+        run: |\n+          git init -q -b badges\n+          git add coverage.json\n+          git -c user.name='github-actions[bot]' \\\n+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \\\n+              commit -q -m \"\ud83d\udcca chore: update coverage badge\"\n+          git push --force -q \"https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git\" HEAD:badges",
+      ".github/workflows/image-scan.yml": "@@ -13,6 +13,10 @@ permissions:\n   contents: read\n   packages: read\n \n+concurrency:\n+  group: ${{ github.workflow }}\n+  cancel-in-progress: false\n+\n jobs:\n   trivy:\n     name: Trivy",
+      ".github/workflows/mutation.yml": "@@ -11,6 +11,10 @@ on:\n permissions:\n   contents: read\n \n+concurrency:\n+  group: ${{ github.workflow }}\n+  cancel-in-progress: false\n+\n jobs:\n   gremlins:\n     name: Gremlins\n@@ -27,8 +31,10 @@ jobs:\n           go-version-file: go.mod\n           cache: true\n \n-      - name: Install Gremlins\n-        run: go install github.com/go-gremlins/gremlins/cmd/gremlins@v0.6.0\n+      # Installs the Gremlins version pinned in mise.toml.\n+      - uses: jdx/mise-action@v5.4.0\n+        with:\n+          install_args: go:github.com/go-gremlins/gremlins/cmd/gremlins\n \n       - name: Run mutation testing\n         id: run",
+      ".github/workflows/publish.yml": "@@ -11,6 +11,12 @@ on:\n   # and release steps.\n   workflow_dispatch:\n \n+# Never cancel a release half-way (image pushed, GitHub release missing); queue\n+# a second run for the same tag behind the first instead.\n+concurrency:\n+  group: ${{ github.workflow }}-${{ github.ref }}\n+  cancel-in-progress: false\n+\n env:\n   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true\n "
+    }
+  },
+  {
+    "sha": "2d624f0c144160e29f4e98741b46e62e3ddd1d26",
+    "url": "https://github.com/draptik/MediPlan/commit/2d624f0c144160e29f4e98741b46e62e3ddd1d26",
+    "date": "2026-12-04T22:39:44Z",
+    "message": "\ud83d\udc77 ci: add job timeouts and run Go tests with -race -shuffle=on (#283)\n\nEvery job in every workflow gets a timeout-minutes limit (5-30 min, roughly\n10x its current duration) instead of GitHub's 6-hour default. CI now runs\ngo test with -race and -shuffle=on to catch data races and test-order\ndependencies.",
+    "author_type": "User",
+    "parents": [
+      "6309594e0a2994adbff26184c41b61d7e3be0436"
+    ],
+    "login": "draptik",
+    "files": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/coverage.yml",
+      ".github/workflows/image-scan.yml",
+      ".github/workflows/mutation.yml",
+      ".github/workflows/publish.yml"
+    ],
+    "lock": "",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/ci.yml": "@@ -28,6 +28,7 @@ jobs:\n   quality:\n     name: Quality checks\n     runs-on: ubuntu-latest\n+    timeout-minutes: 10\n \n     steps:\n       - uses: actions/checkout@v7.0.1\n@@ -43,8 +44,11 @@ jobs:\n       - name: go vet\n         run: go vet ./...\n \n+      # -race reports data races in the code the tests exercise;\n+      # -shuffle=on catches tests that depend on running in source order (the\n+      # seed is printed, so a failure can be reproduced with -shuffle=<seed>).\n       - name: go test\n-        run: go test ./...\n+        run: go test -race -shuffle=on ./...\n \n       # Installs the golangci-lint and govulncheck versions pinned in mise.toml, so\n       # CI runs the same versions as a local `mise install` (and the lefthook\n@@ -64,6 +68,7 @@ jobs:\n   js:\n     name: JS lint and browser tests\n     runs-on: ubuntu-latest\n+    timeout-minutes: 15\n \n     steps:\n       - uses: actions/checkout@v7.0.1\n@@ -90,6 +95,7 @@ jobs:\n   markdown:\n     name: Markdown lint\n     runs-on: ubuntu-latest\n+    timeout-minutes: 5\n \n     steps:\n       - uses: actions/checkout@v7.0.1\n@@ -112,6 +118,7 @@ jobs:\n   security-lint:\n     name: Workflow and Dockerfile lint\n     runs-on: ubuntu-latest\n+    timeout-minutes: 10\n \n     steps:\n       - uses: actions/checkout@v7.0.1\n@@ -138,6 +145,7 @@ jobs:\n   actions-lock:\n     name: Verify actions lockfile\n     runs-on: ubuntu-latest\n+    timeout-minutes: 5\n \n     steps:\n       - uses: actions/checkout@v7.0.1",
+      ".github/workflows/coverage.yml": "@@ -23,6 +23,7 @@ jobs:\n   coverage:\n     name: Update coverage badge\n     runs-on: ubuntu-latest\n+    timeout-minutes: 10\n \n     permissions:\n       contents: write",
+      ".github/workflows/image-scan.yml": "@@ -21,6 +21,7 @@ jobs:\n   trivy:\n     name: Trivy\n     runs-on: ubuntu-latest\n+    timeout-minutes: 10\n \n     steps:\n       - uses: actions/checkout@v7.0.1",
+      ".github/workflows/mutation.yml": "@@ -19,6 +19,7 @@ jobs:\n   gremlins:\n     name: Gremlins\n     runs-on: ubuntu-latest\n+    timeout-minutes: 30\n \n     steps:\n       - uses: actions/checkout@v7.0.1",
+      ".github/workflows/publish.yml": "@@ -24,6 +24,7 @@ jobs:\n   publish:\n     name: Build and push image\n     runs-on: ubuntu-latest\n+    timeout-minutes: 30\n     permissions:\n       contents: write\n       packages: write"
+    }
+  },
+  {
+    "sha": "39dc58a0ea5000be2774952790ec918680109b82",
+    "url": "https://github.com/draptik/MediPlan/commit/39dc58a0ea5000be2774952790ec918680109b82",
+    "date": "2026-12-04T23:07:01Z",
+    "message": "\ud83d\udc77 ci: drop FORCE_JAVASCRIPT_ACTIONS_TO_NODE24 (#284)\n\nEvery JavaScript action the workflows use now declares node24 in its\naction.yml; git-cliff-action is composite and runs no nested actions. The\nflag no longer changes anything.",
+    "author_type": "User",
+    "parents": [
+      "98cdaf7e836473de47d8bfe38e325f94d16d1517"
+    ],
+    "login": "draptik",
+    "files": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/coverage.yml",
+      ".github/workflows/publish.yml"
+    ],
+    "lock": "",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/ci.yml": "@@ -21,9 +21,6 @@ concurrency:\n   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}\n   cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n \n-env:\n-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true\n-\n jobs:\n   quality:\n     name: Quality checks",
+      ".github/workflows/coverage.yml": "@@ -11,9 +11,6 @@ on:\n permissions:\n   contents: read\n \n-env:\n-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true\n-\n # Only the newest figure matters; a superseded run can be dropped.\n concurrency:\n   group: ${{ github.workflow }}",
+      ".github/workflows/publish.yml": "@@ -17,9 +17,6 @@ concurrency:\n   group: ${{ github.workflow }}-${{ github.ref }}\n   cancel-in-progress: false\n \n-env:\n-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true\n-\n jobs:\n   publish:\n     name: Build and push image"
+    }
+  },
+  {
+    "sha": "9a98d073997dc51d88930d4faa46690ade51aefb",
+    "url": "https://github.com/draptik/MediPlan/commit/9a98d073997dc51d88930d4faa46690ade51aefb",
+    "date": "2026-12-04T23:32:39Z",
+    "message": "\ud83d\udc77 ci: attest build provenance for published images (#286)\n\npublish.yml now creates a signed SLSA build provenance attestation for the\npushed image digest with actions/attest (stored on GitHub, not pushed to\nGHCR). deploy/README.md, DEVELOPMENT.md and the cut-release skill document\nchecking it with gh attestation verify.",
+    "author_type": "User",
+    "parents": [
+      "39dc58a0ea5000be2774952790ec918680109b82"
+    ],
+    "login": "draptik",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/publish.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -21,6 +21,7 @@ workflows:\n         - 'actions/upload-artifact@v7.0.2'\n         - 'jdx/mise-action@v5.4.0'\n     '.github/workflows/publish.yml':\n+        - 'actions/attest@v4.2.2'\n         - 'actions/checkout@v7.0.1'\n         - 'docker/build-push-action@v7.4.0'\n         - 'docker/login-action@v4.8.0'\n@@ -29,6 +30,11 @@ workflows:\n         - 'jdx/mise-action@v5.4.0'\n         - 'orhun/git-cliff-action@v4.9.1'\n dependencies:\n+    'actions/attest@v4.2.2':\n+        ref: 'v4.2.2'\n+        commit: 'sha1-1e69f48acb82d1966a394da916b4c1698aa569d6'\n+        owner_id: 44036562\n+        repo_id: 760701061\n     'actions/checkout@v7.0.1':\n         ref: 'v7.0.1'\n         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'",
+      ".github/workflows/publish.yml": "@@ -26,6 +26,10 @@ jobs:\n       contents: write\n       packages: write\n       pull-requests: read\n+      # Build provenance: id-token mints the OIDC token for the Sigstore signing\n+      # certificate, attestations stores the signed attestation on GitHub.\n+      id-token: write\n+      attestations: write\n \n     steps:\n       - name: Require a tag ref\n@@ -101,6 +105,7 @@ jobs:\n             --pkg-types os mediplan:scan\n \n       - name: Push\n+        id: push\n         uses: docker/build-push-action@v7.4.0\n         with:\n           context: .\n@@ -111,6 +116,17 @@ jobs:\n             VERSION=${{ steps.meta.outputs.version }}\n           provenance: false\n \n+      # Signed SLSA build provenance for the pushed digest, stored on GitHub (not\n+      # pushed to GHCR, so the registry holds only the image tags Renovate and diun\n+      # track). Verify with:\n+      #   gh attestation verify oci://ghcr.io/draptik/mediplan:<version> \\\n+      #     --repo draptik/MediPlan --signer-workflow draptik/MediPlan/.github/workflows/publish.yml\n+      - name: Attest build provenance\n+        uses: actions/attest@v4.2.2\n+        with:\n+          subject-name: ghcr.io/draptik/mediplan\n+          subject-digest: ${{ steps.push.outputs.digest }}\n+\n       - name: Generate release notes\n         uses: orhun/git-cliff-action@v4.9.1\n         id: cliff"
+    }
+  },
+  {
+    "sha": "6f25e6c960d13ae60e3e75066b365661ce85c324",
+    "url": "https://github.com/draptik/MediPlan/commit/6f25e6c960d13ae60e3e75066b365661ce85c324",
+    "date": "2026-12-07T08:27:38Z",
+    "message": "\ud83d\udd27 chore(renovate): Update GitHub Actions (#294)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "ede1fc6cca176f02a0e6384c0d634e1681b1acc8"
+    ],
+    "login": "renovate[bot]",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/ci.yml",
+      ".github/workflows/image-scan.yml",
+      ".github/workflows/mutation.yml",
+      ".github/workflows/publish.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -6,28 +6,28 @@ workflows:\n     '.github/workflows/ci.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n-        - 'actions/setup-node@v7.1.0'\n+        - 'actions/setup-node@v7.2.0'\n         - 'golangci/golangci-lint-action@v9.3.0'\n-        - 'jdx/mise-action@v5.4.0'\n+        - 'jdx/mise-action@v5.5.0'\n     '.github/workflows/coverage.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n     '.github/workflows/image-scan.yml':\n         - 'actions/checkout@v7.0.1'\n-        - 'jdx/mise-action@v5.4.0'\n+        - 'jdx/mise-action@v5.5.0'\n     '.github/workflows/mutation.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n         - 'actions/upload-artifact@v7.0.2'\n-        - 'jdx/mise-action@v5.4.0'\n+        - 'jdx/mise-action@v5.5.0'\n     '.github/workflows/publish.yml':\n         - 'actions/attest@v4.2.2'\n         - 'actions/checkout@v7.0.1'\n         - 'docker/build-push-action@v7.4.0'\n         - 'docker/login-action@v4.8.0'\n         - 'docker/metadata-action@v6.2.0'\n         - 'docker/setup-buildx-action@v4.4.1'\n-        - 'jdx/mise-action@v5.4.0'\n+        - 'jdx/mise-action@v5.5.0'\n         - 'orhun/git-cliff-action@v4.9.1'\n dependencies:\n     'actions/attest@v4.2.2':\n@@ -45,9 +45,9 @@ dependencies:\n         commit: 'sha1-d8cbb8045d7f43706b9177cceb36c1f91a6644d5'\n         owner_id: 44036562\n         repo_id: 192624594\n-    'actions/setup-node@v7.1.0':\n-        ref: 'v7.1.0'\n-        commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'\n+    'actions/setup-node@v7.2.0':\n+        ref: 'v7.2.0'\n+        commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'\n         owner_id: 44036562\n         repo_id: 189476904\n     'actions/upload-artifact@v7.0.2':\n@@ -80,9 +80,9 @@ dependencies:\n         commit: 'sha1-ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a'\n         owner_id: 35628013\n         repo_id: 232539879\n-    'jdx/mise-action@v5.4.0':\n-        ref: 'v5.4.0'\n-        commit: 'sha1-3277a0f272901982804abc53abd93520db809be4'\n+    'jdx/mise-action@v5.5.0':\n+        ref: 'v5.5.0'\n+        commit: 'sha1-7e2b3c3d1450331892809a84e22e30e3f52c1e92'\n         owner_id: 216188\n         repo_id: 738284564\n     'orhun/git-cliff-action@v4.9.1':",
+      ".github/workflows/ci.yml": "@@ -50,7 +50,7 @@ jobs:\n       # Installs the golangci-lint and govulncheck versions pinned in mise.toml, so\n       # CI runs the same versions as a local `mise install` (and the lefthook\n       # golangci-lint check).\n-      - uses: jdx/mise-action@v5.4.0\n+      - uses: jdx/mise-action@v5.5.0\n         with:\n           install_args: golangci-lint go:golang.org/x/vuln/cmd/govulncheck\n \n@@ -72,7 +72,7 @@ jobs:\n         with:\n           persist-credentials: false\n \n-      - uses: actions/setup-node@v7.1.0\n+      - uses: actions/setup-node@v7.2.0\n         with:\n           node-version-file: .node-version\n           cache: 'npm'\n@@ -99,7 +99,7 @@ jobs:\n         with:\n           persist-credentials: false\n \n-      - uses: actions/setup-node@v7.1.0\n+      - uses: actions/setup-node@v7.2.0\n         with:\n           node-version-file: .node-version\n           cache: 'npm'\n@@ -124,7 +124,7 @@ jobs:\n \n       # Installs the zizmor/hadolint/trivy versions pinned in mise.toml, so CI and\n       # the lefthook pre-commit checks always run the same versions.\n-      - uses: jdx/mise-action@v5.4.0\n+      - uses: jdx/mise-action@v5.5.0\n         with:\n           install_args: zizmor hadolint trivy\n ",
+      ".github/workflows/image-scan.yml": "@@ -28,7 +28,7 @@ jobs:\n         with:\n           persist-credentials: false\n \n-      - uses: jdx/mise-action@v5.4.0\n+      - uses: jdx/mise-action@v5.5.0\n         with:\n           install_args: trivy\n ",
+      ".github/workflows/mutation.yml": "@@ -33,7 +33,7 @@ jobs:\n           cache: true\n \n       # Installs the Gremlins version pinned in mise.toml.\n-      - uses: jdx/mise-action@v5.4.0\n+      - uses: jdx/mise-action@v5.5.0\n         with:\n           install_args: go:github.com/go-gremlins/gremlins/cmd/gremlins\n ",
+      ".github/workflows/publish.yml": "@@ -91,7 +91,7 @@ jobs:\n             VERSION=${{ steps.meta.outputs.version }}\n           provenance: false\n \n-      - uses: jdx/mise-action@v5.4.0\n+      - uses: jdx/mise-action@v5.5.0\n         with:\n           install_args: trivy\n           # No cache in the release workflow (cache-poisoning hardening)."
+    }
+  },
+  {
+    "sha": "a3cdc9f3d4c357fe45dafa8f4d1275b89852014a",
+    "url": "https://github.com/draptik/MediPlan/commit/a3cdc9f3d4c357fe45dafa8f4d1275b89852014a",
+    "date": "2026-12-13T06:42:12Z",
+    "message": "\ud83d\udd27 chore(renovate): Update jdx/mise-action action to v5.6.0 (#299)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "70d624c83179aa773fb16462a5b8a25c3633de6b"
+    ],
+    "login": "renovate[bot]",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/ci.yml",
+      ".github/workflows/image-scan.yml",
+      ".github/workflows/mutation.yml",
+      ".github/workflows/publish.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -8,26 +8,26 @@ workflows:\n         - 'actions/setup-go@v7.1.0'\n         - 'actions/setup-node@v7.2.0'\n         - 'golangci/golangci-lint-action@v9.3.0'\n-        - 'jdx/mise-action@v5.5.0'\n+        - 'jdx/mise-action@v5.6.0'\n     '.github/workflows/coverage.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n     '.github/workflows/image-scan.yml':\n         - 'actions/checkout@v7.0.1'\n-        - 'jdx/mise-action@v5.5.0'\n+        - 'jdx/mise-action@v5.6.0'\n     '.github/workflows/mutation.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n         - 'actions/upload-artifact@v7.0.2'\n-        - 'jdx/mise-action@v5.5.0'\n+        - 'jdx/mise-action@v5.6.0'\n     '.github/workflows/publish.yml':\n         - 'actions/attest@v4.2.2'\n         - 'actions/checkout@v7.0.1'\n         - 'docker/build-push-action@v7.4.0'\n         - 'docker/login-action@v4.8.0'\n         - 'docker/metadata-action@v6.2.0'\n         - 'docker/setup-buildx-action@v4.4.1'\n-        - 'jdx/mise-action@v5.5.0'\n+        - 'jdx/mise-action@v5.6.0'\n         - 'orhun/git-cliff-action@v4.9.1'\n dependencies:\n     'actions/attest@v4.2.2':\n@@ -80,9 +80,9 @@ dependencies:\n         commit: 'sha1-ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a'\n         owner_id: 35628013\n         repo_id: 232539879\n-    'jdx/mise-action@v5.5.0':\n-        ref: 'v5.5.0'\n-        commit: 'sha1-7e2b3c3d1450331892809a84e22e30e3f52c1e92'\n+    'jdx/mise-action@v5.6.0':\n+        ref: 'v5.6.0'\n+        commit: 'sha1-138657d3802327733c2c415677eb495ff96a46ca'\n         owner_id: 216188\n         repo_id: 738284564\n     'orhun/git-cliff-action@v4.9.1':",
+      ".github/workflows/ci.yml": "@@ -50,7 +50,7 @@ jobs:\n       # Installs the golangci-lint and govulncheck versions pinned in mise.toml, so\n       # CI runs the same versions as a local `mise install` (and the lefthook\n       # golangci-lint check).\n-      - uses: jdx/mise-action@v5.5.0\n+      - uses: jdx/mise-action@v5.6.0\n         with:\n           install_args: golangci-lint go:golang.org/x/vuln/cmd/govulncheck\n \n@@ -124,7 +124,7 @@ jobs:\n \n       # Installs the zizmor/hadolint/trivy versions pinned in mise.toml, so CI and\n       # the lefthook pre-commit checks always run the same versions.\n-      - uses: jdx/mise-action@v5.5.0\n+      - uses: jdx/mise-action@v5.6.0\n         with:\n           install_args: zizmor hadolint trivy\n ",
+      ".github/workflows/image-scan.yml": "@@ -28,7 +28,7 @@ jobs:\n         with:\n           persist-credentials: false\n \n-      - uses: jdx/mise-action@v5.5.0\n+      - uses: jdx/mise-action@v5.6.0\n         with:\n           install_args: trivy\n ",
+      ".github/workflows/mutation.yml": "@@ -33,7 +33,7 @@ jobs:\n           cache: true\n \n       # Installs the Gremlins version pinned in mise.toml.\n-      - uses: jdx/mise-action@v5.5.0\n+      - uses: jdx/mise-action@v5.6.0\n         with:\n           install_args: go:github.com/go-gremlins/gremlins/cmd/gremlins\n ",
+      ".github/workflows/publish.yml": "@@ -91,7 +91,7 @@ jobs:\n             VERSION=${{ steps.meta.outputs.version }}\n           provenance: false\n \n-      - uses: jdx/mise-action@v5.5.0\n+      - uses: jdx/mise-action@v5.6.0\n         with:\n           install_args: trivy\n           # No cache in the release workflow (cache-poisoning hardening)."
+    }
+  },
+  {
+    "sha": "378c904a12fd029a06d11d47f8370305887260c0",
+    "url": "https://github.com/draptik/MediPlan/commit/378c904a12fd029a06d11d47f8370305887260c0",
+    "date": "2026-12-15T18:09:19Z",
+    "message": "\ud83d\udc77 ci: nest Gremlins config under unleash for v0.8.0 (#303)\n\nGremlins 0.8.0 rejects top-level threshold/timeout keys, so the weekly\nmutation run aborted before mutating. Also report a missing results file\nas a setup error instead of a threshold miss, and update DEVELOPMENT.md.",
+    "author_type": "User",
+    "parents": [
+      "90b4fd817e332d72c9e9ab4407cb7ca1897ca713"
+    ],
+    "login": "draptik",
+    "files": [
+      ".github/workflows/mutation.yml"
+    ],
+    "lock": "",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/mutation.yml": "@@ -99,8 +99,15 @@ jobs:\n         # failure email) when Gremlins reported a threshold miss.\n         env:\n           RC: ${{ steps.run.outputs.rc }}\n+        # Without a results file Gremlins never got to mutating (e.g. a config\n+        # error), so don't report that as a threshold miss.\n         run: |\n-          if [ \"$RC\" != \"0\" ]; then\n+          if [ \"$RC\" = \"0\" ]; then\n+            exit 0\n+          fi\n+          if [ ! -f gremlins.json ]; then\n+            echo \"::error::Gremlins exited $RC before producing results \u2014 see the 'Run mutation testing' step log (config or setup error, not a threshold miss).\"\n+          else\n             echo \"::error::Gremlins exited $RC \u2014 efficacy threshold not met (see job summary).\"\n-            exit 1\n           fi\n+          exit 1"
+    }
+  },
+  {
+    "sha": "5e0c62729bf1e93d83a90477df4e7a6f52018aed",
+    "url": "https://github.com/draptik/MediPlan/commit/5e0c62729bf1e93d83a90477df4e7a6f52018aed",
+    "date": "2026-12-19T02:13:03Z",
+    "message": "\ud83d\udd27 chore(renovate): Update jdx/mise-action action to v5.6.1 (#308)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "0d5005a6b74a1f27c11d38126a9969af7e203cce"
+    ],
+    "login": "renovate[bot]",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/ci.yml",
+      ".github/workflows/image-scan.yml",
+      ".github/workflows/mutation.yml",
+      ".github/workflows/publish.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -8,26 +8,26 @@ workflows:\n         - 'actions/setup-go@v7.1.0'\n         - 'actions/setup-node@v7.2.0'\n         - 'golangci/golangci-lint-action@v9.3.0'\n-        - 'jdx/mise-action@v5.6.0'\n+        - 'jdx/mise-action@v5.6.1'\n     '.github/workflows/coverage.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n     '.github/workflows/image-scan.yml':\n         - 'actions/checkout@v7.0.1'\n-        - 'jdx/mise-action@v5.6.0'\n+        - 'jdx/mise-action@v5.6.1'\n     '.github/workflows/mutation.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n         - 'actions/upload-artifact@v7.0.2'\n-        - 'jdx/mise-action@v5.6.0'\n+        - 'jdx/mise-action@v5.6.1'\n     '.github/workflows/publish.yml':\n         - 'actions/attest@v4.2.2'\n         - 'actions/checkout@v7.0.1'\n         - 'docker/build-push-action@v7.4.0'\n         - 'docker/login-action@v4.8.0'\n         - 'docker/metadata-action@v6.2.0'\n         - 'docker/setup-buildx-action@v4.4.1'\n-        - 'jdx/mise-action@v5.6.0'\n+        - 'jdx/mise-action@v5.6.1'\n         - 'orhun/git-cliff-action@v4.9.1'\n dependencies:\n     'actions/attest@v4.2.2':\n@@ -80,9 +80,9 @@ dependencies:\n         commit: 'sha1-ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a'\n         owner_id: 35628013\n         repo_id: 232539879\n-    'jdx/mise-action@v5.6.0':\n-        ref: 'v5.6.0'\n-        commit: 'sha1-138657d3802327733c2c415677eb495ff96a46ca'\n+    'jdx/mise-action@v5.6.1':\n+        ref: 'v5.6.1'\n+        commit: 'sha1-ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd'\n         owner_id: 216188\n         repo_id: 738284564\n     'orhun/git-cliff-action@v4.9.1':",
+      ".github/workflows/ci.yml": "@@ -50,7 +50,7 @@ jobs:\n       # Installs the golangci-lint and govulncheck versions pinned in mise.toml, so\n       # CI runs the same versions as a local `mise install` (and the lefthook\n       # golangci-lint check).\n-      - uses: jdx/mise-action@v5.6.0\n+      - uses: jdx/mise-action@v5.6.1\n         with:\n           install_args: golangci-lint go:golang.org/x/vuln/cmd/govulncheck\n \n@@ -124,7 +124,7 @@ jobs:\n \n       # Installs the zizmor/hadolint/trivy versions pinned in mise.toml, so CI and\n       # the lefthook pre-commit checks always run the same versions.\n-      - uses: jdx/mise-action@v5.6.0\n+      - uses: jdx/mise-action@v5.6.1\n         with:\n           install_args: zizmor hadolint trivy\n ",
+      ".github/workflows/image-scan.yml": "@@ -28,7 +28,7 @@ jobs:\n         with:\n           persist-credentials: false\n \n-      - uses: jdx/mise-action@v5.6.0\n+      - uses: jdx/mise-action@v5.6.1\n         with:\n           install_args: trivy\n ",
+      ".github/workflows/mutation.yml": "@@ -33,7 +33,7 @@ jobs:\n           cache: true\n \n       # Installs the Gremlins version pinned in mise.toml.\n-      - uses: jdx/mise-action@v5.6.0\n+      - uses: jdx/mise-action@v5.6.1\n         with:\n           install_args: go:github.com/go-gremlins/gremlins/cmd/gremlins\n ",
+      ".github/workflows/publish.yml": "@@ -91,7 +91,7 @@ jobs:\n             VERSION=${{ steps.meta.outputs.version }}\n           provenance: false\n \n-      - uses: jdx/mise-action@v5.6.0\n+      - uses: jdx/mise-action@v5.6.1\n         with:\n           install_args: trivy\n           # No cache in the release workflow (cache-poisoning hardening)."
+    }
+  },
+  {
+    "sha": "f88112dcbfb392f07c2e53c37238082aeec49639",
+    "url": "https://github.com/draptik/MediPlan/commit/f88112dcbfb392f07c2e53c37238082aeec49639",
+    "date": "2026-12-21T10:00:47Z",
+    "message": "\ud83d\udd27 chore(renovate): Update golangci/golangci-lint-action action to v10 (#310)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "ad9ed5b1de82e79300812a1a8021fd04189b2c50"
+    ],
+    "login": "renovate[bot]",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/ci.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -7,7 +7,7 @@ workflows:\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n         - 'actions/setup-node@v7.2.0'\n-        - 'golangci/golangci-lint-action@v9.3.0'\n+        - 'golangci/golangci-lint-action@v10.0.0'\n         - 'jdx/mise-action@v5.6.1'\n     '.github/workflows/coverage.yml':\n         - 'actions/checkout@v7.0.1'\n@@ -75,9 +75,9 @@ dependencies:\n         commit: 'sha1-f87e5991a6d7451dcb8d9637bfbc97413f497069'\n         owner_id: 5429470\n         repo_id: 288485773\n-    'golangci/golangci-lint-action@v9.3.0':\n-        ref: 'v9.3.0'\n-        commit: 'sha1-ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a'\n+    'golangci/golangci-lint-action@v10.0.0':\n+        ref: 'v10.0.0'\n+        commit: 'sha1-7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6'\n         owner_id: 35628013\n         repo_id: 232539879\n     'jdx/mise-action@v5.6.1':",
+      ".github/workflows/ci.yml": "@@ -58,7 +58,7 @@ jobs:\n         run: govulncheck ./...\n \n       - name: golangci-lint\n-        uses: golangci/golangci-lint-action@v9.3.0\n+        uses: golangci/golangci-lint-action@v10.0.0\n         with:\n           install-mode: none\n "
+    }
+  },
+  {
+    "sha": "df5d0094fcdfa5215033c43ac9e9e60e28c25988",
+    "url": "https://github.com/draptik/MediPlan/commit/df5d0094fcdfa5215033c43ac9e9e60e28c25988",
+    "date": "2026-12-21T10:03:05Z",
+    "message": "\ud83d\udd27 chore(renovate): Update jdx/mise-action action to v5.6.2 (#312)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "f88112dcbfb392f07c2e53c37238082aeec49639"
+    ],
+    "login": "renovate[bot]",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/ci.yml",
+      ".github/workflows/image-scan.yml",
+      ".github/workflows/mutation.yml",
+      ".github/workflows/publish.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -8,26 +8,26 @@ workflows:\n         - 'actions/setup-go@v7.1.0'\n         - 'actions/setup-node@v7.2.0'\n         - 'golangci/golangci-lint-action@v10.0.0'\n-        - 'jdx/mise-action@v5.6.1'\n+        - 'jdx/mise-action@v5.6.2'\n     '.github/workflows/coverage.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n     '.github/workflows/image-scan.yml':\n         - 'actions/checkout@v7.0.1'\n-        - 'jdx/mise-action@v5.6.1'\n+        - 'jdx/mise-action@v5.6.2'\n     '.github/workflows/mutation.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n         - 'actions/upload-artifact@v7.0.2'\n-        - 'jdx/mise-action@v5.6.1'\n+        - 'jdx/mise-action@v5.6.2'\n     '.github/workflows/publish.yml':\n         - 'actions/attest@v4.2.2'\n         - 'actions/checkout@v7.0.1'\n         - 'docker/build-push-action@v7.4.0'\n         - 'docker/login-action@v4.8.0'\n         - 'docker/metadata-action@v6.2.0'\n         - 'docker/setup-buildx-action@v4.4.1'\n-        - 'jdx/mise-action@v5.6.1'\n+        - 'jdx/mise-action@v5.6.2'\n         - 'orhun/git-cliff-action@v4.9.1'\n dependencies:\n     'actions/attest@v4.2.2':\n@@ -80,9 +80,9 @@ dependencies:\n         commit: 'sha1-7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6'\n         owner_id: 35628013\n         repo_id: 232539879\n-    'jdx/mise-action@v5.6.1':\n-        ref: 'v5.6.1'\n-        commit: 'sha1-ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd'\n+    'jdx/mise-action@v5.6.2':\n+        ref: 'v5.6.2'\n+        commit: 'sha1-409a78585f16b1cb5a75497118d8054c35839b01'\n         owner_id: 216188\n         repo_id: 738284564\n     'orhun/git-cliff-action@v4.9.1':",
+      ".github/workflows/ci.yml": "@@ -50,7 +50,7 @@ jobs:\n       # Installs the golangci-lint and govulncheck versions pinned in mise.toml, so\n       # CI runs the same versions as a local `mise install` (and the lefthook\n       # golangci-lint check).\n-      - uses: jdx/mise-action@v5.6.1\n+      - uses: jdx/mise-action@v5.6.2\n         with:\n           install_args: golangci-lint go:golang.org/x/vuln/cmd/govulncheck\n \n@@ -124,7 +124,7 @@ jobs:\n \n       # Installs the zizmor/hadolint/trivy versions pinned in mise.toml, so CI and\n       # the lefthook pre-commit checks always run the same versions.\n-      - uses: jdx/mise-action@v5.6.1\n+      - uses: jdx/mise-action@v5.6.2\n         with:\n           install_args: zizmor hadolint trivy\n ",
+      ".github/workflows/image-scan.yml": "@@ -28,7 +28,7 @@ jobs:\n         with:\n           persist-credentials: false\n \n-      - uses: jdx/mise-action@v5.6.1\n+      - uses: jdx/mise-action@v5.6.2\n         with:\n           install_args: trivy\n ",
+      ".github/workflows/mutation.yml": "@@ -33,7 +33,7 @@ jobs:\n           cache: true\n \n       # Installs the Gremlins version pinned in mise.toml.\n-      - uses: jdx/mise-action@v5.6.1\n+      - uses: jdx/mise-action@v5.6.2\n         with:\n           install_args: go:github.com/go-gremlins/gremlins/cmd/gremlins\n ",
+      ".github/workflows/publish.yml": "@@ -91,7 +91,7 @@ jobs:\n             VERSION=${{ steps.meta.outputs.version }}\n           provenance: false\n \n-      - uses: jdx/mise-action@v5.6.1\n+      - uses: jdx/mise-action@v5.6.2\n         with:\n           install_args: trivy\n           # No cache in the release workflow (cache-poisoning hardening)."
+    }
+  },
+  {
+    "sha": "54d646c15788d1206d806af606eab80a6c0ed9fe",
+    "url": "https://github.com/draptik/MediPlan/commit/54d646c15788d1206d806af606eab80a6c0ed9fe",
+    "date": "2026-12-29T03:37:23Z",
+    "message": "\ud83d\udd27 chore(renovate): Update jdx/mise-action action to v5.7.0 (#324)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "9b9cb4466416c5093ad7a8bf6c433944b0a5b32d"
+    ],
+    "login": "renovate[bot]",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/ci.yml",
+      ".github/workflows/image-scan.yml",
+      ".github/workflows/mutation.yml",
+      ".github/workflows/publish.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -8,26 +8,26 @@ workflows:\n         - 'actions/setup-go@v7.1.0'\n         - 'actions/setup-node@v7.2.0'\n         - 'golangci/golangci-lint-action@v10.0.0'\n-        - 'jdx/mise-action@v5.6.2'\n+        - 'jdx/mise-action@v5.7.0'\n     '.github/workflows/coverage.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n     '.github/workflows/image-scan.yml':\n         - 'actions/checkout@v7.0.1'\n-        - 'jdx/mise-action@v5.6.2'\n+        - 'jdx/mise-action@v5.7.0'\n     '.github/workflows/mutation.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/setup-go@v7.1.0'\n         - 'actions/upload-artifact@v7.0.2'\n-        - 'jdx/mise-action@v5.6.2'\n+        - 'jdx/mise-action@v5.7.0'\n     '.github/workflows/publish.yml':\n         - 'actions/attest@v4.2.2'\n         - 'actions/checkout@v7.0.1'\n         - 'docker/build-push-action@v7.4.0'\n         - 'docker/login-action@v4.8.0'\n         - 'docker/metadata-action@v6.2.0'\n         - 'docker/setup-buildx-action@v4.4.1'\n-        - 'jdx/mise-action@v5.6.2'\n+        - 'jdx/mise-action@v5.7.0'\n         - 'orhun/git-cliff-action@v4.9.1'\n dependencies:\n     'actions/attest@v4.2.2':\n@@ -80,9 +80,9 @@ dependencies:\n         commit: 'sha1-7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6'\n         owner_id: 35628013\n         repo_id: 232539879\n-    'jdx/mise-action@v5.6.2':\n-        ref: 'v5.6.2'\n-        commit: 'sha1-409a78585f16b1cb5a75497118d8054c35839b01'\n+    'jdx/mise-action@v5.7.0':\n+        ref: 'v5.7.0'\n+        commit: 'sha1-c722c743dbd892aaee8cd40b27c07c71f159aa28'\n         owner_id: 216188\n         repo_id: 738284564\n     'orhun/git-cliff-action@v4.9.1':",
+      ".github/workflows/ci.yml": "@@ -50,7 +50,7 @@ jobs:\n       # Installs the golangci-lint and govulncheck versions pinned in mise.toml, so\n       # CI runs the same versions as a local `mise install` (and the lefthook\n       # golangci-lint check).\n-      - uses: jdx/mise-action@v5.6.2\n+      - uses: jdx/mise-action@v5.7.0\n         with:\n           install_args: golangci-lint go:golang.org/x/vuln/cmd/govulncheck\n \n@@ -124,7 +124,7 @@ jobs:\n \n       # Installs the zizmor/hadolint/trivy versions pinned in mise.toml, so CI and\n       # the lefthook pre-commit checks always run the same versions.\n-      - uses: jdx/mise-action@v5.6.2\n+      - uses: jdx/mise-action@v5.7.0\n         with:\n           install_args: zizmor hadolint trivy\n ",
+      ".github/workflows/image-scan.yml": "@@ -28,7 +28,7 @@ jobs:\n         with:\n           persist-credentials: false\n \n-      - uses: jdx/mise-action@v5.6.2\n+      - uses: jdx/mise-action@v5.7.0\n         with:\n           install_args: trivy\n ",
+      ".github/workflows/mutation.yml": "@@ -33,7 +33,7 @@ jobs:\n           cache: true\n \n       # Installs the Gremlins version pinned in mise.toml.\n-      - uses: jdx/mise-action@v5.6.2\n+      - uses: jdx/mise-action@v5.7.0\n         with:\n           install_args: go:github.com/go-gremlins/gremlins/cmd/gremlins\n ",
+      ".github/workflows/publish.yml": "@@ -91,7 +91,7 @@ jobs:\n             VERSION=${{ steps.meta.outputs.version }}\n           provenance: false\n \n-      - uses: jdx/mise-action@v5.6.2\n+      - uses: jdx/mise-action@v5.7.0\n         with:\n           install_args: trivy\n           # No cache in the release workflow (cache-poisoning hardening)."
+    }
+  }
+]

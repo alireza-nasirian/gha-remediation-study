@@ -1,0 +1,378 @@
+name: Android CI
+
+on:
+  push:
+    branches:
+      - master
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+.[0-9]+'
+    paths-ignore:
+      - '.idea/**'
+      - '.gitattributes'
+      - '.github/**.json'
+      - '.gitignore'
+      - '.gitmodules'
+      - '**.md'
+      - 'LICENSE'
+      - 'NOTICE'
+  pull_request:
+    paths-ignore:
+      - '.idea/**'
+      - '.gitattributes'
+      - '.github/**.json'
+      - '.gitignore'
+      - '.gitmodules'
+      - '**.md'
+      - 'LICENSE'
+      - 'NOTICE'
+  workflow_dispatch:
+    inputs:
+      verify_only:
+        description: Run checks and assemble locally signed APKs without distribution or publishing
+        type: boolean
+        default: true
+  schedule:
+    - cron: '23 19 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ (github.event_name == 'workflow_dispatch' || github.ref_type == 'tag') && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' && github.ref_type != 'tag' }}
+  
+jobs:
+  check:
+    if: github.event.deleted != true
+    outputs:
+      distribute: ${{ !inputs.verify_only && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/master' || github.ref_type == 'tag') && github.repository == 'LibChecker/LibChecker' }}
+    name: Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: ${{ github.ref_type == 'tag' && '0' || '1' }}
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: 'zulu'
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+      - name: Test workflow scripts
+        run: python3 -m unittest discover -s .github/scripts/tests -p 'test_*.py'
+      - name: Test publication queue and signing gates
+        run: ruby .github/scripts/test_publication_workflow.rb
+      - name: Test Gradle release tag transitions
+        run: python3 .github/scripts/test_release_tags.py
+      - run: ./gradlew --non-interactive spotlessCheck :app:checkArchitectureBoundaries
+
+  unit:
+    if: github.event.deleted != true
+    name: JVM tests and coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: ${{ github.ref_type == 'tag' && '0' || '2' }}
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew --non-interactive -PunitCoverage :app:createFossDebugUnitTestCoverageReport
+      - name: Summarize JVM tests
+        if: always()
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 .github/scripts/unit_coverage.py "$BASE_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: foss-jvm-reports
+          path: |
+            app/build/test-results/testFossDebugUnitTest/*.xml
+            app/build/reports/tests/
+            app/build/reports/coverage/
+
+  android-core:
+    if: github.event.deleted != true
+    name: Android core tests (API ${{ matrix.api }})
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [29, 37]
+    env:
+      API: ${{ matrix.api }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: ${{ github.ref_type == 'tag' && '0' || '1' }}
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Enable emulator acceleration
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "emulator"
+          sudo chown "$USER" /dev/kvm
+          "$ANDROID_HOME/emulator/emulator" -accel-check
+      - name: Run core instrumentation tests
+        run: |
+          classes=$(python3 .github/scripts/core_android_tests.py "$API")
+          ./gradlew --non-interactive :app:assembleFossDebug :app:assembleFossDebugAndroidTest ":app:coreApi${API}FossDebugAndroidTest" \
+            "-Pandroid.testInstrumentationRunnerArguments.class=$classes" \
+            -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect
+      - name: Check for missing or skipped tests
+        if: always()
+        run: python3 .github/scripts/core_android_tests.py "$API" "app/build/outputs/androidTest-results/managedDevice/debug/flavors/foss/coreApi$API" >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify first launch and in-process database restore
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          image=$(find "$HOME" "$RUNNER_TEMP" -type f -name "dev${API}_*.ini" -print -quit)
+          if [[ -n "$image" ]]; then
+            export ANDROID_AVD_HOME="$(dirname "$image")"
+          else
+            export ANDROID_AVD_HOME="$RUNNER_TEMP/restore-avd"
+            mkdir -p "$ANDROID_AVD_HOME"
+            if [[ "$API" == 29 ]]; then
+              package="system-images;android-29;google_apis;x86_64"
+            else
+              package="system-images;android-37.0;google_apis_ps16k;x86_64"
+            fi
+            "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n "dev${API}_restore" -k "$package" <<< no
+          fi
+          python3 .github/scripts/database_restore.py --managed "$API"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-core-reports-api-${{ matrix.api }}
+          path: |
+            app/build/outputs/androidTest-results/managedDevice/
+            app/build/reports/androidTests/managedDevice/
+
+  build:
+    needs: check
+    if: github.event_name != 'schedule'
+    name: Build (${{ matrix.flavor }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - flavor: foss
+            assemble_task: app:assembleFossRelease
+            artifact_name: Foss
+            distribution_task: app:distributeFossRelease
+            apk_path: app/build/outputs/distribution/fossRelease
+          - flavor: market
+            assemble_task: app:assembleMarketRelease
+            artifact_name: Market
+            distribution_task: app:distributeMarketRelease
+            apk_path: app/build/outputs/distribution/marketRelease
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: 'zulu'
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+      - name: Build and verify release APK
+        shell: bash
+        env:
+          DISTRIBUTE: ${{ needs.check.outputs.distribute }}
+          SIGNING_KEY: ${{ needs.check.outputs.distribute == 'true' && secrets.SIGNING_KEY || '' }}
+          ORG_GRADLE_PROJECT_releaseStorePassword: ${{ needs.check.outputs.distribute == 'true' && secrets.KEY_STORE_PASSWORD || '' }}
+          ORG_GRADLE_PROJECT_releaseKeyAlias: ${{ needs.check.outputs.distribute == 'true' && secrets.ALIAS || '' }}
+          ORG_GRADLE_PROJECT_releaseKeyPassword: ${{ needs.check.outputs.distribute == 'true' && secrets.KEY_PASSWORD || '' }}
+        run: |
+          args=()
+          verify=()
+          if [[ "$DISTRIBUTE" == true ]]; then
+            : "${SIGNING_KEY:?}" "${ORG_GRADLE_PROJECT_releaseStorePassword:?}" "${ORG_GRADLE_PROJECT_releaseKeyAlias:?}" "${ORG_GRADLE_PROJECT_releaseKeyPassword:?}"
+            if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+              args+=("-PpublicationTag=$GITHUB_REF_NAME")
+            fi
+            export ORG_GRADLE_PROJECT_releaseStoreFile="$RUNNER_TEMP/release.jks"
+            trap 'rm -f "$ORG_GRADLE_PROJECT_releaseStoreFile"' EXIT
+            (umask 077 && printf '%s' "$SIGNING_KEY" | base64 --decode > "$ORG_GRADLE_PROJECT_releaseStoreFile")
+            unset SIGNING_KEY
+            verify+=(--publication)
+            task=${{ matrix.distribution_task }}
+            directory=${{ matrix.apk_path }}
+            info="$directory/release-info.json"
+          else
+            task=${{ matrix.assemble_task }}
+            directory=app/build/outputs/apk/${{ matrix.flavor }}/release
+            info=app/build/outputs/release-info.json
+            if [[ "${{ matrix.flavor }}" == market ]]; then
+              args+=(-x :app:uploadCrashlyticsMappingFileMarketRelease)
+            fi
+          fi
+          ./gradlew --non-interactive "$task" "${args[@]}"
+          python3 .github/scripts/read_apk_info.py "$directory" "${{ matrix.flavor }}" --info "$info" "${verify[@]}"
+      - name: Upload R8 configuration analyzer report
+        if: success() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: R8-configuration-analyzer-${{ matrix.flavor }}
+          path: app/build/outputs/mapping/${{ matrix.flavor }}Release/configanalyzer.html
+          if-no-files-found: error
+      - name: Upload built APK
+        if: success() && needs.check.outputs.distribute == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: ${{ github.workspace }}/${{ matrix.apk_path }}
+          if-no-files-found: error
+      - name: Upload mappings
+        if: success() && needs.check.outputs.distribute == 'true' && matrix.flavor == 'market'
+        uses: actions/upload-artifact@v7
+        with:
+          name: mappings
+          path: "app/build/outputs/mapping/marketRelease"
+
+  publish:
+    concurrency:
+      group: libchecker-assets-publish
+      queue: max
+    name: Publish artifacts
+    runs-on: ubuntu-latest
+    needs: [check, unit, android-core, build]
+    if: success() && needs.check.outputs.distribute == 'true'
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Download Foss APK
+        uses: actions/download-artifact@v8
+        with:
+          name: Foss
+          path: artifacts/foss
+      - name: Download Market APK
+        uses: actions/download-artifact@v8
+        with:
+          name: Market
+          path: artifacts/market
+      - name: Checkout assets main branch
+        uses: actions/checkout@v7
+        with:
+          repository: LibChecker/assets
+          ref: main
+          path: assets-main
+          token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+          fetch-depth: 1
+      - name: Prepare assets ci worktree
+        run: bash .github/scripts/prepare_assets_worktree.sh
+      - name: Verify APK pair and prepare both assets branches
+        id: assets
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/prepare_release_assets.py
+      - name: Generate APK size charts
+        working-directory: assets-main
+        run: |
+          if ! python3 "${{ github.workspace }}/.github/scripts/generate_apk_size_chart.py" \
+            --repository . \
+            --output apk-size-history-light.svg \
+            --dark-output apk-size-history-dark.svg \
+            --pending-commit "$GITHUB_SHA" \
+            --pending-date "$(git -C "${{ github.workspace }}" show -s --format=%cs "$GITHUB_SHA")"; then
+            echo "::warning::QuickChart unavailable; keeping previous APK size charts"
+          fi
+      - name: Publish both assets branches atomically
+        run: bash .github/scripts/publish_assets.sh
+      - name: Build Telegram caption
+        id: telegram-caption
+        if: success() && github.ref == 'refs/heads/master'
+        env:
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          COMMIT_AUTHOR: ${{ github.event.head_commit.author.name }}
+          COMMIT_URL: ${{ github.event.head_commit.url }}
+          TELEGRAM_FOOTER: Snapshot apk is attached
+          TELEGRAM_TEXT_LIMIT: 1024
+        run: python3 .github/scripts/build_telegram_notification.py
+      - name: Send commit to telegram
+        if: success() && github.ref == 'refs/heads/master'
+        env:
+          CHANNEL_ID: ${{ secrets.TELEGRAM_TO }}
+          BOT_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          MARKET_FILE: ${{ steps.assets.outputs.market_path }}
+          TELEGRAM_CAPTION_JSON: ${{ steps.telegram-caption.outputs.json }}
+        run: |
+          MEDIA_JSON=$(python3 .github/scripts/build_telegram_payload.py --mode media-group)
+          curl -v "https://api.telegram.org/bot${BOT_TOKEN}/sendMediaGroup" \
+            -F "chat_id=${CHANNEL_ID}" \
+            -F "media=${MEDIA_JSON}" \
+            -F marketRelease="@$MARKET_FILE"
+
+  skipped:
+    runs-on: ubuntu-latest
+    if: ${{ startsWith(github.event.head_commit.message, '[skip ci]') }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build Telegram message
+        id: telegram-message
+        env:
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          COMMIT_AUTHOR: ${{ github.event.head_commit.author.name }}
+          COMMIT_URL: ${{ github.event.head_commit.url }}
+          TELEGRAM_FOOTER: This push skipped building
+          TELEGRAM_TEXT_LIMIT: 4096
+        run: python3 .github/scripts/build_telegram_notification.py
+      - name: Send commit to telegram
+        env:
+          CHANNEL_ID: ${{ secrets.TELEGRAM_TO }}
+          BOT_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_MESSAGE_JSON: ${{ steps.telegram-message.outputs.json }}
+        run: |
+          PAYLOAD=$(python3 .github/scripts/build_telegram_payload.py --mode message)
+          curl -v "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD"
+
+  cancelled:
+    runs-on: ubuntu-latest
+    if: ${{ false && cancelled() && github.repository == 'LibChecker/LibChecker' && github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
+    needs: [check, build]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build Telegram message
+        id: telegram-message
+        env:
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          COMMIT_AUTHOR: ${{ github.event.head_commit.author.name }}
+          COMMIT_URL: ${{ github.event.head_commit.url }}
+          TELEGRAM_FOOTER: This push cancelled building
+          TELEGRAM_TEXT_LIMIT: 4096
+        run: python3 .github/scripts/build_telegram_notification.py
+      - name: Send commit to telegram if cancelled
+        env:
+          CHANNEL_ID: ${{ secrets.TELEGRAM_TO }}
+          BOT_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_MESSAGE_JSON: ${{ steps.telegram-message.outputs.json }}
+        run: |
+          PAYLOAD=$(python3 .github/scripts/build_telegram_payload.py --mode message)
+          curl -v "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD"

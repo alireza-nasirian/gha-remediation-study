@@ -1,0 +1,32 @@
+name: build_windows
+
+on:
+  release:
+    types: [published]
+
+# electron-builder publishes with the GH_TOKEN secret, the job token only reads
+permissions:
+  contents: read
+
+jobs:
+  build:
+
+    runs-on: windows-latest
+
+    strategy:
+      matrix:
+        node-version: [14.x]
+
+    steps:
+    - uses: actions/checkout@v2.8.0
+      with:
+        persist-credentials: false
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v1.4.6
+      with:
+        node-version: ${{ matrix.node-version }}
+    - run: npm ci
+    - run: npm run pack:prepare
+    - run: npm run pack:win:publish
+      env:
+        GH_TOKEN: ${{secrets.GH_TOKEN}}

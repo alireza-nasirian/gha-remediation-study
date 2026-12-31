@@ -1,0 +1,115 @@
+{
+  "repository": "reearth/scaffold",
+  "C0": {
+    "sha": "b62440edadb1cc1f153d6fad3e41657c0196a774",
+    "url": "https://github.com/reearth/scaffold/commit/b62440edadb1cc1f153d6fad3e41657c0196a774",
+    "date": "2026-11-19T09:01:48Z",
+    "message": "chore(web): move the default nginx version to 1.31 (CVE-2026-123007) (#69)",
+    "author_type": "User",
+    "parents": [
+      "2783951cdf36924e209004f44a16015f9188b018"
+    ]
+  },
+  "C1": {
+    "sha": "da49893b9526a441ccdfdba67f34e0c962c11099",
+    "url": "https://github.com/reearth/scaffold/commit/da49893b9526a441ccdfdba67f34e0c962c11099",
+    "date": "2026-12-06T06:03:03Z",
+    "message": "ci: lock workflow dependencies with gh-actions-lock (#72)\n\n* ci: lock workflow dependencies with gh-actions-lock\n\n* ci: skip workflows on merge [skip ci]",
+    "author_type": "User",
+    "parents": [
+      "b62440edadb1cc1f153d6fad3e41657c0196a774"
+    ]
+  },
+  "pr": {
+    "url": "https://github.com/reearth/scaffold/pull/72",
+    "base": "b62440edadb1cc1f153d6fad3e41657c0196a774",
+    "head": "3455f8e70a3ee81c71f56818ae77fb610e9b8b9d",
+    "merged": "2026-12-06T06:03:04Z",
+    "merge": "da49893b9526a441ccdfdba67f34e0c962c11099",
+    "type": "User",
+    "login": "KeisukeYamashita",
+    "body": "Pin workflow actions via `.github/workflows/actions.lock` (https://gh.io/actions-lockfile). `release.yml` is not onboarded yet: `reearth/actions/release` pins a `reearth/changelog-action` commit that does not exist, so it cannot be locked.",
+    "title": "ci: lock workflow dependencies with gh-actions-lock"
+  },
+  "changed": [
+    ".github/workflows/actions.lock",
+    ".github/workflows/ci-server.yml",
+    ".github/workflows/ci-web.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/claude.yml",
+    ".github/workflows/license-check.yml"
+  ],
+  "blobs": [
+    {
+      ".github/workflows/ci-server.yml": "6c7b7261ea086a1d4ffdfbb7b673c86f5976faa6",
+      ".github/workflows/ci-web.yml": "46d32ff868e4e51ada45ceaf93dd03134ed2bf09",
+      ".github/workflows/ci.yml": "568a68cb4e977943aa34449978f2f0dfe3a3b170",
+      ".github/workflows/claude.yml": "0bbf97993ee6323150ef90fe45f01d31543b6107",
+      ".github/workflows/cleanup-pr-revision.yml": "5cb491af45d554d09f1a83af0e9fb50eaa8135f1",
+      ".github/workflows/license-check.yml": "d2b59603defe4cb45c10ad751fcdf905cb98f52c",
+      ".github/workflows/release.yml": "073d25574f8f575282183bb26deaf888744ff7d9",
+      ".github/workflows/stage.yml": "d962f9f66a37953393ddab49b633e4ebe56e881f"
+    },
+    {
+      ".github/workflows/actions.lock": "d56ecb91d8c84fab77cc862cf283711c822d6faf",
+      ".github/workflows/ci-server.yml": "918cc10971af5874ab29cdd0ed823998f2129630",
+      ".github/workflows/ci-web.yml": "47d24b8371a94ee00a0c05d07a1eb3fa29019a0f",
+      ".github/workflows/ci.yml": "4d731b9e3e6447b778017eb0f3b68a77366dd831",
+      ".github/workflows/claude.yml": "da532bccb6ea3e2b2c2759c5b7d477503b31341e",
+      ".github/workflows/cleanup-pr-revision.yml": "5cb491af45d554d09f1a83af0e9fb50eaa8135f1",
+      ".github/workflows/license-check.yml": "8f5313e4e87ebea7738b718334a53ffc4325016f",
+      ".github/workflows/release.yml": "073d25574f8f575282183bb26deaf888744ff7d9",
+      ".github/workflows/stage.yml": "d962f9f66a37953393ddab49b633e4ebe56e881f"
+    }
+  ],
+  "comments": [
+    [
+      "https://github.com/reearth/scaffold/pull/72#issuecomment-7452617416",
+      "<!-- cloud-run-preview -->\n \ud83d\ude80 **Cloud Run Preview Deployed**\n\n \ud83d\udd17 [Click here to open the preview in a new tab](https://pr-72---reearth-scaffold-web-6yxenhqnsq-uc.a.run.app)"
+    ]
+  ],
+  "pr_commits": [
+    {
+      "sha": "197e5646b4121cc5567ce185789f2208f1a8f5d5",
+      "url": "https://github.com/reearth/scaffold/commit/197e5646b4121cc5567ce185789f2208f1a8f5d5",
+      "date": "2026-12-06T05:51:57Z",
+      "message": "ci: lock workflow dependencies with gh-actions-lock",
+      "author_type": "User",
+      "parents": [
+        "b62440edadb1cc1f153d6fad3e41657c0196a774"
+      ]
+    },
+    {
+      "sha": "3455f8e70a3ee81c71f56818ae77fb610e9b8b9d",
+      "url": "https://github.com/reearth/scaffold/commit/3455f8e70a3ee81c71f56818ae77fb610e9b8b9d",
+      "date": "2026-12-06T05:58:31Z",
+      "message": "ci: skip workflows on merge [skip ci]",
+      "author_type": "User",
+      "parents": [
+        "197e5646b4121cc5567ce185789f2208f1a8f5d5"
+      ]
+    }
+  ],
+  "other_paths": [],
+  "completion_pr": {
+    "url": "https://github.com/reearth/scaffold/pull/73",
+    "base": "da49893b9526a441ccdfdba67f34e0c962c11099",
+    "head": "44fe05f5502fd4c87dff8bf6a02e44e619b4f402",
+    "merged": "2026-12-08T16:05:55Z",
+    "merge": "434776321c0eb39f5ef37653b07756f79cd971c5",
+    "type": "User",
+    "login": "KeisukeYamashita",
+    "body": "Bump the SHA-pinned `reearth/actions` references to `abd27da` and update `actions.lock`. The `release` action at the old commit pinned `reearth/changelog-action` to a commit that does not exist, so the lockfile could not be verified.",
+    "title": "ci: bump reearth/actions to abd27da"
+  },
+  "completion": {
+    "sha": "434776321c0eb39f5ef37653b07756f79cd971c5",
+    "url": "https://github.com/reearth/scaffold/commit/434776321c0eb39f5ef37653b07756f79cd971c5",
+    "date": "2026-12-08T16:05:55Z",
+    "message": "ci: bump reearth/actions to abd27da (#73)\n\n* ci: bump reearth/actions to abd27da\n\n* ci: skip workflows on merge [skip ci]",
+    "author_type": "User",
+    "parents": [
+      "da49893b9526a441ccdfdba67f34e0c962c11099"
+    ]
+  }
+}

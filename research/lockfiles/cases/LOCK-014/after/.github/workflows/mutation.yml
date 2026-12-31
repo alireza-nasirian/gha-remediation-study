@@ -1,0 +1,99 @@
+name: Mutation testing
+
+# Mutation testing recompiles and re-runs the suite once per mutant, so it is
+# too slow to gate every PR. Run it on demand and on a weekly schedule instead.
+on:
+  workflow_dispatch:
+  schedule:
+    # Mondays at 04:00 UTC.
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  gremlins:
+    name: Gremlins
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@v7.0.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Install Gremlins
+        run: go install github.com/go-gremlins/gremlins/cmd/gremlins@v0.6.0
+
+      - name: Run mutation testing
+        id: run
+        # Clear the test cache first so Gremlins measures a realistic baseline
+        # test time; a cached baseline makes mutants spuriously time out.
+        # Don't fail the step here on a threshold miss — record the exit code so
+        # the summary and artifact are still produced, then enforce it below.
+        run: |
+          go clean -testcache
+          set +e
+          gremlins unleash internal --output gremlins.json
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Write job summary
+        if: always()
+        run: |
+          if [ ! -f gremlins.json ]; then
+            echo "Gremlins produced no results file (the run failed before reporting)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          {
+            echo "## 🧟 Mutation testing"
+            echo
+            jq -r '
+              "| Metric | Value |",
+              "|---|---|",
+              "| Test efficacy | \(.test_efficacy * 100 | round / 100)% |",
+              "| Mutant coverage | \(.mutations_coverage * 100 | round / 100)% |",
+              "| Killed | \(.mutants_killed) |",
+              "| Lived | \(.mutants_lived) |",
+              "| Not covered | \(.mutants_not_covered) |",
+              "| Total | \(.mutants_total) |"
+            ' gremlins.json
+            echo
+            lived=$(jq -r '
+              .files[] | .file_name as $f | .mutations[]
+              | select(.status=="LIVED")
+              | "- `\($f):\(.line):\(.column)` — \(.type)"
+            ' gremlins.json)
+            if [ -n "$lived" ]; then
+              echo "### Surviving mutants"
+              echo
+              echo "$lived"
+            else
+              echo "_No surviving mutants._ 🎉"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: gremlins-results
+          path: gremlins.json
+          if-no-files-found: warn
+
+      - name: Enforce threshold
+        if: always()
+        # Fail the job (turning the scheduled run red, which triggers GitHub's
+        # failure email) when Gremlins reported a threshold miss.
+        env:
+          RC: ${{ steps.run.outputs.rc }}
+        run: |
+          if [ "$RC" != "0" ]; then
+            echo "::error::Gremlins exited $RC — efficacy threshold not met (see job summary)."
+            exit 1
+          fi

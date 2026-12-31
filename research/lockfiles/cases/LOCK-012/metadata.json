@@ -1,0 +1,39 @@
+{
+  "repository": "Shougo/dein.vim",
+  "C0": {
+    "sha": "32cd283e564511d26cb25c6bc00d573183563c32",
+    "url": "https://github.com/Shougo/dein.vim/commit/32cd283e564511d26cb25c6bc00d573183563c32",
+    "date": "2025-09-13T00:40:36Z",
+    "message": "Remove deno.json and deno.jsonc files.",
+    "author_type": "User",
+    "parents": [
+      "d2794d5d883560c8c4df7eeece8b18966efdade0"
+    ]
+  },
+  "C1": {
+    "sha": "22a5f9654ae883e939a880fda45c24c538e648d4",
+    "url": "https://github.com/Shougo/dein.vim/commit/22a5f9654ae883e939a880fda45c24c538e648d4",
+    "date": "2026-10-30T09:38:40Z",
+    "message": "Lock actions",
+    "author_type": "User",
+    "parents": [
+      "32cd283e564511d26cb25c6bc00d573183563c32"
+    ]
+  },
+  "pr": null,
+  "changed": [
+    ".github/workflows/actions.lock",
+    ".github/workflows/workflow.yaml"
+  ],
+  "blobs": [
+    {
+      ".github/workflows/workflow.yaml": "ae5ce5e477ecc035ef23ce57def118bbcea894cc"
+    },
+    {
+      ".github/workflows/actions.lock": "e02f2296cb6ad34498539704bb98760ff66cb5ca",
+      ".github/workflows/workflow.yaml": "ef7ea449c28a5b14337c60ee310e9495d30ea5ff"
+    }
+  ],
+  "comments": [],
+  "other_paths": []
+}

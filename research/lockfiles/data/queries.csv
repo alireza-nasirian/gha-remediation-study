@@ -1,0 +1,26 @@
+id,mode,q,page,at,total,returned,incomplete
+1,code,filename:actions.lock path:.github/workflows is:public,1,2026-12-31T02:45:16.715709+00:00,0,0,False
+2,code,filename:actions.lock path:.github/workflows/,1,2026-12-31T02:45:55.023815+00:00,7968,100,False
+3,code,filename:actions.lock,1,2026-12-31T02:45:31.970286+00:00,8464,100,False
+4,code,filename:actions.lock path:/.github/workflows,1,2026-12-31T02:45:56.196607+00:00,7968,100,False
+5,code,filename:actions.lock dependencies path:.github/workflows,1,2026-12-31T02:45:56.980791+00:00,7904,100,False
+6,commits,"""actions.lock"" committer-date:<=2026-12-30 is:public",1,2026-12-31T02:45:36.613221+00:00,27785,100,True
+7,commits,"""gh actions-lock"" committer-date:<=2026-12-30 is:public",1,2026-12-31T02:45:40.110690+00:00,11044,100,True
+8,commits,"""adopt workflow lockfiles"" committer-date:<=2026-12-30 is:public",1,2026-12-31T02:46:41.417919+00:00,6,6,True
+9,commits,"""add workflow lockfile"" committer-date:<=2026-12-30 is:public",1,2026-12-31T02:46:46.588711+00:00,85,85,True
+10,commits,"""GitHub Actions lockfile"" committer-date:<=2026-12-30 is:public",1,2026-12-31T02:47:52.197354+00:00,825,100,True
+11,commits,"""lock action dependencies"" committer-date:<=2026-12-30 is:public",1,2026-12-31T02:47:56.787175+00:00,165,100,True
+12,commits,"""migrate to actions.lock"" committer-date:<=2026-12-30 is:public",1,2026-12-31T02:48:58.357753+00:00,12,12,True
+13,commits,"""workflow dependency locking"" committer-date:<=2026-12-30 is:public",1,2026-12-31T02:49:02.576531+00:00,334,100,True
+14,commits,"""gh-actions-lock"" committer-date:<=2026-12-30 is:public",1,2026-12-31T02:50:06.490902+00:00,10835,100,True
+15,issues,"""actions.lock"" adopt created:<=2026-12-30 is:public",1,2026-12-31T02:50:10.121116+00:00,2330,100,False
+16,issues,"""actions.lock"" SHA pinning created:<=2026-12-30 is:public",1,2026-12-31T02:50:13.382625+00:00,3755,100,False
+17,issues,"""actions.lock"" generate created:<=2026-12-30 is:public",1,2026-12-31T02:50:17.326575+00:00,22705,100,False
+18,issues,"""actions.lock"" verify created:<=2026-12-30 is:public",1,2026-12-31T02:50:20.477422+00:00,20367,100,False
+19,issues,"""actions.lock"" local action created:<=2026-12-30 is:public",1,2026-12-31T02:50:23.698128+00:00,11051,100,False
+20,issues,"""actions.lock"" fix created:<=2026-12-30 is:public",1,2026-12-31T02:50:26.996944+00:00,22135,100,False
+21,issues,"""actions.lock"" revert created:<=2026-12-30 is:public",1,2026-12-31T02:50:30.395017+00:00,1943,100,False
+22,issues,"""actions.lock"" repo:boostsecurityio/poutine repo:carson-networks/budget repo:dotnet/BenchmarkDotNet repo:square/leakcanary repo:rizsotto/Bear created:<=2026-12-30 is:public",1,2026-12-31T02:50:37.793806+00:00,4,4,False
+23,issues,"""actions.lock"" repo:LibChecker/LibChecker repo:tsuru/tsuru repo:reearth/scaffold repo:qishibo/AnotherRedisDesktopManager repo:scottbrown/scruffy created:<=2026-12-30 is:public",1,2026-12-31T02:50:38.485867+00:00,13,13,False
+24,issues,"""actions.lock"" repo:iijlab/ssoview repo:Shougo/dein.vim repo:home-assistant/apps repo:draptik/MediPlan repo:tarumzu/dotfiles created:<=2026-12-30 is:public",1,2026-12-31T02:50:39.125925+00:00,6,6,False
+25,issues,"""actions.lock"" repo:jluszcz/AdventOfCode-rs created:<=2026-12-30 is:public",1,2026-12-31T02:50:39.712618+00:00,2,2,False

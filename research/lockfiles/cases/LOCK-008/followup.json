@@ -1,0 +1,59 @@
+[
+  {
+    "sha": "434776321c0eb39f5ef37653b07756f79cd971c5",
+    "url": "https://github.com/reearth/scaffold/commit/434776321c0eb39f5ef37653b07756f79cd971c5",
+    "date": "2026-12-08T16:05:55Z",
+    "message": "ci: bump reearth/actions to abd27da (#73)\n\n* ci: bump reearth/actions to abd27da\n\n* ci: skip workflows on merge [skip ci]",
+    "author_type": "User",
+    "parents": [
+      "da49893b9526a441ccdfdba67f34e0c962c11099"
+    ],
+    "login": "KeisukeYamashita",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/ci-web.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/cleanup-pr-revision.yml",
+      ".github/workflows/license-check.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/stage.yml"
+    ],
+    "lock": "modified",
+    "coverage": [
+      [
+        "+",
+        ".github/workflows/release.yml"
+      ]
+    ],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -14,22 +14,24 @@ workflows:\n         - 'pnpm/action-setup@v4.1.0'\n     '.github/workflows/ci.yml':\n         - 'docker/login-action@184bdaa0721073962dff0199f1fb9940f07167d1'\n-        - 'reearth/actions@e05fcd1efc6c985c7c0c906cff1452ee634232c8'\n+        - 'reearth/actions@abd27da2cedc9981fa918b5b4dd94ff939cc212f'\n         - 'step-security/changed-files@v46.0.5'\n     '.github/workflows/claude.yml':\n         - 'actions/checkout@v5.1.0'\n         - 'anthropics/claude-code-action@28f83620103c48a57093dcc2837eec89e036bb9f'\n     '.github/workflows/cleanup-pr-revision.yml':\n-        - 'reearth/actions@e05fcd1efc6c985c7c0c906cff1452ee634232c8'\n+        - 'reearth/actions@abd27da2cedc9981fa918b5b4dd94ff939cc212f'\n     '.github/workflows/license-check.yml':\n         - 'actions/checkout@v5.0.0'\n         - 'actions/setup-go@v5.5.0'\n         - 'actions/setup-node@v4.4.0'\n         - 'pnpm/action-setup@v4.1.0'\n-        - 'reearth/actions@e05fcd1efc6c985c7c0c906cff1452ee634232c8'\n+        - 'reearth/actions@abd27da2cedc9981fa918b5b4dd94ff939cc212f'\n         - 'step-security/changed-files@v46.0.5'\n+    '.github/workflows/release.yml':\n+        - 'reearth/actions@abd27da2cedc9981fa918b5b4dd94ff939cc212f'\n     '.github/workflows/stage.yml':\n-        - 'reearth/actions@e05fcd1efc6c985c7c0c906cff1452ee634232c8'\n+        - 'reearth/actions@abd27da2cedc9981fa918b5b4dd94ff939cc212f'\n dependencies:\n     'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683':\n         ref: 'v4.2.2'\n@@ -66,6 +68,11 @@ dependencies:\n         commit: 'sha1-49933ea5288caeca8642d1e84afbd3f7d6820020'\n         owner_id: 44036562\n         repo_id: 189476904\n+    'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02':\n+        ref: 'v4.6.2'\n+        commit: 'sha1-ea165f8d65b6e75b540449e92b4886f43607fa02'\n+        owner_id: 44036562\n+        repo_id: 192625955\n     'actions/upload-artifact@v4.6.2':\n         ref: 'v4.6.2'\n         commit: 'sha1-ea165f8d65b6e75b540449e92b4886f43607fa02'\n@@ -128,22 +135,29 @@ dependencies:\n         commit: 'sha1-a7487c7e89a18df4991f7f222e4898a00d66ddda'\n         owner_id: 21320719\n         repo_id: 262289747\n-    'reearth/actions@e05fcd1efc6c985c7c0c906cff1452ee634232c8':\n+    'reearth/actions@abd27da2cedc9981fa918b5b4dd94ff939cc212f':\n         ref: 'main'\n-        commit: 'sha1-e05fcd1efc6c985c7c0c906cff1452ee634232c8'\n+        commit: 'sha1-abd27da2cedc9981fa918b5b4dd94ff939cc212f'\n         owner_id: 78837781\n         repo_id: 902531715\n         uses:\n             - 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683'\n             - 'actions/create-github-app-token@5d869da34e18e7287c1daad50e0b8ea0f506ce69'\n             - 'actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea'\n+            - 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'\n             - 'docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83'\n             - 'docker/login-action@184bdaa0721073962dff0199f1fb9940f07167d1'\n             - 'docker/setup-buildx-action@e468171a9de216ec08956ac3ada2f0791b6bd435'\n             - 'fjogeleit/http-request-action@23ad54bcd1178fcff6a0d17538fa09de3a7f0a4d'\n             - 'google-github-actions/auth@6fc4af4b145ae7821d527454aa9bd537d1f2dc5f'\n             - 'google-github-actions/deploy-cloudrun@1ec29da1351112c7904fb60454a55e3e1021a51c'\n             - 'google-github-actions/setup-gcloud@6189d56e4096ee891640bb02ac264be376592d6a'\n+            - 'reearth/changelog-action@cd9d00f467a683c3c9996c1574cfa42d60968dc5'\n+    'reearth/changelog-action@cd9d00f467a683c3c9996c1574cfa42d60968dc5':\n+        ref: 'main'\n+        commit: 'sha1-cd9d00f467a683c3c9996c1574cfa42d60968dc5'\n+        owner_id: 78837781\n+        repo_id: 501131561\n     'step-security/changed-files@v46.0.5':\n         ref: 'v46.0.5'\n         commit: 'sha1-95b56dadb92a30ca9036f16423fd3c088a71ee94'",
+      ".github/workflows/ci-web.yml": "@@ -2,7 +2,7 @@ on:\n   workflow_call:\n jobs:\n   nginx-config-validation:\n-    uses: reearth/actions/.github/workflows/validate-nginx-config.yml@aa5f70528d1adbe1047d282c4f47ea64ff8014d0\n+    uses: reearth/actions/.github/workflows/validate-nginx-config.yml@abd27da2cedc9981fa918b5b4dd94ff939cc212f\n     with:\n       template_directory: docker\n       template_values: '{\"PORT\": 8080, \"REAL_IP_HEADER\": \"X-Forwarded-For\"}'",
+      ".github/workflows/ci.yml": "@@ -16,7 +16,7 @@ jobs:\n       new_tag_short: ${{ steps.prepare.outputs.new_tag_short }}\n       name: ${{ steps.prepare.outputs.name }}\n     steps:\n-      - uses: reearth/actions/prepare-build@e05fcd1efc6c985c7c0c906cff1452ee634232c8 # main\n+      - uses: reearth/actions/prepare-build@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main\n         id: prepare\n         with:\n           repo: ${{ github.repository }}\n@@ -57,7 +57,7 @@ jobs:\n     outputs:\n       digest: ${{ steps.build-docker-image.outputs.image }}\n     steps:\n-      - uses: reearth/actions/build-docker-image@e05fcd1efc6c985c7c0c906cff1452ee634232c8\n+      - uses: reearth/actions/build-docker-image@abd27da2cedc9981fa918b5b4dd94ff939cc212f\n         id: build-docker-image\n         with:\n           image: ${{ secrets.IMAGE_SERVER }}\n@@ -78,7 +78,7 @@ jobs:\n     outputs:\n       digest: ${{ steps.build-docker-image.outputs.image }}\n     steps:\n-      - uses: reearth/actions/build-docker-image@e05fcd1efc6c985c7c0c906cff1452ee634232c8\n+      - uses: reearth/actions/build-docker-image@abd27da2cedc9981fa918b5b4dd94ff939cc212f\n         id: build-docker-image\n         with:\n           image: ${{ secrets.IMAGE_WEB }}\n@@ -99,7 +99,7 @@ jobs:\n     outputs:\n       digest: ${{ steps.build-docker-image.outputs.image }}\n     steps:\n-      - uses: reearth/actions/build-docker-image@e05fcd1efc6c985c7c0c906cff1452ee634232c8 # main\n+      - uses: reearth/actions/build-docker-image@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main\n         id: build-docker-image\n         with:\n           image: ${{ secrets.IMAGE_WEB }}\n@@ -128,7 +128,7 @@ jobs:\n           registry: ghcr.io\n           username: ${{ github.actor }}\n           password: ${{ github.token }}\n-      - uses: reearth/actions/deploy-cloud-run-with-tag@e05fcd1efc6c985c7c0c906cff1452ee634232c8 # main\n+      - uses: reearth/actions/deploy-cloud-run-with-tag@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main\n         id: deploy\n         with:\n           image: '${{ secrets.IMAGE_WEB }}:${{ needs.prepare.outputs.sha_short }}'\n@@ -153,7 +153,7 @@ jobs:\n           registry: ghcr.io\n           username: ${{ github.actor }}\n           password: ${{ secrets.GITHUB_TOKEN }}\n-      - uses: reearth/actions/deploy-cloud-run@e05fcd1efc6c985c7c0c906cff1452ee634232c8 # main\n+      - uses: reearth/actions/deploy-cloud-run@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main\n         with:\n           service: reearth-scaffold-api\n           image: '${{ secrets.IMAGE_SERVER }}:latest'\n@@ -176,7 +176,7 @@ jobs:\n           registry: ghcr.io\n           username: ${{ github.actor }}\n           password: ${{ secrets.GITHUB_TOKEN }}\n-      - uses: reearth/actions/deploy-cloud-run@e05fcd1efc6c985c7c0c906cff1452ee634232c8 # main\n+      - uses: reearth/actions/deploy-cloud-run@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main\n         with:\n           service: reearth-scaffold-web\n           image: '${{ secrets.IMAGE_WEB }}:latest'",
+      ".github/workflows/cleanup-pr-revision.yml": "@@ -36,7 +36,7 @@ jobs:\n     runs-on: ubuntu-latest\n     steps:\n       - name: Remove Cloud Run Tag\n-        uses: reearth/actions/remove-cloud-run-tag@e05fcd1efc6c985c7c0c906cff1452ee634232c8 # main\n+        uses: reearth/actions/remove-cloud-run-tag@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main\n         with:\n           region: ${{ secrets.GC_REGION }}\n           service: reearth-scaffold-web",
+      ".github/workflows/license-check.yml": "@@ -44,7 +44,7 @@ jobs:\n           check-latest: true\n           cache-dependency-path: |\n             server/go.sum\n-      - uses: reearth/actions/license-checker/go@e05fcd1efc6c985c7c0c906cff1452ee634232c8\n+      - uses: reearth/actions/license-checker/go@abd27da2cedc9981fa918b5b4dd94ff939cc212f\n         with:\n           subdirectory: server\n \n@@ -68,6 +68,6 @@ jobs:\n           cache-dependency-path: \"web/pnpm-lock.yaml\"\n       - name: Install\n         run: pnpm install --frozen-lockfile\n-      - uses: reearth/actions/license-checker/npm@e05fcd1efc6c985c7c0c906cff1452ee634232c8\n+      - uses: reearth/actions/license-checker/npm@abd27da2cedc9981fa918b5b4dd94ff939cc212f\n         with:\n           subdirectory: web",
+      ".github/workflows/release.yml": "@@ -17,6 +17,6 @@ jobs:\n     runs-on: ubuntu-latest\n     if: github.ref == 'refs/heads/release'\n     steps:\n-      - uses: reearth/actions/release@e05fcd1efc6c985c7c0c906cff1452ee634232c8\n+      - uses: reearth/actions/release@abd27da2cedc9981fa918b5b4dd94ff939cc212f\n         with:\n           version: ${{ inputs.version }}",
+      ".github/workflows/stage.yml": "@@ -7,4 +7,4 @@ jobs:\n     runs-on: ubuntu-latest\n     if: github.ref == 'refs/heads/main'\n     steps:\n-      - uses: reearth/actions/stage@e05fcd1efc6c985c7c0c906cff1452ee634232c8\n+      - uses: reearth/actions/stage@abd27da2cedc9981fa918b5b4dd94ff939cc212f"
+    }
+  },
+  {
+    "sha": "83f8e34e72af6a62f0b5e911932d1e85c7daa797",
+    "url": "https://github.com/reearth/scaffold/commit/83f8e34e72af6a62f0b5e911932d1e85c7daa797",
+    "date": "2026-12-24T03:52:58Z",
+    "message": "fix(deps): clear the open Dependabot security alerts (#76)",
+    "author_type": "User",
+    "parents": [
+      "434776321c0eb39f5ef37653b07756f79cd971c5"
+    ],
+    "login": "bnimit",
+    "files": [
+      ".github/workflows/ci-server.yml",
+      ".github/workflows/ci-web.yml"
+    ],
+    "lock": "",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/ci-server.yml": "@@ -16,7 +16,7 @@ jobs:\n       - name: golangci-lint\n         uses: golangci/golangci-lint-action@v8.0.0\n         with:\n-          version: v2.1\n+          version: v2.16\n           working-directory: server\n   ci-server-test:\n     name: test",
+      ".github/workflows/ci-web.yml": "@@ -34,7 +34,7 @@ jobs:\n       #   with:\n       #     flags: web\n       - name: Check translations\n-        run: pnpm run i18n --fail-on-update\n+        run: pnpm run i18n --ci\n         working-directory: web/apps\n       - name: Build\n         run: pnpm run build"
+    }
+  }
+]

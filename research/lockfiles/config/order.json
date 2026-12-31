@@ -1,0 +1,18 @@
+[
+ "carson-networks/budget",
+ "dotnet/BenchmarkDotNet",
+ "square/leakcanary",
+ "rizsotto/Bear",
+ "LibChecker/LibChecker",
+ "tsuru/tsuru",
+ "reearth/scaffold",
+ "qishibo/AnotherRedisDesktopManager",
+ "earthly/lunar-lib",
+ "scottbrown/scruffy",
+ "iijlab/ssoview",
+ "Shougo/dein.vim",
+ "home-assistant/apps",
+ "draptik/MediPlan",
+ "tarumzu/dotfiles",
+ "jluszcz/AdventOfCode-rs"
+]

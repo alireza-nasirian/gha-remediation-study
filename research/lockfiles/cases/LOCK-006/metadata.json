@@ -1,0 +1,74 @@
+{
+  "repository": "LibChecker/LibChecker",
+  "C0": {
+    "sha": "e6bd02cb1fef526b1432ff4e381ae66eeb1c0fe3",
+    "url": "https://github.com/LibChecker/LibChecker/commit/e6bd02cb1fef526b1432ff4e381ae66eeb1c0fe3",
+    "date": "2026-12-18T06:04:47Z",
+    "message": "Read-only GITHUB_TOKEN for Android CI, and none stored in checkouts\n\nThe Android CI workflow declared no permissions, so every job ran with\nthe repository default, which is write on contents, actions, packages,\npull requests and the rest. That includes the release build that\ndecodes the signing keystore, the publish job that holds the assets\ntoken and the Telegram bot token, and every pull request build.\n\nNone of the jobs writes with GITHUB_TOKEN. The publish job pushes to\nLibChecker/assets with PERSONAL_ACCESS_TOKEN through its own checkout,\nand passes github.token only to read the latest release, which\ncontents: read covers. Artifacts move with the runtime token of the\nrun, not with GITHUB_TOKEN.\n\nactions/checkout also writes the token it used into .git/config by\ndefault, where every later step of the job can read it, including the\nGradle build, the test scripts and the Crowdin container. No step\nreuses it: the jobs only read the local history, and the Crowdin\naction pushes its branch with the token placed in the remote URL\nitself, while its one fetch of origin reads this public repository\nwithout credentials. The checkout of LibChecker/assets in the publish\njob keeps its stored PERSONAL_ACCESS_TOKEN, since\nprepare_assets_worktree.sh fetches and publish_assets.sh pushes\nthrough that remote.",
+    "author_type": "User",
+    "parents": [
+      "7ecdaa986a43ef4e6105a86ea56be19cccf32091"
+    ]
+  },
+  "C1": {
+    "sha": "20e97a5b4869641e3a6ebd494a9de1fc4df8b68e",
+    "url": "https://github.com/LibChecker/LibChecker/commit/20e97a5b4869641e3a6ebd494a9de1fc4df8b68e",
+    "date": "2026-12-18T06:04:47Z",
+    "message": "Move Crowdin off master and lock the workflow actions\n\nThe Crowdin job ran crowdin/github-action@master, so every scheduled\nrun executed whatever the head of that branch was, next to the Crowdin\nAPI token and a token that can push branches and open pull requests\nhere. It now uses the v3.6.1 release. The one commit master carries\nbeyond it changes how a pull_request_body input is passed to jq, and\nthis workflow sets no body.\n\n.github/workflows/actions.lock is GitHub's workflow dependency\nlockfile, generated with the gh actions-lock extension\n(gh extension install github/gh-actions-lock). It records the commit\neach action resolves to, including the actions they call in turn, and\nthe locked commit is what runs, wherever the tag points later. The\nrefs are narrowed to the exact releases that were locked, so Renovate\nkeeps proposing updates, and its github-actions manager regenerates\nthe lockfile entry in the same branch.",
+    "author_type": "User",
+    "parents": [
+      "e6bd02cb1fef526b1432ff4e381ae66eeb1c0fe3"
+    ]
+  },
+  "pr": {
+    "url": "https://github.com/LibChecker/LibChecker/pull/2320",
+    "base": "7ecdaa986a43ef4e6105a86ea56be19cccf32091",
+    "head": "7b53466392a88d92da53e8218ef55c889ee8a2ca",
+    "merged": "2026-12-18T06:04:48Z",
+    "merge": "20e97a5b4869641e3a6ebd494a9de1fc4df8b68e",
+    "type": "User",
+    "login": "Totara-thib",
+    "body": "Hi, this brings 2 small CI hardening commits:\n\n- **Android CI** declared no `permissions`, so every job ran with a [write-all `GITHUB_TOKEN`](https://getplumber.io/docs/cli/issues/ISSUE-801), the release build that decodes the signing keystore and the publish job holding `PERSONAL_ACCESS_TOKEN` included. It is now `contents: read`, and the checkouts no longer [store that token in `.git/config`](https://getplumber.io/docs/cli/issues/ISSUE-307). The `LibChecker/assets` checkout keeps its token, `publish_assets.sh` pushes with it.\n- **Crowdin** ran [`crowdin/github-action@master`](https://getplumber.io/docs/cli/issues/ISSUE-701) next to the Crowdin token and a write token. It now uses v3.6.1, and `actions.lock`, [GitHub's own workflow dependency lockfile](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles), records the commit of every action, transitive ones included, so a moved tag as in tj-actions (CVE-2025-30066) cannot reach the keystore. Refs become exact versions, Renovate keeps updating them and [regenerates the lockfile](https://docs.renovatebot.com/modules/manager/github-actions/). [Regenerate it by hand](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies) with `gh extension install github/gh-actions-lock` then `gh actions-lock`. Happy to drop that commit.\n- An Actions allowlist with tag patterns like `owner/action@v6` needs `owner/action@*`.\n\nRelease tags have no [tag ruleset](https://getplumber.io/docs/cli/issues/ISSUE-510), a repository setting only an admin can add.\n\nFound and fixed with [Plumber](https://github.com/getplumber/plumber) (C 58/100 before, B 78/100 after, A 98/100 with the tag ruleset), reviewed and submitted by me.\n",
+    "title": "Read-only GITHUB_TOKEN for Android CI, Crowdin off master, and actions.lock"
+  },
+  "changed": [
+    ".github/workflows/actions.lock",
+    ".github/workflows/android.yml",
+    ".github/workflows/translation.yml"
+  ],
+  "blobs": [
+    {
+      ".github/workflows/android.yml": "03561bea63580bfacea6f7b90d7744c94e4a78cb",
+      ".github/workflows/translation.yml": "ec6610e7021a8a730541d5d00f6b6eeb802587b5"
+    },
+    {
+      ".github/workflows/actions.lock": "2eda4c45b622248b04bfbea14811b194c14d0398",
+      ".github/workflows/android.yml": "ab7dbc5f79109fcbfc5dc622b71377520821a4dc",
+      ".github/workflows/translation.yml": "abf35f6a58db2bbf9a4c7b3ca40b2037873e1195"
+    }
+  ],
+  "comments": [],
+  "pr_commits": [
+    {
+      "sha": "75dcb84d4bdfbfc71ce0c6bf601925ec93852789",
+      "url": "https://github.com/LibChecker/LibChecker/commit/75dcb84d4bdfbfc71ce0c6bf601925ec93852789",
+      "date": "2026-12-17T14:43:57Z",
+      "message": "Read-only GITHUB_TOKEN for Android CI, and none stored in checkouts\n\nThe Android CI workflow declared no permissions, so every job ran with\nthe repository default, which is write on contents, actions, packages,\npull requests and the rest. That includes the release build that\ndecodes the signing keystore, the publish job that holds the assets\ntoken and the Telegram bot token, and every pull request build.\n\nNone of the jobs writes with GITHUB_TOKEN. The publish job pushes to\nLibChecker/assets with PERSONAL_ACCESS_TOKEN through its own checkout,\nand passes github.token only to read the latest release, which\ncontents: read covers. Artifacts move with the runtime token of the\nrun, not with GITHUB_TOKEN.\n\nactions/checkout also writes the token it used into .git/config by\ndefault, where every later step of the job can read it, including the\nGradle build, the test scripts and the Crowdin container. No step\nreuses it: the jobs only read the local history, and the Crowdin\naction pushes its branch with the token placed in the remote URL\nitself, while its one fetch of origin reads this public repository\nwithout credentials. The checkout of LibChecker/assets in the publish\njob keeps its stored PERSONAL_ACCESS_TOKEN, since\nprepare_assets_worktree.sh fetches and publish_assets.sh pushes\nthrough that remote.",
+      "author_type": "User",
+      "parents": [
+        "7ecdaa986a43ef4e6105a86ea56be19cccf32091"
+      ]
+    },
+    {
+      "sha": "7b53466392a88d92da53e8218ef55c889ee8a2ca",
+      "url": "https://github.com/LibChecker/LibChecker/commit/7b53466392a88d92da53e8218ef55c889ee8a2ca",
+      "date": "2026-12-17T14:45:10Z",
+      "message": "Move Crowdin off master and lock the workflow actions\n\nThe Crowdin job ran crowdin/github-action@master, so every scheduled\nrun executed whatever the head of that branch was, next to the Crowdin\nAPI token and a token that can push branches and open pull requests\nhere. It now uses the v3.6.1 release. The one commit master carries\nbeyond it changes how a pull_request_body input is passed to jq, and\nthis workflow sets no body.\n\n.github/workflows/actions.lock is GitHub's workflow dependency\nlockfile, generated with the gh actions-lock extension\n(gh extension install github/gh-actions-lock). It records the commit\neach action resolves to, including the actions they call in turn, and\nthe locked commit is what runs, wherever the tag points later. The\nrefs are narrowed to the exact releases that were locked, so Renovate\nkeeps proposing updates, and its github-actions manager regenerates\nthe lockfile entry in the same branch.",
+      "author_type": "User",
+      "parents": [
+        "75dcb84d4bdfbfc71ce0c6bf601925ec93852789"
+      ]
+    }
+  ],
+  "other_paths": []
+}

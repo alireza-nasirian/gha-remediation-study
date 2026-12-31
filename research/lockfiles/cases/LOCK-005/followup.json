@@ -1,0 +1,170 @@
+[
+  {
+    "sha": "a023b16ed2ceb9cde9b4a9e2ff19291752f0c8b1",
+    "url": "https://github.com/rizsotto/Bear/commit/a023b16ed2ceb9cde9b4a9e2ff19291752f0c8b1",
+    "date": "2026-11-16T03:41:38Z",
+    "message": "test(integration): add a terminal fixture for signal tests\n\nCtrl-C, Ctrl-Z and a terminal hang-up can only be tested under a real\nterminal. The fixture opens a pty, makes the command its session\nleader, drains its output, and can type bytes or hang up.\n\nDistro build sandboxes often have no pty, so a terminal test skips\nwith a message when the pty cannot be opened. CI sets\nBEAR_TEST_REQUIRE_PTY so the skip cannot hide the tests there.\nopenpty and login_tty are probed, since older glibc keeps them in\nlibutil.\n\nRequirements: cli-signal-forwarding\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+    "author_type": "User",
+    "parents": [
+      "e3c09df3d17b5840a9116150d1df00459c98ddaf"
+    ],
+    "login": "rizsotto",
+    "files": [
+      ".github/workflows/build_rust.yml"
+    ],
+    "lock": "",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/build_rust.yml": "@@ -68,6 +68,7 @@ jobs:\n       - run: cargo test --locked\n         env:\n           RUST_LOG: debug\n+          BEAR_TEST_REQUIRE_PTY: 1\n \n   test-musl:\n     name: Test (alpine-latest, apk rust)\n@@ -85,6 +86,7 @@ jobs:\n       - run: cargo test --verbose --locked\n         env:\n           RUST_LOG: debug\n+          BEAR_TEST_REQUIRE_PTY: 1\n \n   compile:\n     name: Compile (ubuntu-latest, stable, release)"
+    }
+  },
+  {
+    "sha": "12e07cbef4631300f0c745ba9290a808bdf8cba3",
+    "url": "https://github.com/rizsotto/Bear/commit/12e07cbef4631300f0c745ba9290a808bdf8cba3",
+    "date": "2026-12-03T03:20:15Z",
+    "message": "ci: run the nightly toolchain on Linux only\n\nIn this year's CI history, macOS and Windows nightly never caught a\nbug that Linux nightly or the stable job on the same OS missed. The\nmacOS arm64 runners are short on capacity, and the nightly job there\nkept waiting for a runner until it was cancelled.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+    "author_type": "User",
+    "parents": [
+      "e3b880db1c02a6d570cb9b9869d20b9114d5a620"
+    ],
+    "login": "rizsotto",
+    "files": [
+      ".github/workflows/build_rust.yml"
+    ],
+    "lock": "",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/build_rust.yml": "@@ -43,16 +43,17 @@ jobs:\n     strategy:\n       fail-fast: false\n       matrix:\n-        os:\n-          - ubuntu-latest\n-          - windows-latest\n-          - macos-latest\n-        toolchain:\n-          - stable\n-          - nightly\n         include:\n+          - os: ubuntu-latest\n+            toolchain: nightly\n+          - os: ubuntu-latest\n+            toolchain: stable\n           - os: ubuntu-26.04-arm\n             toolchain: stable\n+          - os: windows-latest\n+            toolchain: stable\n+          - os: macos-latest\n+            toolchain: stable\n     runs-on: ${{ matrix.os }}\n     steps:\n       - uses: actions/checkout@v7.0.1"
+    }
+  },
+  {
+    "sha": "d1a25c212e5d7d4d5be74b43cfd9606ee6ca029a",
+    "url": "https://github.com/rizsotto/Bear/commit/d1a25c212e5d7d4d5be74b43cfd9606ee6ca029a",
+    "date": "2026-12-03T03:47:39Z",
+    "message": "ci: merge the lint job into test and build offline\n\nThe separate lint job asked for its own macOS and Windows runners,\nand macOS arm64 runners are short on capacity. Running fmt and clippy\non the stable test rows saves one runner per OS on every push.\n\nEach test job now fetches the locked dependencies first and builds\nwith --frozen, so a missing or changed lock entry fails at the fetch\nstep and nothing later touches the network.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+    "author_type": "User",
+    "parents": [
+      "12e07cbef4631300f0c745ba9290a808bdf8cba3"
+    ],
+    "login": "rizsotto",
+    "files": [
+      ".github/workflows/build_rust.yml"
+    ],
+    "lock": "",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/build_rust.yml": "@@ -18,26 +18,6 @@ permissions:\n   contents: read\n \n jobs:\n-  lint:\n-    name: Lint\n-    strategy:\n-      fail-fast: false\n-      matrix:\n-        os:\n-          - ubuntu-latest\n-          - windows-latest\n-          - macos-latest\n-    runs-on: ${{ matrix.os }}\n-    steps:\n-      - uses: actions/checkout@v7.0.1\n-      - uses: dtolnay/rust-toolchain@v1\n-        with:\n-          toolchain: stable\n-          components: clippy,rustfmt\n-      - if: runner.os == 'Linux'\n-        run: cargo fmt -- --check\n-      - run: cargo clippy --all-targets --locked -- -D warnings\n-\n   test:\n     name: Test\n     strategy:\n@@ -60,16 +40,22 @@ jobs:\n       - uses: dtolnay/rust-toolchain@v1\n         with:\n           toolchain: ${{ matrix.toolchain }}\n+          components: ${{ matrix.toolchain == 'stable' && 'clippy,rustfmt' || '' }}\n       - name: Install ccache on Ubuntu\n         if: runner.os == 'Linux'\n         run: |\n           sudo apt-get update\n           sudo apt-get install -y ccache\n-      - run: cargo build --locked\n-      - run: cargo test --locked\n+      - run: cargo fetch --locked\n+      - run: cargo build --frozen\n+      - run: cargo test --frozen\n         env:\n           RUST_LOG: debug\n           BEAR_TEST_REQUIRE_PTY: 1\n+      - if: ${{ matrix.toolchain == 'stable' && runner.os == 'Linux' }}\n+        run: cargo fmt -- --check\n+      - if: ${{ matrix.toolchain == 'stable' }}\n+        run: cargo clippy --all-targets --frozen -- -D warnings\n \n   test-musl:\n     name: Test (alpine-latest, apk rust)\n@@ -83,8 +69,9 @@ jobs:\n         run: |\n           cargo --version\n           rustc --version\n-      - run: cargo build --verbose --locked\n-      - run: cargo test --verbose --locked\n+      - run: cargo fetch --locked\n+      - run: cargo build --verbose --frozen\n+      - run: cargo test --verbose --frozen\n         env:\n           RUST_LOG: debug\n           BEAR_TEST_REQUIRE_PTY: 1"
+    }
+  },
+  {
+    "sha": "8a0a396c2bbeac72db1ebb6d4fa440ffdd42ea36",
+    "url": "https://github.com/rizsotto/Bear/commit/8a0a396c2bbeac72db1ebb6d4fa440ffdd42ea36",
+    "date": "2026-12-04T06:49:01Z",
+    "message": "chore(deps): bump the actions group with 2 updates\n\nBumps the actions group with 2 updates: [taiki-e/install-action](https://github.com/taiki-e/install-action) and [github/codeql-action](https://github.com/github/codeql-action).\n\n\nUpdates `taiki-e/install-action` from 2.90.3 to 2.90.11\n- [Release notes](https://github.com/taiki-e/install-action/releases)\n- [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/taiki-e/install-action/compare/v2.90.3...v2.90.11)\n\nUpdates `github/codeql-action` from 4.39.3 to 4.39.5\n- [Release notes](https://github.com/github/codeql-action/releases)\n- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/github/codeql-action/compare/v4.39.3...v4.39.5)\n\n---\nupdated-dependencies:\n- dependency-name: taiki-e/install-action\n  dependency-version: 2.90.11\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n  dependency-group: actions\n- dependency-name: github/codeql-action\n  dependency-version: 4.39.5\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n  dependency-group: actions\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "2952dda85c266e41e5a6aa0079e2d4e2c792bc3c"
+    ],
+    "login": "dependabot[bot]",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/build_rust.yml",
+      ".github/workflows/codeql.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -6,12 +6,12 @@ workflows:\n     '.github/workflows/build_rust.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'dtolnay/rust-toolchain@v1'\n-        - 'taiki-e/install-action@v2.90.3'\n+        - 'taiki-e/install-action@v2.90.11'\n     '.github/workflows/codeql.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'dtolnay/rust-toolchain@v1'\n-        - 'github/codeql-action@v4.39.3'\n-        - 'taiki-e/install-action@v2.90.3'\n+        - 'github/codeql-action@v4.39.5'\n+        - 'taiki-e/install-action@v2.90.11'\n     '.github/workflows/pages.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/deploy-pages@v5.0.1'\n@@ -45,13 +45,13 @@ dependencies:\n         commit: 'sha1-683b588c487a69d01f6c6ddf40f036ff682cc2c8'\n         owner_id: 1940490\n         repo_id: 260749683\n-    'github/codeql-action@v4.39.3':\n-        ref: 'v4.39.3'\n-        commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'\n+    'github/codeql-action@v4.39.5':\n+        ref: 'v4.39.5'\n+        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'\n         owner_id: 9919\n         repo_id: 259445878\n-    'taiki-e/install-action@v2.90.3':\n-        ref: 'v2.90.3'\n-        commit: 'sha1-cfdb7ed4ccc7c7dce37759eae89dc5674b469b39'\n+    'taiki-e/install-action@v2.90.11':\n+        ref: 'v2.90.11'\n+        commit: 'sha1-073e1fd0bc889c9aee68dbaaa927cde1b5653a83'\n         owner_id: 43724913\n         repo_id: 442947557",
+      ".github/workflows/build_rust.yml": "@@ -134,7 +134,7 @@ jobs:\n     runs-on: ubuntu-latest\n     steps:\n       - uses: actions/checkout@v7.0.1\n-      - uses: taiki-e/install-action@v2.90.3\n+      - uses: taiki-e/install-action@v2.90.11\n         with:\n           tool: typos@${{ env.TYPOS_VERSION }}\n       - run: typos\n@@ -156,7 +156,7 @@ jobs:\n       - uses: dtolnay/rust-toolchain@v1\n         with:\n           toolchain: stable\n-      - uses: taiki-e/install-action@v2.90.3\n+      - uses: taiki-e/install-action@v2.90.11\n         with:\n           tool: cargo-deny@${{ env.CARGO_DENY_VERSION }}\n       - name: Run Cargo Deny",
+      ".github/workflows/codeql.yml": "@@ -39,13 +39,13 @@ jobs:\n         if: matrix.build-mode == 'manual'\n         with:\n           toolchain: stable\n-      - uses: github/codeql-action/init@v4.39.3\n+      - uses: github/codeql-action/init@v4.39.5\n         with:\n           languages: ${{ matrix.language }}\n           build-mode: ${{ matrix.build-mode }}\n       - if: matrix.build-mode == 'manual'\n         run: cargo build -p intercept-preload --locked\n-      - uses: github/codeql-action/analyze@v4.39.3\n+      - uses: github/codeql-action/analyze@v4.39.5\n         with:\n           category: /language:${{ matrix.language }}\n \n@@ -57,7 +57,7 @@ jobs:\n       - uses: dtolnay/rust-toolchain@v1\n         with:\n           toolchain: stable\n-      - uses: taiki-e/install-action@v2.90.3\n+      - uses: taiki-e/install-action@v2.90.11\n         with:\n           tool: cargo-deny@${{ env.CARGO_DENY_VERSION }}\n       - name: Run Cargo Deny"
+    }
+  },
+  {
+    "sha": "b2aaee44e5eeda25fde1daf2648d0398734f5893",
+    "url": "https://github.com/rizsotto/Bear/commit/b2aaee44e5eeda25fde1daf2648d0398734f5893",
+    "date": "2026-12-11T04:06:28Z",
+    "message": "ci: build and test Bear in the Nix sandbox\n\nThe Nix build sandbox makes / mode 0750, which broke three socket tests\n(fixed in 58efaaf8) and was only found by a downstream packager. This\njob runs cargo test inside that sandbox, so such failures show up\nbefore a release.\n\nThe Nix expression is inline in the workflow to keep Nix files out of\nthe repo. nixpkgs is pinned to a nixos-26.11 commit so the job does not\nchange under us, and the check phase prints the mode of / to show it\nruns the restricted sandbox.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+    "author_type": "User",
+    "parents": [
+      "c60b9fff96c8d9228346d9e5b4727f3b135acbc9"
+    ],
+    "login": "rizsotto",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/build_rust.yml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -5,6 +5,7 @@ version: 'v0.0.3'\n workflows:\n     '.github/workflows/build_rust.yml':\n         - 'actions/checkout@v7.0.1'\n+        - 'cachix/install-nix-action@v32.1.0'\n         - 'dtolnay/rust-toolchain@v1'\n         - 'taiki-e/install-action@v2.90.11'\n     '.github/workflows/codeql.yml':\n@@ -40,6 +41,11 @@ dependencies:\n         repo_id: 496012378\n         uses:\n             - 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'\n+    'cachix/install-nix-action@v32.1.0':\n+        ref: 'v32.1.0'\n+        commit: 'sha1-382a9ed9481c7c1f94f68b72ef105b3417c73877'\n+        owner_id: 36824654\n+        repo_id: 212301524\n     'dtolnay/rust-toolchain@v1':\n         ref: 'v1'\n         commit: 'sha1-683b588c487a69d01f6c6ddf40f036ff682cc2c8'",
+      ".github/workflows/build_rust.yml": "@@ -76,6 +76,33 @@ jobs:\n           RUST_LOG: debug\n           BEAR_TEST_REQUIRE_PTY: 1\n \n+  test-nix:\n+    name: Test (nix sandbox)\n+    runs-on: ubuntu-latest\n+    env:\n+      # Bump by hand: the nixos-26.11 commit listed on https://status.nixos.org.\n+      # Not the -small channel: it moves on before all of its binaries are cached.\n+      NIXPKGS_REV: 4d32be5ef474bfdd57d7074c70e61e1f029b62af\n+    steps:\n+      - uses: actions/checkout@v7.0.1\n+      - uses: cachix/install-nix-action@v32.1.0\n+        with:\n+          extra_nix_config: sandbox = true\n+      - name: Build and test in the Nix sandbox\n+        run: |\n+          nix-build --no-out-link -E '\n+            with import (fetchTarball \"https://github.com/NixOS/nixpkgs/archive/${{ env.NIXPKGS_REV }}.tar.gz\") { };\n+            rustPlatform.buildRustPackage {\n+              pname = \"bear\";\n+              version = \"ci\";\n+              src = lib.cleanSource ./.;\n+              cargoLock.lockFile = ./Cargo.lock;\n+              nativeBuildInputs = [ lld ];\n+              env.RUST_LOG = \"info\";\n+              dontUseCargoParallelTests = true;\n+              preCheck = \"echo sandbox root mode: $(stat -c %a /)\";\n+            }'\n+\n   compile:\n     name: Compile (ubuntu-latest, stable, release)\n     runs-on: ubuntu-latest"
+    }
+  },
+  {
+    "sha": "18f5df23bfff42a98252482049820c1a8ddcd2a2",
+    "url": "https://github.com/rizsotto/Bear/commit/18f5df23bfff42a98252482049820c1a8ddcd2a2",
+    "date": "2026-12-11T04:50:20Z",
+    "message": "ci: split platform jobs into a weekly workflow, rename workflows\n\nmusl, Nix, Android and release-build jobs rarely fail on their own,\nyet they ran on every push and added to the queue. They move to\nplatforms.yml, which runs weekly, on push to master, and on demand.\nThe release skill now starts it before a release, so platform issues\nare still fixed before they ship.\n\nbuild_rust.yml dates from the C++ era; it is now ci.yml. codeql.yml\nbecomes security.yml and takes the cargo-deny policy and actions\nlockfile checks, so the cargo-deny version is pinned in one place.\nThe doc job is renamed doc-check, as it only checks the docs build.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+    "author_type": "User",
+    "parents": [
+      "b2aaee44e5eeda25fde1daf2648d0398734f5893"
+    ],
+    "login": "rizsotto",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/ci.yml",
+      ".github/workflows/platforms.yml",
+      ".github/workflows/security.yml"
+    ],
+    "lock": "modified",
+    "coverage": [
+      [
+        "-",
+        ".github/workflows/build_rust.yml"
+      ],
+      [
+        "-",
+        ".github/workflows/codeql.yml"
+      ],
+      [
+        "+",
+        ".github/workflows/ci.yml"
+      ],
+      [
+        "+",
+        ".github/workflows/platforms.yml"
+      ],
+      [
+        "+",
+        ".github/workflows/security.yml"
+      ]
+    ],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -3,21 +3,24 @@\n # Docs: https://gh.io/actions-lockfile\n version: 'v0.0.3'\n workflows:\n-    '.github/workflows/build_rust.yml':\n-        - 'actions/checkout@v7.0.1'\n-        - 'cachix/install-nix-action@v32.1.0'\n-        - 'dtolnay/rust-toolchain@v1'\n-        - 'taiki-e/install-action@v2.90.11'\n-    '.github/workflows/codeql.yml':\n+    '.github/workflows/ci.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'dtolnay/rust-toolchain@v1'\n-        - 'github/codeql-action@v4.39.5'\n         - 'taiki-e/install-action@v2.90.11'\n     '.github/workflows/pages.yml':\n         - 'actions/checkout@v7.0.1'\n         - 'actions/deploy-pages@v5.0.1'\n         - 'actions/upload-pages-artifact@v5.0.0'\n         - 'dtolnay/rust-toolchain@v1'\n+    '.github/workflows/platforms.yml':\n+        - 'actions/checkout@v7.0.1'\n+        - 'cachix/install-nix-action@v32.1.0'\n+        - 'dtolnay/rust-toolchain@v1'\n+    '.github/workflows/security.yml':\n+        - 'actions/checkout@v7.0.1'\n+        - 'dtolnay/rust-toolchain@v1'\n+        - 'github/codeql-action@v4.39.5'\n+        - 'taiki-e/install-action@v2.90.11'\n dependencies:\n     'actions/checkout@v7.0.1':\n         ref: 'v7.0.1'",
+      ".github/workflows/ci.yml": "@@ -0,0 +1,83 @@\n+name: CI\n+\n+on:\n+  push:\n+    branches: [master, next]\n+  pull_request:\n+\n+env:\n+  CARGO_TERM_COLOR: always\n+  # Keep identical to the typos version the devcontainer installs.\n+  TYPOS_VERSION: 1.51.1\n+\n+permissions:\n+  contents: read\n+\n+jobs:\n+  test:\n+    name: Test\n+    strategy:\n+      fail-fast: false\n+      matrix:\n+        include:\n+          - os: ubuntu-latest\n+            toolchain: nightly\n+          - os: ubuntu-latest\n+            toolchain: stable\n+          - os: ubuntu-26.04-arm\n+            toolchain: stable\n+          - os: windows-latest\n+            toolchain: stable\n+          - os: macos-latest\n+            toolchain: stable\n+    runs-on: ${{ matrix.os }}\n+    steps:\n+      - uses: actions/checkout@v7.0.1\n+      - uses: dtolnay/rust-toolchain@v1\n+        with:\n+          toolchain: ${{ matrix.toolchain }}\n+          components: ${{ matrix.toolchain == 'stable' && 'clippy,rustfmt' || '' }}\n+      - name: Install ccache on Ubuntu\n+        if: runner.os == 'Linux'\n+        run: |\n+          sudo apt-get update\n+          sudo apt-get install -y ccache\n+      - run: cargo fetch --locked\n+      - run: cargo build --frozen\n+      - run: cargo test --frozen\n+        env:\n+          RUST_LOG: debug\n+          BEAR_TEST_REQUIRE_PTY: 1\n+      - if: ${{ matrix.toolchain == 'stable' && runner.os == 'Linux' }}\n+        run: cargo fmt -- --check\n+      - if: ${{ matrix.toolchain == 'stable' }}\n+        run: cargo clippy --all-targets --frozen -- -D warnings\n+\n+  doc-check:\n+    name: Documentation check\n+    runs-on: ubuntu-latest\n+    steps:\n+      - uses: actions/checkout@v7.0.1\n+      - uses: dtolnay/rust-toolchain@v1\n+        with:\n+          toolchain: stable\n+      - run: cargo doc --no-deps --locked\n+\n+  spell-check:\n+    name: Spell Check Documentation\n+    runs-on: ubuntu-latest\n+    steps:\n+      - uses: actions/checkout@v7.0.1\n+      - uses: taiki-e/install-action@v2.90.11\n+        with:\n+          tool: typos@${{ env.TYPOS_VERSION }}\n+      - run: typos\n+\n+  coverage-check:\n+    name: Requirements and crate-table coverage\n+    runs-on: ubuntu-latest\n+    steps:\n+      - uses: actions/checkout@v7.0.1\n+      - run: ./scripts/check-requirements-coverage.sh\n+      - run: ./scripts/check-requirements-references.sh\n+      - run: ./scripts/check-crate-table-coverage.sh",
+      ".github/workflows/platforms.yml": "@@ -1,62 +1,22 @@\n-name: rust CI\n+name: platform CI\n \n+# Platform jobs that rarely fail on their own. They run weekly and before\n+# each release (the release skill starts them), not on every push.\n+# A schedule runs on the default branch, so it checks out next by name.\n on:\n   push:\n-    branches: [master, next]\n-  pull_request:\n+    branches: [master]\n+  schedule:\n+    - cron: '41 3 * * 1'\n+  workflow_dispatch:\n \n env:\n   CARGO_TERM_COLOR: always\n-  # Keep identical to the typos version the devcontainer installs.\n-  TYPOS_VERSION: 1.51.1\n-  # Keep identical to the cargo-deny version in .deny.toml.\n-  CARGO_DENY_VERSION: 0.20.2\n-  # Bump by hand: Dependabot does not see versions in run steps.\n-  GH_ACTIONS_LOCK_VERSION: v0.4.1\n \n permissions:\n   contents: read\n \n jobs:\n-  test:\n-    name: Test\n-    strategy:\n-      fail-fast: false\n-      matrix:\n-        include:\n-          - os: ubuntu-latest\n-            toolchain: nightly\n-          - os: ubuntu-latest\n-            toolchain: stable\n-          - os: ubuntu-26.04-arm\n-            toolchain: stable\n-          - os: windows-latest\n-            toolchain: stable\n-          - os: macos-latest\n-            toolchain: stable\n-    runs-on: ${{ matrix.os }}\n-    steps:\n-      - uses: actions/checkout@v7.0.1\n-      - uses: dtolnay/rust-toolchain@v1\n-        with:\n-          toolchain: ${{ matrix.toolchain }}\n-          components: ${{ matrix.toolchain == 'stable' && 'clippy,rustfmt' || '' }}\n-      - name: Install ccache on Ubuntu\n-        if: runner.os == 'Linux'\n-        run: |\n-          sudo apt-get update\n-          sudo apt-get install -y ccache\n-      - run: cargo fetch --locked\n-      - run: cargo build --frozen\n-      - run: cargo test --frozen\n-        env:\n-          RUST_LOG: debug\n-          BEAR_TEST_REQUIRE_PTY: 1\n-      - if: ${{ matrix.toolchain == 'stable' && runner.os == 'Linux' }}\n-        run: cargo fmt -- --check\n-      - if: ${{ matrix.toolchain == 'stable' }}\n-        run: cargo clippy --all-targets --frozen -- -D warnings\n-\n   test-musl:\n     name: Test (alpine-latest, apk rust)\n     runs-on: ubuntu-latest\n@@ -65,6 +25,8 @@ jobs:\n       - name: Install build dependencies\n         run: apk add --no-cache git build-base lld rust cargo ccache\n       - uses: actions/checkout@v7.0.1\n+        with:\n+          ref: ${{ github.event_name == 'schedule' && 'next' || '' }}\n       - name: Expose rust toolchain versions\n         run: |\n           cargo --version\n@@ -85,6 +47,8 @@ jobs:\n       NIXPKGS_REV: 4d32be5ef474bfdd57d7074c70e61e1f029b62af\n     steps:\n       - uses: actions/checkout@v7.0.1\n+        with:\n+          ref: ${{ github.event_name == 'schedule' && 'next' || '' }}\n       - uses: cachix/install-nix-action@v32.1.0\n         with:\n           extra_nix_config: sandbox = true\n@@ -108,6 +72,8 @@ jobs:\n     runs-on: ubuntu-latest\n     steps:\n       - uses: actions/checkout@v7.0.1\n+        with:\n+          ref: ${{ github.event_name == 'schedule' && 'next' || '' }}\n       - uses: dtolnay/rust-toolchain@v1\n         with:\n           toolchain: stable\n@@ -132,6 +98,8 @@ jobs:\n     runs-on: ubuntu-latest\n     steps:\n       - uses: actions/checkout@v7.0.1\n+        with:\n+          ref: ${{ github.event_name == 'schedule' && 'next' || '' }}\n       - uses: dtolnay/rust-toolchain@v1\n         with:\n           toolchain: stable\n@@ -145,58 +113,3 @@ jobs:\n           export \"AR_${target_lower}=$ndk_bin/llvm-ar\"\n           export \"CARGO_TARGET_${target_upper}_LINKER=$ndk_bin/${{ matrix.clang }}\"\n           cargo build --verbose --release --target ${{ matrix.target }} --locked\n-\n-  doc:\n-    name: Generate Documentation\n-    runs-on: ubuntu-latest\n-    steps:\n-      - uses: actions/checkout@v7.0.1\n-      - uses: dtolnay/rust-toolchain@v1\n-        with:\n-          toolchain: stable\n-      - run: cargo doc --no-deps --locked\n-\n-  spell-check:\n-    name: Spell Check Documentation\n-    runs-on: ubuntu-latest\n-    steps:\n-      - uses: actions/checkout@v7.0.1\n-      - uses: taiki-e/install-action@v2.90.11\n-        with:\n-          tool: typos@${{ env.TYPOS_VERSION }}\n-      - run: typos\n-\n-  coverage-check:\n-    name: Requirements and crate-table coverage\n-    runs-on: ubuntu-latest\n-    steps:\n-      - uses: actions/checkout@v7.0.1\n-      - run: ./scripts/check-requirements-coverage.sh\n-      - run: ./scripts/check-requirements-references.sh\n-      - run: ./scripts/check-crate-table-coverage.sh\n-\n-  dependency-policy-check:\n-    name: Dependency policy\n-    runs-on: ubuntu-latest\n-    steps:\n-      - uses: actions/checkout@v7.0.1\n-      - uses: dtolnay/rust-toolchain@v1\n-        with:\n-          toolchain: stable\n-      - uses: taiki-e/install-action@v2.90.11\n-        with:\n-          tool: cargo-deny@${{ env.CARGO_DENY_VERSION }}\n-      - name: Run Cargo Deny\n-        run: cargo deny check licenses bans sources\n-\n-  lockfile:\n-    name: Actions lockfile\n-    runs-on: ubuntu-latest\n-    env:\n-      GH_TOKEN: ${{ github.token }}\n-    steps:\n-      - uses: actions/checkout@v7.0.1\n-        with:\n-          persist-credentials: false\n-      - run: gh extension install github/gh-actions-lock --pin ${{ env.GH_ACTIONS_LOCK_VERSION }}\n-      - run: gh actions-lock --verify",
+      ".github/workflows/security.yml": "@@ -1,4 +1,4 @@\n-name: CodeQL\n+name: security\n \n on:\n   push:\n@@ -11,6 +11,8 @@ env:\n   CARGO_TERM_COLOR: always\n   # Keep identical to the cargo-deny version in .deny.toml.\n   CARGO_DENY_VERSION: 0.20.2\n+  # Bump by hand: Dependabot does not see versions in run steps.\n+  GH_ACTIONS_LOCK_VERSION: v0.4.1\n \n permissions:\n   contents: read\n@@ -62,3 +64,29 @@ jobs:\n           tool: cargo-deny@${{ env.CARGO_DENY_VERSION }}\n       - name: Run Cargo Deny\n         run: cargo deny check advisories\n+\n+  dependency-policy-check:\n+    name: Dependency policy\n+    runs-on: ubuntu-latest\n+    steps:\n+      - uses: actions/checkout@v7.0.1\n+      - uses: dtolnay/rust-toolchain@v1\n+        with:\n+          toolchain: stable\n+      - uses: taiki-e/install-action@v2.90.11\n+        with:\n+          tool: cargo-deny@${{ env.CARGO_DENY_VERSION }}\n+      - name: Run Cargo Deny\n+        run: cargo deny check licenses bans sources\n+\n+  lockfile:\n+    name: Actions lockfile\n+    runs-on: ubuntu-latest\n+    env:\n+      GH_TOKEN: ${{ github.token }}\n+    steps:\n+      - uses: actions/checkout@v7.0.1\n+        with:\n+          persist-credentials: false\n+      - run: gh extension install github/gh-actions-lock --pin ${{ env.GH_ACTIONS_LOCK_VERSION }}\n+      - run: gh actions-lock --verify"
+    }
+  },
+  {
+    "sha": "b2c3e7d0d0ffdd4bc1c81cca1a3b0b5d46049b96",
+    "url": "https://github.com/rizsotto/Bear/commit/b2c3e7d0d0ffdd4bc1c81cca1a3b0b5d46049b96",
+    "date": "2026-12-11T06:18:21Z",
+    "message": "ci: adopt feature branch -> next -> master branch model\n\nWork in progress now lives on feature branches, which get the CI\nworkflow on every push. next is the release candidate: every workflow\nruns there and on pull requests, including the platform jobs. master\nonly fast-forwards from next at release, so it keeps a linear history\nand holds release code only.\n\nCONTRIBUTING.md and a new pull request template ask contributors to\ntarget next; four of the last six outside pull requests went to master.\nThe release skill now checks every workflow on the next head, repeats\nthat check after pre-flight fixups, rebases next onto master instead of\nmerging, and looks at the FreeBSD CI on next as advice.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+    "author_type": "User",
+    "parents": [
+      "a30df5480ada7af7809780f014ec8fe2ab4a61e1"
+    ],
+    "login": "rizsotto",
+    "files": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/platforms.yml"
+    ],
+    "lock": "",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/ci.yml": "@@ -2,7 +2,7 @@ name: CI\n \n on:\n   push:\n-    branches: [master, next]\n+    branches: ['**']\n   pull_request:\n \n env:",
+      ".github/workflows/platforms.yml": "@@ -1,14 +1,12 @@\n name: platform CI\n \n-# Platform jobs that rarely fail on their own. They run weekly and before\n-# each release (the release skill starts them), not on every push.\n-# A schedule runs on the default branch, so it checks out next by name.\n+# Platform jobs that rarely fail on their own. They run on the release\n+# candidate (next), the release (master) and pull requests, not on a\n+# push to a feature branch.\n on:\n   push:\n-    branches: [master]\n-  schedule:\n-    - cron: '41 3 * * 1'\n-  workflow_dispatch:\n+    branches: [master, next]\n+  pull_request:\n \n env:\n   CARGO_TERM_COLOR: always\n@@ -25,8 +23,6 @@ jobs:\n       - name: Install build dependencies\n         run: apk add --no-cache git build-base lld rust cargo ccache\n       - uses: actions/checkout@v7.0.1\n-        with:\n-          ref: ${{ github.event_name == 'schedule' && 'next' || '' }}\n       - name: Expose rust toolchain versions\n         run: |\n           cargo --version\n@@ -47,8 +43,6 @@ jobs:\n       NIXPKGS_REV: 4d32be5ef474bfdd57d7074c70e61e1f029b62af\n     steps:\n       - uses: actions/checkout@v7.0.1\n-        with:\n-          ref: ${{ github.event_name == 'schedule' && 'next' || '' }}\n       - uses: cachix/install-nix-action@v32.1.0\n         with:\n           extra_nix_config: sandbox = true\n@@ -72,8 +66,6 @@ jobs:\n     runs-on: ubuntu-latest\n     steps:\n       - uses: actions/checkout@v7.0.1\n-        with:\n-          ref: ${{ github.event_name == 'schedule' && 'next' || '' }}\n       - uses: dtolnay/rust-toolchain@v1\n         with:\n           toolchain: stable\n@@ -98,8 +90,6 @@ jobs:\n     runs-on: ubuntu-latest\n     steps:\n       - uses: actions/checkout@v7.0.1\n-        with:\n-          ref: ${{ github.event_name == 'schedule' && 'next' || '' }}\n       - uses: dtolnay/rust-toolchain@v1\n         with:\n           toolchain: stable"
+    }
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "sha": "b1f591fb4b1789dacfd5d11a7d27b1b5d1191f9e",
+    "url": "https://github.com/Shougo/dein.vim/commit/b1f591fb4b1789dacfd5d11a7d27b1b5d1191f9e",
+    "date": "2026-10-31T06:33:00Z",
+    "message": "Add dependabot",
+    "author_type": "User",
+    "parents": [
+      "22a5f9654ae883e939a880fda45c24c538e648d4"
+    ],
+    "login": "Shougo",
+    "files": [
+      ".github/workflows/workflow.yaml"
+    ],
+    "lock": "",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/workflow.yaml": "@@ -2,6 +2,9 @@ name: Lint & Test\n \n on: [push, pull_request]\n \n+permissions:\n+  contents: read\n+\n jobs:\n   test:\n     name: Neovim (${{ matrix.build }})\n@@ -16,6 +19,8 @@ jobs:\n \n     steps:\n       - uses: actions/checkout@v6.1.0\n+        with:\n+          persist-credentials: false\n       - name: Initialize Neovim\n         uses: rhysd/action-setup-vim@v1.6.1\n         id: vim\n@@ -25,6 +30,7 @@ jobs:\n       - name: Clone vim-themis\n         uses: actions/checkout@v2.8.0\n         with:\n+          persist-credentials: false\n           repository: thinca/vim-themis\n           path: vim-themis\n       - name: Run Test"
+    }
+  },
+  {
+    "sha": "8eff2a902dbd9e0d18560e0b791ab5f75d4c6fac",
+    "url": "https://github.com/Shougo/dein.vim/commit/8eff2a902dbd9e0d18560e0b791ab5f75d4c6fac",
+    "date": "2026-10-31T06:33:52Z",
+    "message": "Bump actions/checkout from 2.8.0 to 7.0.1 in the actions group\n\nBumps the actions group with 1 update: [actions/checkout](https://github.com/actions/checkout).\n\n\nUpdates `actions/checkout` from 2.8.0 to 7.0.1\n- [Release notes](https://github.com/actions/checkout/releases)\n- [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/actions/checkout/compare/v2.8.0...v7.0.1)\n\n---\nupdated-dependencies:\n- dependency-name: actions/checkout\n  dependency-version: 7.0.1\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n  dependency-group: actions\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+    "author_type": "Bot",
+    "parents": [
+      "b1f591fb4b1789dacfd5d11a7d27b1b5d1191f9e"
+    ],
+    "login": "dependabot[bot]",
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/workflow.yaml"
+    ],
+    "lock": "modified",
+    "coverage": [],
+    "patches": {
+      ".github/workflows/actions.lock": "@@ -4,18 +4,12 @@\n version: 'v0.0.3'\n workflows:\n     '.github/workflows/workflow.yaml':\n-        - 'actions/checkout@v2.8.0'\n-        - 'actions/checkout@v6.1.0'\n+        - 'actions/checkout@v7.0.1'\n         - 'rhysd/action-setup-vim@v1.6.1'\n dependencies:\n-    'actions/checkout@v2.8.0':\n-        ref: 'v2.8.0'\n-        commit: 'sha1-0717577d45739eb3c851188b29f50ed6c0b2194e'\n-        owner_id: 44036562\n-        repo_id: 197814629\n-    'actions/checkout@v6.1.0':\n-        ref: 'v6.1.0'\n-        commit: 'sha1-d23441a48e516b6c34aea4fa41551a30e30af803'\n+    'actions/checkout@v7.0.1':\n+        ref: 'v7.0.1'\n+        commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'\n         owner_id: 44036562\n         repo_id: 197814629\n     'rhysd/action-setup-vim@v1.6.1':",
+      ".github/workflows/workflow.yaml": "@@ -18,7 +18,7 @@ jobs:\n           - stable\n \n     steps:\n-      - uses: actions/checkout@v6.1.0\n+      - uses: actions/checkout@v7.0.1\n         with:\n           persist-credentials: false\n       - name: Initialize Neovim\n@@ -28,7 +28,7 @@ jobs:\n           neovim: true\n           version: ${{ matrix.build }}\n       - name: Clone vim-themis\n-        uses: actions/checkout@v2.8.0\n+        uses: actions/checkout@v7.0.1\n         with:\n           persist-credentials: false\n           repository: thinca/vim-themis"
+    }
+  }
+]
