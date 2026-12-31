@@ -1,0 +1,13 @@
+{
+"e979f4a2a":["Inconclusive","C2 reports a submodule push problem, but the interval run succeeded and the conditional push may never have executed. Possible preventive fix."],
+"ad4a4e7c4":["Inconclusive","Bulk change. The inspected crusher workflow succeeded at C1. The message does not isolate which manifest failed and C2 also grants write."],
+"77f2aac6d":["Rejected","Repository explicitly describes itself as a dummy tracking test fixture. Failure evidence retained separately from production or personal automation."],
+"367933295":["Inconclusive","Explicit deployment account but no release run returned between commits. Cannot distinguish a preventive change or deleted run in this short interval."],
+"834a9d50b":["Inconclusive","Future-tense prediction and rollback in 75 seconds. No observed failure established."],
+"5ea560161":["Rejected","QA workflow added at bcba4af63 with the omission already present. No C0 for this path."],
+"65738ac83":["Rejected","SBOM workflow introduced at e53313999 with missing scope. No earlier version identified."],
+"72e63de9d":["Inconclusive","Caller and external reusable both changed permission policy and pins. Independent contribution of caller rollback unresolved."],
+"a85406d61":["Inconclusive","Reported silent cache failure. All four interval runs succeeded. No cache telemetry establishing causation or recovery."],
+"f408faeec":["Rejected","Trivy caller added with restriction at 8f9716a97. Intervening dependency change did not introduce the restriction."],
+"f0835642a":["Rejected","The disable-automerge job was added with its permission arrangement at f1e450eaa. No equivalent working disable operation identified before that change."]
+}
