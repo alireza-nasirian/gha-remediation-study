@@ -1,0 +1,4 @@
+{"start":"2019-08-01","end":"2026-12-30","pages":1,"window":90,
+"A":["\"persist-credentials\" \"broke\" \"push\"","\"persist-credentials\" \"revert\" \"push\"","\"persist-credentials\" \"hardening\" \"broke\"","\"zizmor\" \"broke\" \"permissions\"","\"permissions\" \"hardening\" \"broke\" \"workflow\"","\"restore\" \"permissions\" \"least privilege\" \"broke\"","\"restore persist-credentials\"","\"revert\" \"restrict workflow permissions\""],
+"B":["\"restrict workflow permissions\"","\"fix zizmor findings\" \"persist-credentials\"","\"reduce token permissions\" \"workflow\""],
+"C":["is:pr is:merged \"persist-credentials\" \"broke\" \"push\" in:body","is:pr is:merged \"hardening\" \"permissions\" \"broke\" \"workflow\" in:body","is:issue \"persist-credentials\" \"broke\" \"push\"","is:pr is:merged \"zizmor\" \"broke\" \"permissions\""]}
