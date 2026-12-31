@@ -1,0 +1,125 @@
+{
+  "repository": "KhronosGroup/SPIRV-Tools",
+  "repository_url": "https://github.com/KhronosGroup/SPIRV-Tools",
+  "primary_language": "C++",
+  "stars": 1422,
+  "archived": false,
+  "fork": false,
+  "default_branch": "main",
+  "collection_timestamp": "2026-12-31T00:00:03.912833+00:00",
+  "workflow_path": ".github/workflows/autoroll.yml",
+  "workflow_name": "Update dependencies",
+  "relevant_trigger": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "c0_workflow_path": ".github/workflows/autoroll.yml",
+  "original_configuration": {
+    "permissions": {
+      "workflow": {
+        "contents": "read"
+      },
+      "update-dependencies": {
+        "contents": "write",
+        "pull-requests": "write"
+      }
+    },
+    "checkout": {
+      "update-dependencies": [
+        "default"
+      ]
+    }
+  },
+  "hardened_configuration": {
+    "permissions": {
+      "workflow": {
+        "contents": "read"
+      },
+      "update-dependencies": {
+        "contents": "write",
+        "pull-requests": "write"
+      }
+    },
+    "checkout": {
+      "update-dependencies": [
+        false
+      ]
+    }
+  },
+  "corrected_configuration": {
+    "permissions": {
+      "workflow": {
+        "contents": "read"
+      },
+      "update-dependencies": {
+        "contents": "write",
+        "pull-requests": "write"
+      }
+    },
+    "checkout": {
+      "update-dependencies": [
+        false
+      ]
+    }
+  },
+  "pre_correction": {
+    "permissions": {
+      "workflow": {
+        "contents": "read"
+      },
+      "update-dependencies": {
+        "contents": "write",
+        "pull-requests": "write"
+      }
+    },
+    "checkout": {
+      "update-dependencies": [
+        false
+      ]
+    }
+  },
+  "intermediate_count": 16,
+  "c0_sha": "91e89a94297f63c81939023e03500031958df532",
+  "c0_url": "https://github.com/KhronosGroup/SPIRV-Tools/commit/91e89a94297f63c81939023e03500031958df532",
+  "c0_date": "2026-06-30T13:04:55Z",
+  "c0_message": "[val] Allow untyped access chains in OpSpecConstantOp (#6768)\n\nSPV_KHR_untyped_pointers allows the following opcodes to be used in\n`OpSpecConstantOp` with the `Kernel` capability:\n* `OpUntypedAccessChainKHR`\n* `OpUntypedInBoundsAccessChainKHR`\n* `OpUntypedPtrAccessChainKHR`\n* `OpUntypedInBoundsPtrAccessChainKHR`\n\nContributes to #6564",
+  "c1_sha": "cbcd15add9bac4c652203f05f159a13cb7cd652d",
+  "c1_url": "https://github.com/KhronosGroup/SPIRV-Tools/commit/cbcd15add9bac4c652203f05f159a13cb7cd652d",
+  "c1_date": "2026-06-30T21:32:06Z",
+  "c1_message": "github workflows: tighten security (#6770)\n\n- don't persist credentials when using actions/checkout\n- use GITHUB_REF_NAME instead of github.ref_name expansion.\n\n\ncrbug.com/529861263",
+  "c1_pr_url": "https://github.com/KhronosGroup/SPIRV-Tools/pull/6770",
+  "c2_sha": "2ccac9471c670b6ad555814de0dd750261ddc8ae",
+  "c2_url": "https://github.com/KhronosGroup/SPIRV-Tools/commit/2ccac9471c670b6ad555814de0dd750261ddc8ae",
+  "c2_date": "2026-07-14T14:47:40Z",
+  "c2_message": "Authenticate git push in autoroll (#6790)\n\nSetting persist-credentials to false broke git push in autoroll\nworkflow.\nThis is fixed by authenticate git push using GITHUB_TOKEN. Other changes\nwere made to clean up some warnings.\n\nTAG=agy",
+  "c2_pr_url": "https://github.com/KhronosGroup/SPIRV-Tools/pull/6790",
+  "days_until_correction": 13.719144,
+  "key": "2ccac9471",
+  "affected_job": "update-dependencies",
+  "affected_step": "Push changes and create PR",
+  "triggering_context": "Upstream scheduled or manual roll with changed dependencies",
+  "expected_functionality": "Push roll_deps before opening the update PR",
+  "observed_failure": "Unauthenticated Git push in autoroll",
+  "modification_source": "Security PR 6770",
+  "regression_category": "Git repository write",
+  "correction_type": "Alternative implementation",
+  "security_property_after_correction": "Preserved",
+  "causal_explanation": "Disabling persistence left the origin push without authentication. C2 supplies the existing token to the push and keeps persistence off.",
+  "alternative_explanations": "C2 also relocates depot_tools and changes PR handling. A successful no-change run need not push. Token exposure via the new command remains unevaluated.",
+  "case_id": "CASE-001",
+  "hardening_category": "Credential persistence",
+  "structural_pattern": "persistence retained off",
+  "affected_operation": "Push roll_deps before opening the update PR",
+  "intended_security_property": "Keep checkout credentials unavailable to later Git operations by default.",
+  "evidence_type": "Corrective commit and interval run",
+  "evidence_url": "https://github.com/KhronosGroup/SPIRV-Tools/commit/2ccac9471c670b6ad555814de0dd750261ddc8ae",
+  "evidence_excerpt": "Authenticate git push in autoroll (#6790)\n\nSetting persist-credentials to false broke git push in autoroll\nworkflow.\nThis is fixed by authenticate git push using GITHUB_TOKEN. Other changes\nwere made to clean up some warnings.\n\nTAG=agy",
+  "interval_run": "https://github.com/KhronosGroup/SPIRV-Tools/actions/runs/29302489608",
+  "issue_url": null,
+  "confidence_level": "High",
+  "reproducibility_assessment": "Historical evidence only. No controlled reproduction.",
+  "inclusion_status": "Accepted",
+  "exclusion_reason": null,
+  "manual_review_status": "Single analyst, documented attribution",
+  "later_success": "https://github.com/KhronosGroup/SPIRV-Tools/actions/runs/29342478445"
+}

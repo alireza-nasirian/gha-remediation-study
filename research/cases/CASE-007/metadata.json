@@ -1,0 +1,101 @@
+{
+  "repository": "Arthurdw/ronky",
+  "repository_url": "https://github.com/Arthurdw/ronky",
+  "primary_language": "Rust",
+  "stars": 4,
+  "archived": false,
+  "fork": false,
+  "default_branch": "main",
+  "collection_timestamp": "2026-12-30T23:59:58.329136+00:00",
+  "workflow_path": ".github/workflows/release.yml",
+  "workflow_name": "Release",
+  "relevant_trigger": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "c0_workflow_path": ".github/workflows/release.yml",
+  "original_configuration": {
+    "permissions": {
+      "workflow": {}
+    },
+    "checkout": {
+      "release": [
+        "default"
+      ]
+    }
+  },
+  "hardened_configuration": {
+    "permissions": {
+      "workflow": {}
+    },
+    "checkout": {
+      "release": [
+        false
+      ]
+    }
+  },
+  "corrected_configuration": {
+    "permissions": {
+      "workflow": {}
+    },
+    "checkout": {
+      "release": [
+        true
+      ]
+    }
+  },
+  "pre_correction": {
+    "permissions": {
+      "workflow": {}
+    },
+    "checkout": {
+      "release": [
+        false
+      ]
+    }
+  },
+  "intermediate_count": 5,
+  "c0_sha": "348e61d0a425cc8d7a89f666f4b6ac7383620848",
+  "c0_url": "https://github.com/Arthurdw/ronky/commit/348e61d0a425cc8d7a89f666f4b6ac7383620848",
+  "c0_date": "2026-10-15T14:32:54Z",
+  "c0_message": "fix(security): autofix Overly Broad Permissions in GitHub Actions Workflows is risky (#330)\n\nCo-authored-by: aikido-autofix[bot] <119856028+aikido-autofix[bot]@users.noreply.github.com>",
+  "c1_sha": "fa9889b03291c0a2bf56c99e1ecb9d28b6b16e1c",
+  "c1_url": "https://github.com/Arthurdw/ronky/commit/fa9889b03291c0a2bf56c99e1ecb9d28b6b16e1c",
+  "c1_date": "2026-10-15T14:46:41Z",
+  "c1_message": "fix(security): Restricted release job to default branch and disabled credential persistence (#331)\n\nCo-authored-by: aikido-autofix[bot] <119856028+aikido-autofix[bot]@users.noreply.github.com>",
+  "c1_pr_url": "https://github.com/Arthurdw/ronky/pull/331",
+  "c2_sha": "026c8d6445758df3df017ae4ab7815853eac67a2",
+  "c2_url": "https://github.com/Arthurdw/ronky/commit/026c8d6445758df3df017ae4ab7815853eac67a2",
+  "c2_date": "2026-10-15T15:20:33Z",
+  "c2_message": "fix(ci): persist checkout credentials so release can push (#337)\n\nRelease pilot pushes the version bump and tag with git, which failed with no credentials after persist-credentials was disabled. Also skip rust-cache saving in the release job, where trybuild artifacts broke it.",
+  "c2_pr_url": "https://github.com/Arthurdw/ronky/pull/337",
+  "days_until_correction": 0.023519,
+  "key": "026c8d644",
+  "affected_job": "release",
+  "affected_step": "Release",
+  "triggering_context": "Manual or scheduled default-branch release with a version bump",
+  "expected_functionality": "Push release version commit and tag",
+  "observed_failure": "Release pilot lacked Git credentials",
+  "modification_source": "Security PR 331",
+  "regression_category": "Release and tag creation",
+  "correction_type": "Credential configuration adjustment",
+  "security_property_after_correction": "Fully reverted",
+  "causal_explanation": "Checkout receives an App token. C1 stops persistence and later release-pilot cannot push. C2 restores persistence without dropping the branch guard.",
+  "alternative_explanations": "An intervening action pin changed the workflow. C2 also skips a cache save. The Release step itself failed, independently reported from the cache problem.",
+  "case_id": "CASE-007",
+  "hardening_category": "Credential persistence",
+  "structural_pattern": "persistence restored",
+  "affected_operation": "Push release version commit and tag",
+  "intended_security_property": "Keep checkout credentials unavailable to later Git operations by default.",
+  "evidence_type": "Corrective commit and interval run",
+  "evidence_url": "https://github.com/Arthurdw/ronky/commit/026c8d6445758df3df017ae4ab7815853eac67a2",
+  "evidence_excerpt": "fix(ci): persist checkout credentials so release can push (#337)\n\nRelease pilot pushes the version bump and tag with git, which failed with no credentials after persist-credentials was disabled. Also skip rust-cache saving in the release job, where trybuild artifacts broke it.",
+  "interval_run": "https://github.com/Arthurdw/ronky/actions/runs/38758299758",
+  "issue_url": null,
+  "confidence_level": "High",
+  "reproducibility_assessment": "Historical evidence only. No controlled reproduction.",
+  "inclusion_status": "Accepted",
+  "exclusion_reason": null,
+  "manual_review_status": "Single analyst, documented attribution",
+  "later_success": "https://github.com/Arthurdw/ronky/actions/runs/38759635084"
+}

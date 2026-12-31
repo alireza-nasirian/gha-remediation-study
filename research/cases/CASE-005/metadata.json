@@ -1,0 +1,157 @@
+{
+  "repository": "LQH-2011/start.lqh2011.com",
+  "repository_url": "https://github.com/LQH-2011/start.lqh2011.com",
+  "primary_language": "JavaScript",
+  "stars": 0,
+  "archived": false,
+  "fork": false,
+  "default_branch": "main",
+  "collection_timestamp": "2026-12-31T00:06:07.729191+00:00",
+  "workflow_path": ".github/workflows/vercel-preview-alias.yml",
+  "workflow_name": "Alias Vercel Preview",
+  "relevant_trigger": [
+    "deployment_status",
+    "pull_request"
+  ],
+  "c0_workflow_path": ".github/workflows/vercel-preview-alias.yml",
+  "original_configuration": {
+    "permissions": {
+      "workflow": {
+        "deployments": "read",
+        "pull-requests": "write",
+        "issues": "write",
+        "contents": "read"
+      },
+      "backfill-comment-on-pr-open": {
+        "deployments": "read",
+        "pull-requests": "write",
+        "issues": "write",
+        "contents": "read"
+      }
+    },
+    "checkout": {
+      "assign-preview-alias": [
+        "default"
+      ],
+      "backfill-comment-on-pr-open": [
+        "default"
+      ]
+    }
+  },
+  "hardened_configuration": {
+    "permissions": {
+      "workflow": {
+        "deployments": "read",
+        "pull-requests": "read",
+        "issues": "write",
+        "contents": "read"
+      },
+      "backfill-comment-on-pr-open": {
+        "deployments": "read",
+        "pull-requests": "read",
+        "issues": "write",
+        "contents": "read"
+      }
+    },
+    "checkout": {
+      "assign-preview-alias": [
+        "default"
+      ],
+      "backfill-comment-on-pr-open": [
+        "default"
+      ]
+    }
+  },
+  "corrected_configuration": {
+    "permissions": {
+      "workflow": {
+        "deployments": "read",
+        "pull-requests": "write",
+        "issues": "write",
+        "contents": "read"
+      },
+      "backfill-comment-on-pr-open": {
+        "deployments": "read",
+        "pull-requests": "write",
+        "issues": "write",
+        "contents": "read"
+      }
+    },
+    "checkout": {
+      "assign-preview-alias": [
+        "default"
+      ],
+      "backfill-comment-on-pr-open": [
+        "default"
+      ]
+    }
+  },
+  "pre_correction": {
+    "permissions": {
+      "workflow": {
+        "deployments": "read",
+        "pull-requests": "read",
+        "issues": "write",
+        "contents": "read"
+      },
+      "backfill-comment-on-pr-open": {
+        "deployments": "read",
+        "pull-requests": "read",
+        "issues": "write",
+        "contents": "read"
+      }
+    },
+    "checkout": {
+      "assign-preview-alias": [
+        "default"
+      ],
+      "backfill-comment-on-pr-open": [
+        "default"
+      ]
+    }
+  },
+  "intermediate_count": 4,
+  "c0_sha": "ea3b52b0c5d7be041bf469904de14c8590a9bc1d",
+  "c0_url": "https://github.com/LQH-2011/start.lqh2011.com/commit/ea3b52b0c5d7be041bf469904de14c8590a9bc1d",
+  "c0_date": "2026-08-16T07:09:51Z",
+  "c0_message": "fix: backfill the status comment when a PR opens after its preview was built\n\nBug (PR #43): pushing a branch deploys a preview BEFORE the PR exists, so\nthe deployment_status run aliases fine but the comment step finds no PR and\nskips ('No PR found for commit ...'). Opening the PR later fires no new\ndeployment_status event, so the comment stayed missing until the next push.\n\nFix:\n- on: pull_request (types: opened, reopened) triggers a backfill job that\n  finds the newest ready Vercel preview for the PR head and posts the status\n  comment (skips when no deployment/not ready yet - the deployment_status\n  event comments when the build finishes)\n- extract the comment body+upsert into scripts/preview-status-comment.sh,\n  used by both the deployment_status comment step and the backfill job\n  (one source of truth; upsert keeps ONE comment per PR)\n- permissions add contents: read for actions/checkout\n\nVerified: actionlint, bash -n, stub-executed script unit tests (POST/PATCH/\ndupes/failure body), comment-step end-to-end, backfill paths (ready -> posts,\nqueued -> skips, none -> skips). 17/17 passed.",
+  "c1_sha": "a453d60afc5f3f799be08dc1ba58c333366b6306",
+  "c1_url": "https://github.com/LQH-2011/start.lqh2011.com/commit/a453d60afc5f3f799be08dc1ba58c333366b6306",
+  "c1_date": "2026-08-16T07:59:24Z",
+  "c1_message": "ci: address CodeRabbit round-2 on the comment backfill\n\n- select the first deployment (newest-first) whose LATEST status is\n  success/ready instead of blindly taking the newest deployment: a failed\n  or queued retry for the same commit must not hide an older ready preview\n- downgrade pull-requests to read (comments go through the issues API;\n  pull-requests: write was overly broad)\n- share the vercel-preview-alias concurrency group with the backfill job\n  (cancel-in-progress: false) so it can never race the alias run's comment\n  upsert and never cancels an active alias assignment\n\nVerified: actionlint, bash -n, stub-executed (script units, comment step,\nbackfill incl. newest-failed/older-ready -> older URL). 16/16 passed.",
+  "c1_pr_url": "https://github.com/LQH-2011/start.lqh2011.com/pull/44",
+  "c2_sha": "429fa2fe79d3c984eeaa8716a6f15715cd58d8e6",
+  "c2_url": "https://github.com/LQH-2011/start.lqh2011.com/commit/429fa2fe79d3c984eeaa8716a6f15715cd58d8e6",
+  "c2_date": "2026-08-16T09:01:37Z",
+  "c2_message": "fix: restore pull-requests: write for the PR status comment\n\nCodeRabbit round-2 (a453d60) hardened pull-requests write->read in both\npermission blocks, which silently broke comment CREATION on PRs: the\nGITHUB_TOKEN 403s with 'Resource not accessible by integration' when\nPOSTing a new issue comment to a pull request with read-only\npull-requests, while PATCHing an existing comment still works. So every\nPR that already had a status comment kept updating fine and the\nregression went unnoticed until a PR with no prior comment (PR #45)\ncame along.\n\nVerified empirically on 2026-08-16: a minimal workflow with\npull-requests: write + issues: write successfully POSTs the comment;\nwith pull-requests: read it fails deterministically on both\ndeployment_status and pull_request events.",
+  "c2_pr_url": "https://github.com/LQH-2011/start.lqh2011.com/pull/45",
+  "days_until_correction": 0.043206,
+  "key": "429fa2fe7",
+  "affected_job": "assign-preview-alias, backfill-comment-on-pr-open",
+  "affected_step": "Post alias status comment on the PR / Post status comment if a preview already exists",
+  "triggering_context": "Deployment status or PR opening with no prior comment",
+  "expected_functionality": "Create the first preview-status comment",
+  "observed_failure": "Developer reports HTTP 403 on creation while updates still worked",
+  "modification_source": "CodeRabbit review cited in C2",
+  "regression_category": "Pull request interaction",
+  "correction_type": "Complete revert",
+  "security_property_after_correction": "Fully reverted",
+  "causal_explanation": "C1 reduced pull-requests from write to read in both blocks. C2 restored write in both. The author reports comparing creation under both configurations.",
+  "alternative_explanations": "C1 also changed deployment selection and concurrency. Diagnostic workflow commits intervene. The author's result is context-specific, not a general API rule.",
+  "case_id": "CASE-005",
+  "hardening_category": "GITHUB_TOKEN permissions",
+  "structural_pattern": "permission rollback",
+  "affected_operation": "Create the first preview-status comment",
+  "intended_security_property": "Remove pull-request write access.",
+  "evidence_type": "Corrective commit and interval run",
+  "evidence_url": "https://github.com/LQH-2011/start.lqh2011.com/commit/429fa2fe79d3c984eeaa8716a6f15715cd58d8e6",
+  "evidence_excerpt": "fix: restore pull-requests: write for the PR status comment\n\nCodeRabbit round-2 (a453d60) hardened pull-requests write->read in both\npermission blocks, which silently broke comment CREATION on PRs: the\nGITHUB_TOKEN 403s with 'Resource not accessible by integration' when\nPOSTing a new issue comment to a pull request with read-only\npull-requests, while PATCHing an existing comment still works. So every\nPR that already had a status comment kept updating fine and the\nregression went unnoticed until a PR with no prior comment (PR #45)\ncame along.\n\nVerified empirically on 2026-08-16: a minimal workf",
+  "interval_run": "https://github.com/LQH-2011/start.lqh2011.com/actions/runs/31937927319",
+  "issue_url": null,
+  "confidence_level": "High",
+  "reproducibility_assessment": "Historical evidence only. No controlled reproduction.",
+  "inclusion_status": "Accepted",
+  "exclusion_reason": null,
+  "manual_review_status": "Single analyst, documented attribution",
+  "later_success": "https://github.com/LQH-2011/start.lqh2011.com/actions/runs/31937965855"
+}

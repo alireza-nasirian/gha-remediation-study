@@ -1,0 +1,386 @@
+{
+  "triple": [
+    {
+      "sha": "501e86c350e3abf11b8e2f55f7420c0603c7df37",
+      "url": "https://github.com/a2ui-project/a2ui/commit/501e86c350e3abf11b8e2f55f7420c0603c7df37",
+      "date": "2026-06-24T21:25:18Z",
+      "message": "Update auto-assignee lists auto-assignment.mjs (#1653)\n\nSigned-off-by: Selam Waktola <selamw@google.com>\nCo-authored-by: Yegor <yjbanov@google.com>",
+      "parents": [
+        "11902313fac3c17e0c7e7638d755e2bbd7eadf73"
+      ],
+      "tree": "8800ebb776b42a52dd4d7c810c49cf0cc8534c55"
+    },
+    {
+      "sha": "80f6cbbc42b1a46306bdc5f65d4f01cba3dff989",
+      "url": "https://github.com/a2ui-project/a2ui/commit/80f6cbbc42b1a46306bdc5f65d4f01cba3dff989",
+      "date": "2026-06-24T22:47:14Z",
+      "message": "Automated security fixes for github actions (#1752)",
+      "parents": [
+        "501e86c350e3abf11b8e2f55f7420c0603c7df37"
+      ],
+      "tree": "fc25d7470d81cd62e144c6125666b4c9137c2599"
+    },
+    {
+      "sha": "7076a4154f83a1e2b091a16602db2943741564c0",
+      "url": "https://github.com/a2ui-project/a2ui/commit/7076a4154f83a1e2b091a16602db2943741564c0",
+      "date": "2026-07-06T17:57:03Z",
+      "message": "fix(ci): restore git credential persistence in Docs workflow (#1906)\n\nThe Docs workflow deploys the built documentation to the `gh-pages` branch using `mkdocs gh-deploy`. This requires write permissions and active git credentials to push back to the repository.\n\nA previous security hardening PR #1752 (commit 80f6cbbc42b1a46306bdc5f65d4f01cba3dff989) set `persist-credentials: false` in the checkout step, which broke the deployment because Git could no longer authenticate to push the changes. Setting `persist-credentials: true` restores this functionality.\n\nTAG=agy\n\nCONV=f3098806-0c35-46e4-931b-2103cd81c0e6",
+      "parents": [
+        "958afea490b4be08e5de718ca28c560a1f44344f"
+      ],
+      "tree": "dceaf0af95af6d4c555bdf889f5066cb75e7acbe"
+    }
+  ],
+  "intervening": [
+    {
+      "sha": "82d18f60efbdff1791404b93e8ecbef6ed88e453",
+      "url": "https://github.com/a2ui-project/a2ui/commit/82d18f60efbdff1791404b93e8ecbef6ed88e453",
+      "date": "2026-06-24T23:50:42Z",
+      "message": "Implement branch-aware hybrid transcrypt secrets encryption and document upgrade steps (#1742)\n\n## Summary\nThis change introduces branch-aware hybrid encryption and legacy-fallback decryption to the local secrets management filter (`transcrypt`), enabling a smooth transition from legacy MD5 key derivation to the modern PBKDF2 standard without breaking cross-branch compatibility. It also documents the necessary manual steps for developers to upgrade their local filters.\n\n## Changes\n* **Hybrid & Branch-Aware `transcrypt` Filter (`eval/bin/transcrypt`)**:\n  * **Dynamic Encryption Selection**: Modified the clean filter (`git_clean`) to inspect the current branch's `transcrypt` script. If the active branch supports PBKDF2, it encrypts secrets using the more secure `-pbkdf2 -iter 100000` settings; otherwise, it falls back to legacy `-md MD5`.\n  * **Safe Fallback Decryption**: Updated the smudge (`git_smudge`) and textconv (`git_textconv`) filters to attempt decryption using PBKDF2 first. If decryption fails, they fall back to legacy MD5, and finally to raw ciphertext. This ensures that checkouts containing a mix of old (MD5) and new (PBKDF2) encrypted files do not fail.\n  * **Stdout Pollution Prevention**: Fixed potential stdout pollution in the smudge and textconv filters by redirecting OpenSSL error streams to `/dev/null` and using temporary files to safely check decryption success before piping to stdout.\n* **Documentation (`eval/README.md`)**:\n  * Added a dedicated **Upgrading transcrypt** section outlining the upgrade process (`bin/transcrypt --upgrade`) and the checkout command required to force Git to re-decrypt files using the upgraded filters.\n* **Dataset Encryption**:\n  * Re-encrypted [eval/datasets/v0_9_prompts.yaml](file:///Users/gspencer/code/a2ui/a2ui_express/eval/datasets/v0_9_prompts.yaml) using the new PBKDF2-based filters.\n\n## Impact & Risks\n* **No Breaking Changes**: The legacy MD5 fallback in the smudge and textconv filters ensures that existing local repositories, branches without the upgrade, and older commits can still be checked out and decrypted.\n* **Action Required for Developers**: Developers must run `bin/transcrypt --upgrade` and re-smudge their files to benefit from the upgraded security settings and avoid OpenSSL deprecation warnings.\n\n## Testing\n* **Filter Correctness**: Verified that both legacy MD5-encrypted datasets and newly PBKDF2-encrypted datasets smudge and decrypt correctly under the updated script.\n* **Upgrade Process**: Verified that running `bin/transcrypt --upgrade` followed by `git checkout HEAD -- $(git ls-crypt)` successfully upgrades the local filters and re-decrypts the datasets.",
+      "parents": [
+        "80f6cbbc42b1a46306bdc5f65d4f01cba3dff989"
+      ],
+      "tree": "51602ccd9edfd08e27e33cf080619d01a95905aa"
+    },
+    {
+      "sha": "a238b06d0c42df8fcf34e1c5e6166b7ad0dc5c2f",
+      "url": "https://github.com/a2ui-project/a2ui/commit/a238b06d0c42df8fcf34e1c5e6166b7ad0dc5c2f",
+      "date": "2026-06-25T00:14:34Z",
+      "message": "feat(express): Integrate A2UI Express and v1.0 into Inspect-ai evaluation suite (#1740)\n\n## Summary\nThis change integrates the A2UI Express compiler, decompiler, and prompt strategies directly into the Inspect-ai evaluation suite. It introduces the `express` evaluation strategy, adds a new A2UI v1.0 prompt evaluation dataset, and updates the tasks, solvers, scorers, and CI runners to support schema-validated A2UI v1.0 and A2UI Express evaluations.\n\nThis is a companion PR to the recently merged A2UI Express compiler implementation (PR #1726), enabling automated evaluation of LLM capability to generate A2UI Express DSL layouts and compiling them back to validated standard JSON.\n\n## Changes\n* **Evaluation Strategies** (`eval/a2ui_eval/strategies/`):\n  * Implemented the `express` strategy in a new module [express.py](file:///Users/gspencer/code/a2ui/a2ui_express/eval/a2ui_eval/strategies/express.py). This strategy:\n    * Generates system prompt instructions dynamically using `ExpressPromptGenerator` based on the active catalog schema.\n    * Invokes the model to generate layout designs in A2UI Express DSL.\n    * Implements `compile_express_dsl` to extract the generated Express DSL, compile it into standard A2UI v1.0 JSON, and perform schema validation using `A2uiSchemaManager`.\n  * Updated [__init__.py](file:///Users/gspencer/code/a2ui/a2ui_express/eval/a2ui_eval/strategies/__init__.py) to register the new `express` strategy.\n* **Tasks & Dataset** (`eval/`):\n  * Added [v1_0_prompts.yaml](file:///Users/gspencer/code/a2ui/a2ui_express/eval/datasets/v1_0_prompts.yaml), a new evaluation dataset of prompts and target layouts designed for A2UI v1.0 and Express DSL testing.\n  * Renamed the core evaluation task from `a2ui_v0_9_eval` to `a2ui_v0_9_1_eval` in [tasks.py](file:///Users/gspencer/code/a2ui/a2ui_express/eval/tasks.py).\n  * Upgraded [tasks.py](file:///Users/gspencer/code/a2ui/a2ui_express/eval/tasks.py) to dynamically load the appropriate dataset and catalog schema (v0.9 vs v1.0/Express) depending on the selected strategy.\n  * Updated the default grading model in [tasks.py](file:///Users/gspencer/code/a2ui/a2ui_express/eval/tasks.py) to `google/gemini-3.5-flash`.\n* **Scorers & Dataset Loader** (`eval/a2ui_eval/`):\n  * Upgraded `a2ui_scorer` in [scorers.py](file:///Users/gspencer/code/a2ui/a2ui_express/eval/a2ui_eval/scorers.py) to support parameterizable protocol versions (`0.9` or `1.0`), ensuring strict validation checks are performed against the correct schema.\n  * Updated [dataset.py](file:///Users/gspencer/code/a2ui/a2ui_express/eval/a2ui_eval/dataset.py) to allow passing a `default_catalog_path`.\n* **CI Runners & Reporting**:\n  * Updated [run_ci_evals.py](file:///Users/gspencer/code/a2ui/a2ui_express/eval/bin/run_ci_evals.py) and [report_evals.py](file:///Users/gspencer/code/a2ui/a2ui_express/eval/bin/report_evals.py) to run and report on the new `express` strategy alongside existing strategies.\n  * Configured [main.py](file:///Users/gspencer/code/a2ui/a2ui_express/eval/main.py) to expose the express strategy option.\n* **Testing**:\n  * Updated [test_strategies.py](file:///Users/gspencer/code/a2ui/a2ui_express/eval/tests/test_strategies.py) to verify the correctness of the new `express` solver pipeline and compilation chain.\n  * Updated [test_run_ci_evals.py](file:///Users/gspencer/code/a2ui/a2ui_express/eval/tests/test_run_ci_evals.py) to test the integration in the CI execution pipeline.\n\n## Impact & Risks\n* **No Production Risk**: All changes are isolated inside the `eval/` directory and do not affect any SDK runtime paths.\n* **Gated Execution**: The Express solver activates `A2UI_EXPRESS_ENABLED=true` internally to compile outputs, which is perfectly safe and self-contained.\n\n## Testing\n* Local unit tests in the `eval/` suite can be executed using `pytest`:\n  ```bash\n  uv run pytest eval/tests/\n  ```\n  Both [test_strategies.py](file:///Users/gspencer/code/a2ui/a2ui_express/eval/tests/test_strategies.py) and [test_run_ci_evals.py](file:///Users/gspencer/code/a2ui/a2ui_express/eval/tests/test_run_ci_evals.py) have been verified.",
+      "parents": [
+        "82d18f60efbdff1791404b93e8ecbef6ed88e453"
+      ],
+      "tree": "29216861f563183aced4112b4a22c766286fab9a"
+    },
+    {
+      "sha": "c6ea14e7eac9ec9e5647d019660e5f2780d66fdc",
+      "url": "https://github.com/a2ui-project/a2ui/commit/c6ea14e7eac9ec9e5647d019660e5f2780d66fdc",
+      "date": "2026-06-25T00:20:43Z",
+      "message": "Include eval failure summary in GitHub issues filed on CI failure (#1750)\n\n## Summary\nThis change enhances the evaluation failure reporting in the CI pipeline by compiling and appending a detailed markdown summary to any GitHub issues created upon failure.\n\n## Changes\n- **report_evals.py**:\n  - Implemented `generate_markdown_summary(log_data, accuracy_percentage, threshold)` to generate a detailed markdown report of the evaluation run, featuring model details, overall metrics, a results table for all samples, and blockquoted explanations for any failures.\n- **run_ci_evals.py**:\n  - Integrated `generate_markdown_summary` into the main execution loop.\n  - Consolidated summaries across all processed evaluation log files and wrote the output to `eval/eval_summary.md`.\n- **test_run_ci_evals.py**:\n  - Added unit tests (`test_generate_markdown_summary_valid` and `test_generate_markdown_summary_fail`) to verify formatting and handling of both passing and failing evaluation scenarios.\n- **create_issue.sh**:\n  - Added support for an optional third argument `SUMMARY_FILE`.\n  - Reads and appends the contents of the summary file to the GitHub issue body if the file exists.\n- **run_evals.yml**:\n  - Updated the step that triggers `create_issue.sh` on failure to pass `\"eval/eval_summary.md\"` as the third argument.\n\n## Impact & Risks\nNo breaking changes or risks. The changes are confined to test and CI workflow scripts. The added summary file is only read and appended if it is explicitly passed and exists, ensuring compatibility for other workflows using `create_issue.sh`.\n\n## Testing\n- Added unit tests in `eval/tests/test_run_ci_evals.py` to cover both success and failure summary formatting.\n- Verified that all unit tests in the `eval` package pass by running `uv run python -m pytest`.",
+      "parents": [
+        "a238b06d0c42df8fcf34e1c5e6166b7ad0dc5c2f"
+      ],
+      "tree": "30f7500f3becdaec1df5f26c75a02b68402829de"
+    },
+    {
+      "sha": "c690539299a5b73ccef622abf6bdaab7240b8c9c",
+      "url": "https://github.com/a2ui-project/a2ui/commit/c690539299a5b73ccef622abf6bdaab7240b8c9c",
+      "date": "2026-06-25T17:52:49Z",
+      "message": "fix(lit): Ensure shell sample compiles with vite8. (#1753)\n\n* fix(lit): Remove ecma decorators from lit shell app.\n* Add vitest smoke test",
+      "parents": [
+        "c6ea14e7eac9ec9e5647d019660e5f2780d66fdc"
+      ],
+      "tree": "20f21c312910450ddf79f9ec7c341c999f9824e1"
+    },
+    {
+      "sha": "976558824d212de5629f1f393f9277d003bac8e1",
+      "url": "https://github.com/a2ui-project/a2ui/commit/976558824d212de5629f1f393f9277d003bac8e1",
+      "date": "2026-06-25T18:18:10Z",
+      "message": "chore(eval): upgrade v1_0_prompts.yaml to PBKDF2 encryption (#1764)\n\nSomehow I checked this in with the old MD5 signature instead of using the new pbkdf2. This re-encrypts it.",
+      "parents": [
+        "c690539299a5b73ccef622abf6bdaab7240b8c9c"
+      ],
+      "tree": "a58fc801bf4200dda810f9a74583aa6ac5ab02cd"
+    },
+    {
+      "sha": "f8be1cf78f1f063bcc9654a18b5dde3125f511ba",
+      "url": "https://github.com/a2ui-project/a2ui/commit/f8be1cf78f1f063bcc9654a18b5dde3125f511ba",
+      "date": "2026-06-25T23:56:44Z",
+      "message": "fix(eval): fix catalog references and make subagent_tool strategy robust (#1763)\n\n## Summary\nFix catalog schema reference errors and improve the robustness of the `subagent_tool` evaluation strategy in the A2UI evaluation suite.\n\n## Changes\n* **`eval/a2ui_eval/strategies/subagent_tool.py`**:\n  * Wrapped the response parsing logic (`parse_response`) in a `try-except` block.\n  * Instead of raising an unhandled exception and crashing the entire Inspect AI evaluation run, it now returns a clear, actionable error message to the model.\n* **`samples/community/agent/adk/mcp_app_proxy/catalogs/0.9/mcp_app_catalog.json`**:\n  * Corrected invalid JSON schema `$ref` references pointing to `#/$defs/` instead of the correct `#/components/` (specifically for `McpApp`, `PongScoreBoard`, `PongLayout`, and `Column` components).\n\n## Impact & Risks\nNo breaking changes or risks. These are localized bug fixes to the evaluation suite and a sample component catalog to restore correct behavior.\n\n## Testing\n* Verified by running the entire suite of 51 evaluation samples locally.\n* Both the `direct` and `subagent_tool` strategies completed successfully and achieved a **92.16%** pass rate, exceeding the required **90%** threshold.",
+      "parents": [
+        "976558824d212de5629f1f393f9277d003bac8e1"
+      ],
+      "tree": "74e72df186ecc5e62ea6b1922db70a71ef247f56"
+    },
+    {
+      "sha": "3115be0c613ee1ea1d36669962af0ec263987c84",
+      "url": "https://github.com/a2ui-project/a2ui/commit/3115be0c613ee1ea1d36669962af0ec263987c84",
+      "date": "2026-06-26T00:55:46Z",
+      "message": "Export angular test utils as @a2ui/angular/testing (#1737)\n\n* test: export angular test utils as secondary entry point and alias\n\n* refactor: use @a2ui/angular/testing alias in basic catalog component tests\n\n* chore(angular): fix relative schema path in testing ng-package.json\n\n* docs(angular): add changelog note for exporting test utilities\n\n* refactor(angular): use explicit exports in testing public-api\n\n* fix(angular): export ComponentToProps as type\n\n---------\n\nCo-authored-by: David Iglesias <ditman@gmail.com>",
+      "parents": [
+        "f8be1cf78f1f063bcc9654a18b5dde3125f511ba"
+      ],
+      "tree": "8b4c012dd40cd71ca2544c24f458f1beab6aa87c"
+    },
+    {
+      "sha": "81accb19cace250e9202629a67d00685ec02386b",
+      "url": "https://github.com/a2ui-project/a2ui/commit/81accb19cace250e9202629a67d00685ec02386b",
+      "date": "2026-06-26T01:15:20Z",
+      "message": "feat: add custom github-issue-triage skill with local dashboard (#1758)\n\n## Summary\nThis change introduces a custom `a2ui-issue-triage` developer skill to automate the triage of GitHub issues in the A2UI repository. It provides a complete workflow and local web-based dashboard for oncall engineers to review, refine, and bulk-apply AI-suggested priorities, labels, assignees, and responses. Additionally, it integrates all developer skills unit tests into the GitHub Actions CI pipeline.\n\n## Changes\n* **Custom `a2ui-issue-triage` Developer Skill (`.agents/skills/a2ui-issue-triage/`)**:\n  * `SKILL.md`: Outlines the 4-step triage workflow (fetch, analyze/suggest, dashboard, apply).\n  * `references/triage_criteria.md`: Defines authorative classification rules for priorities (`P0`-`P3`), components, and response templates.\n  * `scripts/fetch_issues.py`: Retrieves open repository issues lacking priority labels via the GitHub CLI.\n  * `scripts/suggest_triage.py`: Generates initial triage recommendations (priority, component labels, suggested assignee, draft response) using heuristics.\n  * `scripts/launch_dashboard.py` & `assets/triage_dashboard.html`: Implements a local HTTP server and rich web dashboard to allow interactive review and refinement of suggestions.\n  * `scripts/apply_triage.py`: Bulk-applies approved triage decisions (labels, assignments, comments, closing status) to GitHub.\n* **Test Coverage**:\n  * Added unit tests next to their respective scripts: `test_apply_triage.py`, `test_fetch_issues.py`, `test_launch_dashboard.py`, and `test_suggest_triage.py`.\n* **Dynamic Skills Test Runner**:\n  * `scripts/run_skills_tests.py`: Automatically discovers and executes unit tests for all developer skills under `.agents/skills/` in clean, isolated subprocesses.\n* **CI/CD Integration (`.github/workflows/python_ci.yml`)**:\n  * Added a new `skills` job running the dynamic test runner.\n  * Configured workflow path triggers to run the job on any changes to `.agents/skills/**` or `scripts/run_skills_tests.py`.\n* **Custom `natural-writing` Skill (`.agents/skills/natural-writing/`)**:\n  * `SKILL.md`: Formulates guidelines and rules for writing natural, clear, and factual descriptions.\n\n## Impact & Risks\n* **No Production Code Impact**: These changes are purely developer-facing tools and repository CI automation. They do not affect the compiled production code of the A2UI library or its SDKs.\n* **GitHub CLI Dependency**: The fetch and apply scripts rely on a working local installation of the GitHub CLI (`gh`) authenticated with repository write access.\n\n## Testing\n* **Unit Tests**:\n  * Created 31 unit tests covering all scripts, achieving high code coverage.\n  * All tests pass locally and are integrated to run automatically in CI.\n  * To run the tests locally, run: `python3 scripts/run_skills_tests.py` from the repository root.",
+      "parents": [
+        "3115be0c613ee1ea1d36669962af0ec263987c84"
+      ],
+      "tree": "241f9159894466ede8ea06581557cf768c04861f"
+    },
+    {
+      "sha": "6c9b9e8e7b6d7859b2b2d22d129aa8dfbef864fd",
+      "url": "https://github.com/a2ui-project/a2ui/commit/6c9b9e8e7b6d7859b2b2d22d129aa8dfbef864fd",
+      "date": "2026-06-26T19:25:13Z",
+      "message": "ci(presubmit): optimize format-check and workspace-lint speeds (#1770)\n\n## Summary\nThis change optimizes the `format-check` and `workspace-lint` workflows in `.github/workflows/presubmit-lint.yml` (and similarly `web_ci.yml`) to dramatically reduce CI execution times. It addresses key bottlenecks including redundant dependency installations, heavy Flutter/Java environments for syntax-only formatting, and missing build caches for `wireit` tasks.\n\n## Changes\n- **Node.js Setup Opt-in Caching (`.github/actions/setup-node/action.yml`)**: Added an `install` boolean input parameter (defaulting to `true`) to allow lightweight workflows to bypass the heavy `yarn install --immutable` step.\n- **Lightweight Formatting Check (`.github/workflows/presubmit-lint.yml`)**:\n  - Configured `setup-node` in `format-check` with `install: false` to avoid installing/compiling massive workspace-level dependencies.\n  - Replaced the heavy custom `setup-dart` action (which installs Java 17 and the full Flutter SDK, taking ~54 seconds) with the official, lightweight `dart-lang/setup-dart` action pinned to its secure release SHA (taking ~2 seconds).\n- **Removed Redundant Package Resolution (`scripts/fix_format.sh`)**: Removed the `flutter pub get` call before running `dart format`, as `dart format` is syntax-only and does not require package resolution.\n- **Natively Integrated Wireit Caching in CI (`.github/workflows/presubmit-lint.yml`, `.github/workflows/web_ci.yml`)**:\n  - Integrated the official, secure `google/wireit` caching action (`google/wireit@setup-github-actions-caching`) in `workspace-lint` and all four build jobs in `web_ci.yml` (`ci-renderers`, `ci-tools`, `ci-samples`, and `ci-other`).\n  - This native task-level caching avoids complex globbing patterns, prevents parallel cache key collision race conditions, and caches Next.js build outputs seamlessly.\n\n### Key Takeaways:\n- **Lightweight Formatting**: Bypassing `yarn install` and using the lightweight official Dart action reduced `format-check` from **4m 20s** to **1m 00s** (saving **3 minutes and 20 seconds** per run).\n- **Native Task-Level Caching**: Integrating the official `google/wireit` caching action successfully sped up `workspace-lint` by **1m 40s (35%)** and `ci-tools` by **1m 32s (46%)** compared to uncached runs, by natively caching and restoring compiled build artifacts directly at the individual task level.\n\n## Testing\n- Verified that all workflows execute successfully on CI and pass lint/formatting checks.\n- Verified that the `google/wireit` action correctly saves and restores task-level caches.",
+      "parents": [
+        "81accb19cace250e9202629a67d00685ec02386b"
+      ],
+      "tree": "f243849fc74121a65e4f8c89f0b6896e6be0af72"
+    },
+    {
+      "sha": "b5d09506644c649e4b68bc82fcfc4003855602ae",
+      "url": "https://github.com/a2ui-project/a2ui/commit/b5d09506644c649e4b68bc82fcfc4003855602ae",
+      "date": "2026-06-26T20:01:29Z",
+      "message": "feat(explorer): add integration tests for new example json files (#1702)\n\n* feat(explorer): add integration tests for new example json files in angular, lit, and react\n\n* Address review comments regarding query casting and class selectors",
+      "parents": [
+        "6c9b9e8e7b6d7859b2b2d22d129aa8dfbef864fd"
+      ],
+      "tree": "c04b15b924f958d6166515d77e363285f0345098"
+    },
+    {
+      "sha": "5d2da9c7837da6cc25d303aa04af94075a276191",
+      "url": "https://github.com/a2ui-project/a2ui/commit/5d2da9c7837da6cc25d303aa04af94075a276191",
+      "date": "2026-06-26T20:42:42Z",
+      "message": "Fix warnings for fix_format.sh (#1779)\n\n## Summary\nThis change adds a silent `dart pub get` step in `scripts/fix_format.sh` to resolve package dependencies prior to running `dart format`. This resolves warnings about missing includes in `analysis_options.yaml` (such as `package:lints/recommended.yaml`) when running the script in a clean tree, while maintaining lightweight and fast CI execution.\n\n## Changes\n- **`scripts/fix_format.sh`**:\n  - Inserted a silent `dart pub get >/dev/null 2>&1 || true` step prior to running `dart format`.\n  - Added a comprehensive comment detailing the reasoning behind the silent resolution, the path-detection behavior of the Dart SDK nested inside a Flutter SDK directory, and why the failure is suppressed to support lightweight, standalone Dart environments in CI.\n\n## Impact & Risks\n- **No Risks / Low Impact**: The step is fully silent and its failure is ignored (`|| true`). If `pub get` fails (e.g. in standalone Dart CI environments that lack the Flutter SDK), the script continues seamlessly, and the formatting check is completed correctly without affecting the build outcome.\n\n## Testing\n- Verified that running `./scripts/fix_format.sh` locally successfully resolves the workspace packages and formats the files without any package resolution warnings.\n- Tested that the exit codes and formatting checks remain fully functional.",
+      "parents": [
+        "b5d09506644c649e4b68bc82fcfc4003855602ae"
+      ],
+      "tree": "d17a8a65e6f78b766d4cf3aa858f8fd0a4a54ed8"
+    },
+    {
+      "sha": "55d8a8aae08e74b0cc4a98e3f4b7855986a10add",
+      "url": "https://github.com/a2ui-project/a2ui/commit/55d8a8aae08e74b0cc4a98e3f4b7855986a10add",
+      "date": "2026-06-27T20:38:28Z",
+      "message": "Restore the MCP Apps demo for Angular (#1780)\n\n* feat: scaffold new mcp_calculator Angular project and associated build artifacts\n\n* refactor: enable mcp_calculator build with wireit, update SDK dependencies, and streamline local development workflows.\n\n* refactor: update A2UI dependency path, implement robust JSON parsing, and optimize client initialization with promise-based caching\n\n* refactor: apply consistent formatting to import statements in pong-layout.ts\n\n* refactor: update pong-layout import path to use @a2ui/angular package\n\n* style: reformat imports in pong-layout.ts to match project conventions\n\n* feat: migrate package sources to PyPI and update a2ui-agent-sdk to 0.3.0 with a2ui-core integration\n\n* chore: upgrade prettier to version 3.8.4 in format script",
+      "parents": [
+        "5d2da9c7837da6cc25d303aa04af94075a276191"
+      ],
+      "tree": "3bc3853f3f17acb701abd00555018f5bfab0f32e"
+    },
+    {
+      "sha": "f9a9cf4a01e13a727f4ec9a102209f6982524fea",
+      "url": "https://github.com/a2ui-project/a2ui/commit/f9a9cf4a01e13a727f4ec9a102209f6982524fea",
+      "date": "2026-06-29T17:30:56Z",
+      "message": "ci: replace issue auto-assignment with needs-triage labeling (#1781)\n\n* ci: replace issue auto-assignment with needs-triage labeling\n\n* ci: update triage label name to status: needs triage\n\n* ci: use console.error and log full error object in triage script",
+      "parents": [
+        "55d8a8aae08e74b0cc4a98e3f4b7855986a10add"
+      ],
+      "tree": "dc2856b1567572b531aeb341585a8b20ecc86244"
+    },
+    {
+      "sha": "7199c5d5e0ee6ce1673ab258e1cea8bf97298214",
+      "url": "https://github.com/a2ui-project/a2ui/commit/7199c5d5e0ee6ce1673ab258e1cea8bf97298214",
+      "date": "2026-06-29T20:22:56Z",
+      "message": "Consolidate release automation script for a2ui-core and a2ui-agent-sdk (#1634)",
+      "parents": [
+        "f9a9cf4a01e13a727f4ec9a102209f6982524fea"
+      ],
+      "tree": "2f09114e12b3c970cb54964dad21c78cb0d7f008"
+    },
+    {
+      "sha": "f48903688d2486391e0cb1f7e111fe2447ab8d3a",
+      "url": "https://github.com/a2ui-project/a2ui/commit/f48903688d2486391e0cb1f7e111fe2447ab8d3a",
+      "date": "2026-06-29T21:48:10Z",
+      "message": "docs(spec): fix Button examples in v1.0 spec to use 'child' (#1790)",
+      "parents": [
+        "7199c5d5e0ee6ce1673ab258e1cea8bf97298214"
+      ],
+      "tree": "a9482fafbef228b3d9978076d6918d7741014f6e"
+    },
+    {
+      "sha": "a4f13e060cf3285afccccda21fbeebb217724b04",
+      "url": "https://github.com/a2ui-project/a2ui/commit/a4f13e060cf3285afccccda21fbeebb217724b04",
+      "date": "2026-06-29T23:27:34Z",
+      "message": "fix(eval): resolve catalog schema relative to common_types $id (#1792)\n\n## Summary\nThis change resolves a schema validation issue during `v0.9.1` evaluations where references to `catalog.json` from within `common_types.json` failed to resolve. Resolves #1789.\n\n## Changes\n* **`agent_sdks/python/a2ui_core/src/a2ui/core/validating/catalog_schema_validator.py`**:\n  * Added logic to dynamically resolve and register the catalog schema under the URI relative to the `common_types_schema`'s `$id` in the validator's registry.\n* **`eval/tests/test_scorers.py`**:\n  * Added a unit test `test_scorer_valid_json_v091` that validates a `v0.9.1` payload containing a component with a client-side function call.\n\n## Impact & risks\nNo breaking changes or risks. This is a backward-compatible fix to the Python validator in the A2UI Core SDK that restores correct validation behavior for the `v0.9.1` protocol version in evaluations.\n\n## Testing\n* Ran unit tests in `a2ui_core` and `a2ui_agent` to ensure no regressions.\n* Verified that the new `test_scorer_valid_json_v091` test in `eval/` fails when the fix is reverted and passes when the fix is applied.",
+      "parents": [
+        "f48903688d2486391e0cb1f7e111fe2447ab8d3a"
+      ],
+      "tree": "4bd3a19eb9fd9b8c3f1859ecc4a4f02de05bc92d"
+    },
+    {
+      "sha": "2c2e142c97abe85764e6a34c356784263eceb0a1",
+      "url": "https://github.com/a2ui-project/a2ui/commit/2c2e142c97abe85764e6a34c356784263eceb0a1",
+      "date": "2026-06-29T23:33:22Z",
+      "message": "refactor(express): support in-memory Catalog and A2uiCatalog in compiler suite (#1774)\n\nDecouple the A2UI Express compiler, decompiler, and prompt generator from physical filesystem catalog JSON paths. By refactoring `CatalogSchemaHelper`, the compiler suite now natively accepts and crawls in-memory `Catalog` and `A2uiCatalog` models, alongside legacy physical file paths and raw JSON dictionaries.\n\n- Update `CatalogSchemaHelper` constructor to accept a polymorphic `catalog` parameter.\n- Pass polymorphic parameter through `ExpressCompiler`, `ExpressDecompiler`, `ExpressPromptGenerator`, and `parse_express_response`.\n- Extract raw schemas directly from structured `Catalog` and `A2uiCatalog` models.\n- Add robust unit tests covering all polymorphic types, error paths (ValueError/TypeError), and `catalog_path` behavior.",
+      "parents": [
+        "a4f13e060cf3285afccccda21fbeebb217724b04"
+      ],
+      "tree": "b4064a416bab6f974aa0010fd8e6bf99c38370e9"
+    },
+    {
+      "sha": "89d42f0747c9ee45f56361726e46e6c97ac94199",
+      "url": "https://github.com/a2ui-project/a2ui/commit/89d42f0747c9ee45f56361726e46e6c97ac94199",
+      "date": "2026-06-30T16:36:57Z",
+      "message": "fix(web_core): support JSON Pointer escaping (RFC 6901) in DataModel (#1796)\n\n## Summary\nThis change adds support for standard JSON Pointer escaping (RFC 6901) to the TypeScript `DataModel` implementation. Specifically, it unescapes `~1` to `/` and `~0` to `~` during path parsing.\n\n## Changes\n- Updated `parsePath` in `renderers/web_core/src/v0_9/state/data-model.ts` to map over split path segments and replace `~1` with `/` and `~0` with `~`.\n- Added a new test suite `JSON Pointer Escaping (RFC 6901)` in `renderers/web_core/src/v0_9/state/data-model.test.ts` to verify correct handling of:\n  - Escaped slashes (`~1`)\n  - Escaped tildes (`~0`)\n  - Mixed escaped characters\n\n## Impact & Risks\n- **Low risk**: The change only affects path parsing by unescaping standard JSON Pointer escape sequences. Existing paths that do not contain `~0` or `~1` remain unaffected.\n- **Parity**: This brings the TypeScript implementation in line with the Python SDK implementation of `DataModel`.",
+      "parents": [
+        "2c2e142c97abe85764e6a34c356784263eceb0a1"
+      ],
+      "tree": "abad2f5c3a164d2727d16b418f6d9f2038e1341a"
+    },
+    {
+      "sha": "30d98e5f103da90519b7c4b37208c09418f8fa64",
+      "url": "https://github.com/a2ui-project/a2ui/commit/30d98e5f103da90519b7c4b37208c09418f8fa64",
+      "date": "2026-06-30T16:47:28Z",
+      "message": "Add workflow that auto-flags issues and PRs that need attention. (#1801)",
+      "parents": [
+        "89d42f0747c9ee45f56361726e46e6c97ac94199"
+      ],
+      "tree": "fe818d2c3e96627e8565a44e0b93c75aca2f29cf"
+    },
+    {
+      "sha": "c7697f73f9d0c6db64f2caa5c2109c69eb498f86",
+      "url": "https://github.com/a2ui-project/a2ui/commit/c7697f73f9d0c6db64f2caa5c2109c69eb498f86",
+      "date": "2026-06-30T18:02:24Z",
+      "message": "Fix script to avoid adding label 'triage: flag' twice and to label only external PRs. (#1803)",
+      "parents": [
+        "30d98e5f103da90519b7c4b37208c09418f8fa64"
+      ],
+      "tree": "dfd01843f48af0db19e6fb26fbd67d6c96134b89"
+    },
+    {
+      "sha": "8f06d1485cab85d3ad5d73e3e2c6df9f90616078",
+      "url": "https://github.com/a2ui-project/a2ui/commit/8f06d1485cab85d3ad5d73e3e2c6df9f90616078",
+      "date": "2026-06-30T18:50:09Z",
+      "message": "Remove comments to avoid notification noise. (#1805)",
+      "parents": [
+        "c7697f73f9d0c6db64f2caa5c2109c69eb498f86"
+      ],
+      "tree": "92bb1cf98be8f16bae28b436e40efdb893326164"
+    },
+    {
+      "sha": "ec366ebb079497775353b4edaf750097bb114dd4",
+      "url": "https://github.com/a2ui-project/a2ui/commit/ec366ebb079497775353b4edaf750097bb114dd4",
+      "date": "2026-06-30T19:47:50Z",
+      "message": "Consolidate repository dependencies and lockfiles into a single workspace-level uv.lock (#1804)\n\n* Consolidate repository dependencies and lockfiles into a single workspace-level uv.lock\n\n* Promote pyink and pytest to project dev-dependencies and simplify CI execution commands\n\n* Update package sources from internal registry to PyPI in lockfile and configuration files\n\n* Apply project-wide formatting consistency by updating indentation to two spaces\n\n* Simplify CI workflow steps by removing working-directory attributes in favor of explicit path references\n\n* ci: add uv sync step to workflows and update sample validation to include all packages\n\n* Update test execution in CI to use specific uv packages",
+      "parents": [
+        "8f06d1485cab85d3ad5d73e3e2c6df9f90616078"
+      ],
+      "tree": "689d9f1c0bcc6bb6b237b1741a4b45d4eeec0638"
+    },
+    {
+      "sha": "d3265f28136e5a840572b54722de32a5a1aa459d",
+      "url": "https://github.com/a2ui-project/a2ui/commit/d3265f28136e5a840572b54722de32a5a1aa459d",
+      "date": "2026-06-30T23:48:01Z",
+      "message": "Lower minimum Python version requirement to 3.10 (#1808)",
+      "parents": [
+        "ec366ebb079497775353b4edaf750097bb114dd4"
+      ],
+      "tree": "ddf0a3c19bc637acc4a4ffc3ab0ddb8b2894e829"
+    },
+    {
+      "sha": "6f576066c971631bad6ca27795db3f0a0f376d54",
+      "url": "https://github.com/a2ui-project/a2ui/commit/6f576066c971631bad6ca27795db3f0a0f376d54",
+      "date": "2026-07-01T16:31:25Z",
+      "message": "Use uv workspace for release and format tooling (#1814)\n\nTiny follow up on https://github.com/a2ui-project/a2ui/issues/1800\n\nTightly control versions by relying on workspace instead of introducing tooling ad-hoc (with uncontrolled versions) through `--with` flags or `uv tool install`. This is done by introducing a `release` dependency group for doing releases at the workspace level.\n\nTAG=agy\nCONV=98ec8ff9-b1a6-4c2b-a42f-eda02cd872d3",
+      "parents": [
+        "d3265f28136e5a840572b54722de32a5a1aa459d"
+      ],
+      "tree": "8e2e314c68c2f7564c2b8dfc542eac2d07dc6f7b"
+    },
+    {
+      "sha": "dc2d6152c23083bf1b94b3ffdb7ca777613fedc2",
+      "url": "https://github.com/a2ui-project/a2ui/commit/dc2d6152c23083bf1b94b3ffdb7ca777613fedc2",
+      "date": "2026-07-01T16:35:00Z",
+      "message": "Keep the Python package versions in sync with the released ones (#1807)\n\n* Bump core and agent package versions\n\n* Add pre-release validation\n\n* Get the script directory in a portable way",
+      "parents": [
+        "6f576066c971631bad6ca27795db3f0a0f376d54"
+      ],
+      "tree": "133b1e4fc9e72728319bdd4d175683392c82f436"
+    },
+    {
+      "sha": "89f3513e7af27d807899ff0aba546f0271039898",
+      "url": "https://github.com/a2ui-project/a2ui/commit/89f3513e7af27d807899ff0aba546f0271039898",
+      "date": "2026-07-01T18:01:18Z",
+      "message": "Clarify specifications for auto-flagging script. (#1817)",
+      "parents": [
+        "dc2d6152c23083bf1b94b3ffdb7ca777613fedc2"
+      ],
+      "tree": "64808a09e2312af554a21a3e77dd63c1191e86c3"
+    },
+    {
+      "sha": "dc8665b403784983da349ee9c5df2b80c1a88a9b",
+      "url": "https://github.com/a2ui-project/a2ui/commit/dc8665b403784983da349ee9c5df2b80c1a88a9b",
+      "date": "2026-07-01T20:14:01Z",
+      "message": "Rename labels and make implementation and test coverage more solid. (#1819)",
+      "parents": [
+        "89f3513e7af27d807899ff0aba546f0271039898"
+      ],
+      "tree": "ae63d1116ebfba5b3876cea82f6c66f84dd9b515"
+    },
+    {
+      "sha": "2e15d64a72216eb3346edf13d2939cefacf23aae",
+      "url": "https://github.com/a2ui-project/a2ui/commit/2e15d64a72216eb3346edf13d2939cefacf23aae",
+      "date": "2026-07-01T21:06:46Z",
+      "message": "Rename indexSystemFunction to IndexSystemFunction (#1811)\n\nRename indexSystemFunction definition and its references to use upper camel case, matching the naming style of other declarations in common_types.json.\n\nFixes #1809\n\nTAG=agy\nCONV=ffb66730-be2b-43cf-9a56-43d5163bc9e0\n\nCo-authored-by: Greg Spencer <gspencergoog@users.noreply.github.com>",
+      "parents": [
+        "dc8665b403784983da349ee9c5df2b80c1a88a9b"
+      ],
+      "tree": "b43ca8181899cb0e5a36dea3a6b48efe6790e26d"
+    },
+    {
+      "sha": "de9fcc74eb3b4be29d16a93b5f68d8a9fb289e61",
+      "url": "https://github.com/a2ui-project/a2ui/commit/de9fcc74eb3b4be29d16a93b5f68d8a9fb289e61",
+      "date": "2026-07-01T22:04:04Z",
+      "message": "feat: update the Angular MCP Apps demo to A2UI v0_9. (#1786)\n\n* feat: update the Angular MCP Apps demo to A2UI v0_9.\n\n* docs: remove deprecated Pong v0.9 migration design document\n\n* style: apply consistent code formatting and styling across configuration and component files\n\n* feat: add VERSION_0_8 support to agent schema manager initialization\n\n* refactor: explicitly handle v0.8 and v0.9 A2UI message versions during extraction and surface identification\n\n* refactor: remove system:a2ui_version key from agent metadata map\n\n* refactor: replace hardcoded catalog ID with shared constant and add Zod schemas to catalog components\n\n* feat: add v0.9 version field to MCP messages and implement silent text message handling in chat service\n\n* feat: update DEMO_CATALOG with new Button and Snackbar components and a defined McpAppSchema\n\n* refactor: remove trailing newline from catalog component registration\n\n* refactor: update import path in test_convert_docs and add package init file\n\n* Revert \"refactor: update import path in test_convert_docs and add package init file\"\n\nThis reverts commit 21d4e704a00ac101d71f0eea1322c3dac939f860.\n\n* test: add script directory to sys.path to resolve convert_docs import in tests",
+      "parents": [
+        "2e15d64a72216eb3346edf13d2939cefacf23aae"
+      ],
+      "tree": "5d7fc826c9132067d5b4c28d447f8d9da424c2e5"
+    },
+    {
+      "sha": "cc248fc7c03b976d9fc14bf6c4745aa7232aff9b",
+      "url": "https://github.com/a2ui-project/a2ui/commit/cc248fc7c03b976d9fc14bf6c4745aa7232aff9b",
+      "date": "2026-07-01T22:51:07Z",
+      "message": "Migrate docs workflow to use uv and local python setup action (#1824)\n\n* Migrate docs workflow to use uv and local python setup action\n\n* Update lychee configuration to ignore placeholder URLs and virtual environment directories\n\n* Add pyproject.toml to docs workflow trigger paths\n\n* Remove via.placeholder.com from lychee link checker exclusions\n\n* Include lychee.toml in documentation workflow trigger paths",
+      "parents": [
+        "de9fcc74eb3b4be29d16a93b5f68d8a9fb289e61"
+      ],
+      "tree": "38a90f98956d4e60c7690704f26c1307a3e0d42e"
+    },
+    {
+      "sha": "eb883f9c38acfa1855e6d6764cfa66a54db93467",
+      "url": "https://github.com/a2ui-project/a2ui/commit/eb883f9c38acfa1855e6d6764cfa66a54db93467",
+      "date": "2026-07-01T23:12:10Z",
+      "message": "Add section for issue triage. (#1821)",
+      "parents": [
+        "cc248fc7c03b976d9fc14bf6c4745aa7232aff9b"
+      ],
+      "tree": "2a439c46f17d094efb9a5f2cb3e9635c7df506b3"
+    },
+    {
+      "sha": "13da87e9565b58293d8486ad4d4ffde4506bb128",
+      "url": "https://github.com/a2ui-project/a2ui/commit/13da87e9565b58293d8486ad4d4ffde4506bb128",
+      "date": "2026-07-02T00:33:08Z",
+      "message": "Standardize Python namespace packages to PEP 420 (#1815)\n\nCurrently we use a legacy `pkgutil` style namespace packages which conflicts with PEP 420. This prevents unified module resolution when both package sources are in the search path.\n\nThis is needed for mypy (towards https://github.com/a2ui-project/a2ui/issues/1614).\n\n## Minimal example of the problem\n\nThe following is copied verbatim from agy.\n\nTo illustrate with a minimal example why it is a problem:\n\nImagine we have two separate packages in a monorepo that share the same namespace `ns`:\n1.  `pkg_a` (uses **legacy** namespace style with `__init__.py`).\n2.  `pkg_b` (uses **modern PEP 420** namespace style without `__init__.py`).\n\n```text\npkg_a/\n└── src/\n    └── ns/\n        ├── __init__.py  # Legacy: uses pkgutil.extend_path\n        └── module_a.py\n\npkg_b/\n└── src/\n    └── ns/\n                         # Modern: NO __init__.py\n        └── module_b.py\n```\n\nThe legacy `ns/__init__.py` in `pkg_a` contains:\n```python\n# pkg_a/src/ns/__init__.py\nfrom pkgutil import extend_path\n__path__ = extend_path(__path__, __name__)\n```\n\n---\n\n### The Problem with mypy (Static Analysis)\n\nWhen you run `mypy`, you tell it where to look for source code using `mypy_path`:\n```toml\nmypy_path = \"pkg_a/src:pkg_b/src\"\n```\n\nWhen `mypy` encounters `import ns.module_b`:\n\n1.  It scans `mypy_path` in order.\n2.  In `pkg_a/src`, it finds the directory `ns/`.\n3.  Because `ns/` contains an `__init__.py` file, `mypy` assumes `ns` is a **regular package** (not a namespace package).\n4.  Once `mypy` decides `ns` is a regular package, it stops looking for other directories named `ns` in the rest of `mypy_path`.\n5.  It looks inside `pkg_a/src/ns/` for `module_b.py`, fails to find it, and throws an error:\n    ```text\n    error: Module \"ns\" has no attribute \"module_b\"\n    ```\n\n`mypy` cannot execute the runtime Python code `pkgutil.extend_path()` to dynamically merge the directories, so it relies entirely on the presence or absence of `__init__.py` to decide how to resolve modules.\n\n---\n\n### The Problem at Runtime (Python)\n\nIf the search order is reversed (e.g., `PYTHONPATH=\"pkg_b/src:pkg_a/src\"`):\n\n1.  Python looks in `pkg_b/src`, finds `ns/` without `__init__.py`, and initializes it as a **native namespace package** portion.\n2.  It then looks in `pkg_a/src`, finds `ns/`, and treats it as another portion.\n3.  However, because `pkg_a/src/ns/` contains `__init__.py`, Python will execute it. In some environment configurations, executing `__init__.py` inside a native namespace portion can trigger warnings or cause Python to fail to find modules in other portions that were resolved before it, as the package structure becomes ambiguous (is it a namespace or a regular package?).\n\n### The Solution\n\nBy removing `ns/__init__.py` from `pkg_a`, both packages become PEP 420 native namespace packages. `mypy` (and Python) will immediately recognize `ns` as a namespace package and will scan **all** directories named `ns` in the search path to build the complete module map, resolving both `ns.module_a` and `ns.module_b` successfully.\n\n## Breaking Changes\n\nThis change removes attributes defined at the root `a2ui` namespace level.\n\nSpecifically, `a2ui.__version__` is no longer available. Consumers accessing the version via `import a2ui; a2ui.__version__` will encounter an AttributeError. To fix this, consumers should import the version from the submodule: `from a2ui.version import __version__`.\n\nTAG=agy\nCONV=f0f6116c-47f0-466b-af69-e8d4ecabedd6",
+      "parents": [
+        "eb883f9c38acfa1855e6d6764cfa66a54db93467"
+      ],
+      "tree": "11d59f31689dd8cf9e8fe0e50728aeb602cf30d8"
+    },
+    {
+      "sha": "8ac00ca0a59103cb899ec832b9f75d47fa2f4251",
+      "url": "https://github.com/a2ui-project/a2ui/commit/8ac00ca0a59103cb899ec832b9f75d47fa2f4251",
+      "date": "2026-07-02T00:38:06Z",
+      "message": "Enable typechecks for a2ui_core (#1816)\n\n* Enable typechecks for a2ui_core\n\n- Fixed a bug in `MessageProcessor.get_client_capabilities` where programmatically created catalogs (which have no JSON schema and return `None` for `catalog_schema`) were exporting `None` into the `inlineCatalogs` list, violating the protocol.\n\nTAG=agy\nCONV=f0f6116c-47f0-466b-af69-e8d4ecabedd6\n\n* Address review feedback: use TypeAdapter and defensive getattr\n\n- Updated `catalog_schema_validator.py` to use Pydantic's `TypeAdapter` with `extra=\"forbid\"` during validation, replacing the dynamic subclassing workaround and resolving the mypy ignore comments.\n- Updated `message_processor.py` to defensively retrieve `catalog_id` and `catalog_schema` using `getattr` to prevent potential `AttributeError`s at runtime if duck-typed objects are passed.\n\nTAG=agy\nCONV=f0f6116c-47f0-466b-af69-e8d4ecabedd6\n\n* Optimize validation: cache TypeAdapter on ComponentImplementation\n\n- Added lazy-initialized `type_adapter` property to `ComponentImplementation` to cache the Pydantic `TypeAdapter` instance.\n- Updated `CatalogSchemaValidator` to use the cached adapter instead of reconstructing it on every component validation, avoiding repeat initialization overhead.\n- Removed unused `TypeAdapter` import from `catalog_schema_validator.py`.\n\nTAG=agy\nCONV=f0f6116c-47f0-466b-af69-e8d4ecabedd6\n\n* Use future annotations in catalog_schema_validator.py\n\n- Added `from __future__ import annotations` to the top of `catalog_schema_validator.py` to enable postponed evaluation of type annotations.\n- Removed string literal quotes from all `RefFieldsTuple` annotations, resolving the forward references cleanly.\n\nTAG=agy\nCONV=f0f6116c-47f0-466b-af69-e8d4ecabedd6\n\n* Use TypeAlias for centralized schema version typing\n\n- Updated `constants.py` to define `SPEC_VERSION: Final = \"v0.9\"` (for runtime default values) and `SPEC_VERSION_TYPE: TypeAlias = Literal[\"v0.9\"]` (for type annotations).\n- Updated the schema generator `generate_schemas.py` to import both constants and apply them to generated message models (`version: SPEC_VERSION_TYPE = SPEC_VERSION`).\n- Regenerated all schemas and updated tests.\n- This resolves the mypy limitation where imported Final constants cannot be used inside `Literal[...]` type parameters.\n\nTAG=agy\nCONV=f0f6116c-47f0-466b-af69-e8d4ecabedd6",
+      "parents": [
+        "13da87e9565b58293d8486ad4d4ffde4506bb128"
+      ],
+      "tree": "5365648fcdf7206c19fa617ce7e4aa51cc04c009"
+    },
+    {
+      "sha": "25beaf083c3a7a8ff7169cf88c986db9d3d987ab",
+      "url": "https://github.com/a2ui-project/a2ui/commit/25beaf083c3a7a8ff7169cf88c986db9d3d987ab",
+      "date": "2026-07-06T14:27:22Z",
+      "message": "Improve script that flags issues and PRs for triage. (#1904)",
+      "parents": [
+        "8ac00ca0a59103cb899ec832b9f75d47fa2f4251"
+      ],
+      "tree": "20a0e83c128da3ac128d4c573536c4b29db9419b"
+    },
+    {
+      "sha": "958afea490b4be08e5de718ca28c560a1f44344f",
+      "url": "https://github.com/a2ui-project/a2ui/commit/958afea490b4be08e5de718ca28c560a1f44344f",
+      "date": "2026-07-06T16:38:30Z",
+      "message": "Consolidate python CI jobs (#1910)\n\nNow that we use a uv workspace (https://github.com/a2ui-project/a2ui/pull/1814) we can simplify this quite a lot.\n\nTAG=agy\n\nCONV=14bfb759-2e1b-4e01-bd26-758c333ce23d\n\nCo-authored-by: Nan Yu <nanyu@google.com>",
+      "parents": [
+        "25beaf083c3a7a8ff7169cf88c986db9d3d987ab"
+      ],
+      "tree": "dde2fde47e4058f0d43b7f72ce5aec67024a63ab"
+    }
+  ]
+}

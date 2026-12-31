@@ -1,0 +1,77 @@
+{
+  "triple": [
+    {
+      "sha": "ea3b52b0c5d7be041bf469904de14c8590a9bc1d",
+      "url": "https://github.com/LQH-2011/start.lqh2011.com/commit/ea3b52b0c5d7be041bf469904de14c8590a9bc1d",
+      "date": "2026-08-16T07:09:51Z",
+      "message": "fix: backfill the status comment when a PR opens after its preview was built\n\nBug (PR #43): pushing a branch deploys a preview BEFORE the PR exists, so\nthe deployment_status run aliases fine but the comment step finds no PR and\nskips ('No PR found for commit ...'). Opening the PR later fires no new\ndeployment_status event, so the comment stayed missing until the next push.\n\nFix:\n- on: pull_request (types: opened, reopened) triggers a backfill job that\n  finds the newest ready Vercel preview for the PR head and posts the status\n  comment (skips when no deployment/not ready yet - the deployment_status\n  event comments when the build finishes)\n- extract the comment body+upsert into scripts/preview-status-comment.sh,\n  used by both the deployment_status comment step and the backfill job\n  (one source of truth; upsert keeps ONE comment per PR)\n- permissions add contents: read for actions/checkout\n\nVerified: actionlint, bash -n, stub-executed script unit tests (POST/PATCH/\ndupes/failure body), comment-step end-to-end, backfill paths (ready -> posts,\nqueued -> skips, none -> skips). 17/17 passed.",
+      "parents": [
+        "b6b424c973c0973fa5b8026fc1350714988e95e5"
+      ],
+      "tree": "969529811cf9a4483ab3a965330e7f3b073e2c5a"
+    },
+    {
+      "sha": "a453d60afc5f3f799be08dc1ba58c333366b6306",
+      "url": "https://github.com/LQH-2011/start.lqh2011.com/commit/a453d60afc5f3f799be08dc1ba58c333366b6306",
+      "date": "2026-08-16T07:59:24Z",
+      "message": "ci: address CodeRabbit round-2 on the comment backfill\n\n- select the first deployment (newest-first) whose LATEST status is\n  success/ready instead of blindly taking the newest deployment: a failed\n  or queued retry for the same commit must not hide an older ready preview\n- downgrade pull-requests to read (comments go through the issues API;\n  pull-requests: write was overly broad)\n- share the vercel-preview-alias concurrency group with the backfill job\n  (cancel-in-progress: false) so it can never race the alias run's comment\n  upsert and never cancels an active alias assignment\n\nVerified: actionlint, bash -n, stub-executed (script units, comment step,\nbackfill incl. newest-failed/older-ready -> older URL). 16/16 passed.",
+      "parents": [
+        "ea3b52b0c5d7be041bf469904de14c8590a9bc1d"
+      ],
+      "tree": "5860f658a220acce5487bfff3464b1465ce2b209"
+    },
+    {
+      "sha": "429fa2fe79d3c984eeaa8716a6f15715cd58d8e6",
+      "url": "https://github.com/LQH-2011/start.lqh2011.com/commit/429fa2fe79d3c984eeaa8716a6f15715cd58d8e6",
+      "date": "2026-08-16T09:01:37Z",
+      "message": "fix: restore pull-requests: write for the PR status comment\n\nCodeRabbit round-2 (a453d60) hardened pull-requests write->read in both\npermission blocks, which silently broke comment CREATION on PRs: the\nGITHUB_TOKEN 403s with 'Resource not accessible by integration' when\nPOSTing a new issue comment to a pull request with read-only\npull-requests, while PATCHing an existing comment still works. So every\nPR that already had a status comment kept updating fine and the\nregression went unnoticed until a PR with no prior comment (PR #45)\ncame along.\n\nVerified empirically on 2026-08-16: a minimal workflow with\npull-requests: write + issues: write successfully POSTs the comment;\nwith pull-requests: read it fails deterministically on both\ndeployment_status and pull_request events.",
+      "parents": [
+        "10cb8d12cc02846b0ed4975062bdbfe6c50589c5"
+      ],
+      "tree": "f226c676f4331d7f1866e51e74c3366a5d2be649"
+    }
+  ],
+  "intervening": [
+    {
+      "sha": "28e64fa63460cc8c8d3c0b6e299afcd235a5846d",
+      "url": "https://github.com/LQH-2011/start.lqh2011.com/commit/28e64fa63460cc8c8d3c0b6e299afcd235a5846d",
+      "date": "2026-08-16T08:05:50Z",
+      "message": "Merge pull request #44 from LQH-2011/fix/comment-backfill-pr-open\n\nfix: backfill status comment when a PR opens after its preview was built",
+      "parents": [
+        "b6b424c973c0973fa5b8026fc1350714988e95e5",
+        "a453d60afc5f3f799be08dc1ba58c333366b6306"
+      ],
+      "tree": "5860f658a220acce5487bfff3464b1465ce2b209"
+    },
+    {
+      "sha": "6b034ae8c2cc86eeb4d77cbcd9d9311715f27340",
+      "url": "https://github.com/LQH-2011/start.lqh2011.com/commit/6b034ae8c2cc86eeb4d77cbcd9d9311715f27340",
+      "date": "2026-08-16T08:50:12Z",
+      "message": "ci: add smoke-test CI (inline JS check, API unit tests, Playwright UI tests)\n\nThe page is a single self-contained index.html with no build step, so a\ntypo in an inline script or a broken mode state machine ships straight to\nproduction with no automated net — CodeRabbit (static review) is the only\ngate. This adds a regression net:\n\n- scripts/check-inline-js.js: extracts every inline <script> block and runs\n  node --check on it (npm run check) — a parse gate before anything else.\n- tests/api/api.test.js (node --test): auth/CORS/token/validation tests for\n  the Vercel handlers with no database required; the DB path is exercised\n  only as far as the auth gate + deterministic 500 db_error.\n- tests/ui/smoke.spec.js (@playwright/test): headless Chromium drives the\n  mode state machine (aaa/t/s/l/e/backspace/escape), theme, engines, URL\n  opener + scheme rejection, history dropdown, timer, bookmark add/delete,\n  global shortcuts, the r-reload submode handshake, and the auth gate.\n  Served from scripts/static-server.js on 127.0.0.1 so the sync module takes\n  its same-origin fallback — no real API, no CORS, no flakiness.\n- .github/workflows/ci.yml: runs check + API tests + UI tests (chromium\n  only) on every PR and push to main; uploads the Playwright report on\n  failure. Least-privilege permissions (contents: read).\n\nVerified locally: 11/11 API tests, 15/15 UI tests across repeated runs.",
+      "parents": [
+        "28e64fa63460cc8c8d3c0b6e299afcd235a5846d"
+      ],
+      "tree": "a4b2050b9d125a9e451ea0be644b6b4fe9f08643"
+    },
+    {
+      "sha": "738cd52bcb01a23539e231945e177ed6089351bf",
+      "url": "https://github.com/LQH-2011/start.lqh2011.com/commit/738cd52bcb01a23539e231945e177ed6089351bf",
+      "date": "2026-08-16T08:58:59Z",
+      "message": "chore: temporary permission diagnostic workflow",
+      "parents": [
+        "6b034ae8c2cc86eeb4d77cbcd9d9311715f27340"
+      ],
+      "tree": "e0788b5d45df076f9b50a00a554481377266b23a"
+    },
+    {
+      "sha": "10cb8d12cc02846b0ed4975062bdbfe6c50589c5",
+      "url": "https://github.com/LQH-2011/start.lqh2011.com/commit/10cb8d12cc02846b0ed4975062bdbfe6c50589c5",
+      "date": "2026-08-16T09:00:44Z",
+      "message": "chore: perm test with pull-requests: write",
+      "parents": [
+        "738cd52bcb01a23539e231945e177ed6089351bf"
+      ],
+      "tree": "a0bc80a5ef9642b38eb79e5236bb19a2d5f06ed3"
+    }
+  ]
+}

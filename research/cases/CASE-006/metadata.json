@@ -1,0 +1,90 @@
+{
+  "repository": "bauer-group/LIB-BG-MCPCore",
+  "repository_url": "https://github.com/bauer-group/LIB-BG-MCPCore",
+  "primary_language": "Python",
+  "stars": 0,
+  "archived": false,
+  "fork": false,
+  "default_branch": "main",
+  "collection_timestamp": "2026-12-31T00:06:15.368080+00:00",
+  "workflow_path": ".github/workflows/teams-notifications.yml",
+  "workflow_name": "📢 Teams Notifications",
+  "relevant_trigger": [
+    "push",
+    "pull_request",
+    "release",
+    "issues",
+    "workflow_run",
+    "workflow_dispatch",
+    "workflow_call"
+  ],
+  "c0_workflow_path": ".github/workflows/teams-notifications.yml",
+  "original_configuration": {
+    "permissions": {
+      "workflow": null
+    },
+    "checkout": {}
+  },
+  "hardened_configuration": {
+    "permissions": {
+      "workflow": {}
+    },
+    "checkout": {}
+  },
+  "corrected_configuration": {
+    "permissions": {
+      "workflow": null
+    },
+    "checkout": {}
+  },
+  "pre_correction": {
+    "permissions": {
+      "workflow": {}
+    },
+    "checkout": {}
+  },
+  "intermediate_count": 13,
+  "c0_sha": "b4c94776af8aa1f20175421aa06c4956d906e359",
+  "c0_url": "https://github.com/bauer-group/LIB-BG-MCPCore/commit/b4c94776af8aa1f20175421aa06c4956d906e359",
+  "c0_date": "2026-06-01T08:59:42Z",
+  "c0_message": "feat: added the config-driven extensions layer (prompts + resources)\n\nGeneralised bg-shlink-mcp's extensions subsystem into a reusable, profile-driven\nlayer that sits on top of the tool surface.\n\n* extensions/config.py - strict schema for an operator-defined catalogue\n  (prompts + resources). The resource URI scheme is no longer hardcoded to\n  shlink:// (any `<scheme>://` is accepted). prompts validate that template\n  placeholders match declared arguments; resources validate URI <-> backend-path\n  placeholder parity.\n* extensions/prompts.py - prompt templates become FastMCP prompts with a\n  synthesised signature (no exec).\n* extensions/resources.py - GET-backed resources / resource templates. Hardened\n  vs the original: the call goes through UpstreamClient (so the outbound auth\n  resolver applies) instead of a raw httpx client.\n* Profile gained an optional `extensions` ref; the assembler loads + registers\n  it after the tool surface. Lives in core (only fastmcp + httpx).\n\nDeferred to Phase 5 (Shlink migration): the bulk export-TASKS. Those are bespoke\nbusiness logic (the short_urls exporter) and will be built as a pluggable\nexporter against Shlink's real catalogue rather than generalised blind now.\n\nProfile schema.json regenerated. 69 tests green; ruff + mypy --strict clean\nacross 48 source files.",
+  "c1_sha": "f72f3540c342f49f75e5a39b6362b65bf9cd32ad",
+  "c1_url": "https://github.com/bauer-group/LIB-BG-MCPCore/commit/f72f3540c342f49f75e5a39b6362b65bf9cd32ad",
+  "c1_date": "2026-06-01T10:28:55Z",
+  "c1_message": "ci: documented and hardened the GitHub Actions workflows\n\nThe workflows were ported structurally but under-documented, and two checks the\nbg-github-actions standard requires were missing. Reworked all seven to a\nprofessional standard.\n\n* Every workflow now opens with a WHAT / WHEN / PRODUCES / REQUIREMENTS /\n  PERMISSIONS header, and its triggers, permissions, inputs, and steps are\n  commented inline - including the rationale for pull_request_target on the\n  labeler + AI-summary workflows (write token for forks, no PR-code execution).\n* tests.yml: added the missing explicit `permissions: contents: read`,\n  `timeout-minutes` on both jobs, a `concurrency` group that cancels superseded\n  runs, and `fail-fast: false` on the extras matrix.\n* teams-notifications.yml: `permissions: {}` - an outbound webhook needs no repo\n  write scope (least privilege made explicit).\n* Documented what each automation-templates reusable workflow does, why each\n  permission scope is granted, and which secrets flow via `secrets: inherit`.\n\nYAML validated for all seven; no change to pipeline behaviour.",
+  "c1_pr_url": null,
+  "c2_sha": "433604ae1d8c6d1d5d176f862bede8dbaa87962a",
+  "c2_url": "https://github.com/bauer-group/LIB-BG-MCPCore/commit/433604ae1d8c6d1d5d176f862bede8dbaa87962a",
+  "c2_date": "2026-06-01T13:12:52Z",
+  "c2_message": "fix(ci): removed permissions:{} that broke the Teams workflow call\n\nThe teams-notifications caller pinned `permissions: {}` (a wrongly-applied\nleast-privilege \"improvement\"). The reusable automation-templates workflow\nrequests actions/contents/issues/pull-requests: read, so denying all scopes made\nevery run a startup_failure (\"requesting 'read' but only allowed 'none'\").\n\nNocoDB_SimpleClient has no permissions block here (it inherits the default token\nscopes the reusable workflow needs). Restored that, with a comment explaining why\nthe block must not be added.",
+  "c2_pr_url": null,
+  "days_until_correction": 0.113854,
+  "key": "433604ae1",
+  "affected_job": "notify-teams",
+  "affected_step": "Reusable teams-notifications call",
+  "triggering_context": "Notification events including upstream workflow completion",
+  "expected_functionality": "Start the reusable notification workflow",
+  "observed_failure": "Startup rejection of requested read scopes",
+  "modification_source": "Documented least privilege change",
+  "regression_category": "Reusable workflow integration",
+  "correction_type": "Complete revert",
+  "security_property_after_correction": "Fully reverted",
+  "causal_explanation": "Caller permissions were empty while the callee requested reads. C2 removes the empty block and relies on inherited scopes.",
+  "alternative_explanations": "The remote callee references mutable main. No earlier successful run was returned. Historical inherited permissions are unknown.",
+  "case_id": "CASE-006",
+  "hardening_category": "GITHUB_TOKEN permissions",
+  "structural_pattern": "permission rollback",
+  "affected_operation": "Start the reusable notification workflow",
+  "intended_security_property": "Deny all caller scopes.",
+  "evidence_type": "Corrective commit and interval run",
+  "evidence_url": "https://github.com/bauer-group/LIB-BG-MCPCore/commit/433604ae1d8c6d1d5d176f862bede8dbaa87962a",
+  "evidence_excerpt": "fix(ci): removed permissions:{} that broke the Teams workflow call\n\nThe teams-notifications caller pinned `permissions: {}` (a wrongly-applied\nleast-privilege \"improvement\"). The reusable automation-templates workflow\nrequests actions/contents/issues/pull-requests: read, so denying all scopes made\nevery run a startup_failure (\"requesting 'read' but only allowed 'none'\").\n\nNocoDB_SimpleClient has no permissions block here (it inherits the default token\nscopes the reusable workflow needs). Restored that, with a comment explaining why\nthe block must not be added.",
+  "interval_run": "https://github.com/bauer-group/LIB-BG-MCPCore/actions/runs/26756913083",
+  "issue_url": null,
+  "confidence_level": "High",
+  "reproducibility_assessment": "Historical evidence only. No controlled reproduction.",
+  "inclusion_status": "Accepted",
+  "exclusion_reason": null,
+  "manual_review_status": "Single analyst, documented attribution",
+  "later_success": "https://github.com/bauer-group/LIB-BG-MCPCore/actions/runs/26757104241"
+}

@@ -1,0 +1,97 @@
+{
+  "triple": [
+    {
+      "sha": "72f19ce30ded21693e7006518806a442c4266cac",
+      "url": "https://github.com/fespino/resgraph/commit/72f19ce30ded21693e7006518806a442c4266cac",
+      "date": "2026-07-27T10:37:08Z",
+      "message": "ci: TruffleHog secret scan, OSV dependency scan, bandit, dependabot\n\nPinned action SHAs, --only-verified TruffleHog with PR-diff scanning,\nchecksum-verified osv-scanner binary, staggered weekly crons,\nconcurrency cancel-in-progress, job timeouts.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
+      "parents": [
+        "b3b04b10d93d2a08ea23de1f28659280ac7b96bb"
+      ],
+      "tree": "148f7da29cc85b71e9b7c3751535dd62fa2fb85e"
+    },
+    {
+      "sha": "435e4e062837ad5d9d7dfe14ba3a25b829d0b363",
+      "url": "https://github.com/fespino/resgraph/commit/435e4e062837ad5d9d7dfe14ba3a25b829d0b363",
+      "date": "2026-07-27T10:41:00Z",
+      "message": "ci: pin all actions by SHA, zizmor workflow audit, SECURITY.md\n\nzizmor lints the workflows themselves (unpinned actions, credential\npersistence, template injection) — the CI's supply chain is part of\nthe attack surface. All action refs now commit-SHA-pinned;\npersist-credentials disabled on checkouts. SECURITY.md routes reports\nto GitHub private vulnerability reporting.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
+      "parents": [
+        "72f19ce30ded21693e7006518806a442c4266cac"
+      ],
+      "tree": "aa1e097b57b64aa0a79f57a37ecbd85ab777216d"
+    },
+    {
+      "sha": "95027396ede3007bfeed4092af4b8dfe304bb7fe",
+      "url": "https://github.com/fespino/resgraph/commit/95027396ede3007bfeed4092af4b8dfe304bb7fe",
+      "date": "2026-07-27T11:26:59Z",
+      "message": "fix(ci): restore checkout credentials for coverage data-branch push (#13)\n\npy-cov-action pushes python-coverage-comment-action-data via git on\nmain pushes; persist-credentials:false left git unauthenticated and\nbroke CI on the first merge (issue #12). Exception documented in\n.github/zizmor.yml.\n\nCloses #12.",
+      "parents": [
+        "b5312ff49b6c116a62474f039e41d2c471cafb6d"
+      ],
+      "tree": "5bc9f801d4669f6e380aced7d34e9b9b677186fc"
+    }
+  ],
+  "intervening": [
+    {
+      "sha": "178e87aa145e8b8fbeacb6a0384f818971958ba6",
+      "url": "https://github.com/fespino/resgraph/commit/178e87aa145e8b8fbeacb6a0384f818971958ba6",
+      "date": "2026-07-27T10:41:39Z",
+      "message": "ci: zizmor on every PR, not only workflow-touching ones\n\nPath filters break required-check semantics (a filtered-out required\ncheck leaves the PR pending) and made one gate scoped differently\nfrom the others.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
+      "parents": [
+        "435e4e062837ad5d9d7dfe14ba3a25b829d0b363"
+      ],
+      "tree": "ff914732376a4769ee0bcde40fe39556ca700e99"
+    },
+    {
+      "sha": "7c1fe56cee4a695ae58935ca9625ad92a215a3ce",
+      "url": "https://github.com/fespino/resgraph/commit/7c1fe56cee4a695ae58935ca9625ad92a215a3ce",
+      "date": "2026-07-27T10:44:09Z",
+      "message": "ci: zizmor conditional on PRs (workflow changes only), unconditional on main\n\nPRs skip the audit when no workflow changed (its input is identical to\nmain's last run); every mainline commit still re-validates. Trade-off:\nzizmor stays a non-required check.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
+      "parents": [
+        "178e87aa145e8b8fbeacb6a0384f818971958ba6"
+      ],
+      "tree": "201145ffc2636509a478494da40cdb05ece78db9"
+    },
+    {
+      "sha": "339c6c353442304a5eaacffc4c4a6593722ff92b",
+      "url": "https://github.com/fespino/resgraph/commit/339c6c353442304a5eaacffc4c4a6593722ff92b",
+      "date": "2026-07-27T10:47:37Z",
+      "message": "ci: scheduled OSV failures open a tracking issue\n\nA red check on a PR is visible; a failed weekly cron is not. On\nschedule-triggered failures only: create a labeled issue with the scan\noutput and remediation steps, or comment on the existing open one\n(no duplicate issues across weeks). PR/push failures keep plain\nred-check semantics.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
+      "parents": [
+        "7c1fe56cee4a695ae58935ca9625ad92a215a3ce"
+      ],
+      "tree": "192d839a86d8046b0e99717e2eaa85f31b8630fa"
+    },
+    {
+      "sha": "7f22ee2c65bb6b52fd3b6580c85dd681945f17a1",
+      "url": "https://github.com/fespino/resgraph/commit/7f22ee2c65bb6b52fd3b6580c85dd681945f17a1",
+      "date": "2026-07-27T10:49:32Z",
+      "message": "ci: scheduled secret-scan failures open a tracking issue (output-free body)\n\nMirrors the OSV pattern with one deliberate difference: the issue\ncarries no scan output — a verified secret's location is itself\nsensitive in a public repo. The issue is an alarm with a\nrotate-first protocol; details stay in the run logs.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
+      "parents": [
+        "339c6c353442304a5eaacffc4c4a6593722ff92b"
+      ],
+      "tree": "9ecc9a8e92b47298765a9c3f0b2182a829ca4ea5"
+    },
+    {
+      "sha": "143e61ef86f567b08169cf3f96b07076b158548a",
+      "url": "https://github.com/fespino/resgraph/commit/143e61ef86f567b08169cf3f96b07076b158548a",
+      "date": "2026-07-27T10:56:55Z",
+      "message": "ci: OpenSSF Scorecard (published + badge) and CodeQL analysis\n\nScorecard turns 'is this repo secure' into a measured, continuously\ntracked number; CodeQL adds taint-tracking SAST beyond bandit's\npattern checks. Both SHA-pinned, least-privilege, weekly-scheduled\nafter the existing scans.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
+      "parents": [
+        "7f22ee2c65bb6b52fd3b6580c85dd681945f17a1"
+      ],
+      "tree": "93d64d193e35ffbd8e9b6acccd7de01593a435a4"
+    },
+    {
+      "sha": "b5312ff49b6c116a62474f039e41d2c471cafb6d",
+      "url": "https://github.com/fespino/resgraph/commit/b5312ff49b6c116a62474f039e41d2c471cafb6d",
+      "date": "2026-07-27T11:05:33Z",
+      "message": "feat: phase 0 - project foundations",
+      "parents": [
+        "00c8c9c4b86b7d24963bdf6d4f51bf4a2c1a1df4",
+        "143e61ef86f567b08169cf3f96b07076b158548a"
+      ],
+      "tree": "93d64d193e35ffbd8e9b6acccd7de01593a435a4"
+    }
+  ]
+}

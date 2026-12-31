@@ -1,0 +1,69 @@
+name: CI
+on:
+  push: {branches: [main]}
+  pull_request:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write        # coverage badge/data branch (py-cov-action)
+      pull-requests: write   # CI summary + coverage comments on PRs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - run: uv sync --dev
+      - id: lint
+        name: ruff check
+        run: uv run ruff check .
+        continue-on-error: true
+      - id: format
+        name: ruff format
+        run: uv run ruff format --check .
+        continue-on-error: true
+      - id: bandit
+        name: bandit
+        run: uv run bandit -c pyproject.toml -r src/ -q
+        continue-on-error: true
+      - id: tests
+        name: pytest
+        run: uv run pytest 2>&1 | tee pytest.out
+        continue-on-error: true
+      - name: Build CI summary
+        if: always()
+        run: |
+          s() { [ "$1" = "success" ] && echo "✅ pass" || echo "❌ fail"; }
+          {
+            echo "## CI summary"
+            echo ""
+            echo "| Check | Result |"
+            echo "|---|---|"
+            echo "| ruff check | $(s "${{ steps.lint.outcome }}") |"
+            echo "| ruff format | $(s "${{ steps.format.outcome }}") |"
+            echo "| bandit | $(s "${{ steps.bandit.outcome }}") |"
+            echo "| pytest | $(s "${{ steps.tests.outcome }}") — $(tail -1 pytest.out) |"
+          } > ci-summary.md
+          cat ci-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment CI summary on PR
+        if: always() && github.event_name == 'pull_request'
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          path: ci-summary.md
+      - name: Coverage comment
+        id: coverage_comment
+        if: always()
+        uses: py-cov-action/python-coverage-comment-action@v3
+        with:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Store comment artifact (fork PRs)
+        if: steps.coverage_comment.outputs.COMMENT_FILE_WRITTEN == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-coverage-comment-action
+          path: python-coverage-comment-action.txt
+      - name: Gate
+        if: steps.lint.outcome == 'failure' || steps.format.outcome == 'failure' || steps.bandit.outcome == 'failure' || steps.tests.outcome == 'failure'
+        run: exit 1

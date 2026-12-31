@@ -1,0 +1,6 @@
+period,html_url,head_sha,created_at,head_branch,event,conclusion,run_attempt,head_blob_matches,failed_steps
+before,https://github.com/Arthurdw/ronky/actions/runs/37650066827,29f50e027bd67650dfbdf0201ed0601c92c09502,2026-10-07T16:11:11Z,main,schedule,success,1,,
+before,https://github.com/Arthurdw/ronky/actions/runs/38580142019,6ba01d4cbf4ae0976d051be8847feeb941981f0d,2026-10-14T14:23:52Z,main,schedule,success,1,different,
+interval,https://github.com/Arthurdw/ronky/actions/runs/38758299758,488a57e035764ff06a875d5d7150dcb1a30cc76a,2026-10-15T15:12:41Z,main,workflow_dispatch,failure,1,pre_correction,"[""Release""]"
+after,https://github.com/Arthurdw/ronky/actions/runs/38759635084,026c8d6445758df3df017ae4ab7815853eac67a2,2026-10-15T15:21:44Z,main,workflow_dispatch,success,1,corrected,
+after,https://github.com/Arthurdw/ronky/actions/runs/39616420014,2d5851633b85a47db7101c48c7dd0f5c00563338,2026-10-21T14:23:28Z,main,schedule,success,1,,

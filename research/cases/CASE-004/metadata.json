@@ -1,0 +1,108 @@
+{
+  "repository": "nuxeo/Nuxeo-Satori-UI",
+  "repository_url": "https://github.com/nuxeo/Nuxeo-Satori-UI",
+  "primary_language": "TypeScript",
+  "stars": 1,
+  "archived": false,
+  "fork": false,
+  "default_branch": "main",
+  "collection_timestamp": "2026-12-31T00:05:59.159487+00:00",
+  "workflow_path": ".github/workflows/ci.yml",
+  "workflow_name": "CI",
+  "relevant_trigger": [
+    "pull_request",
+    "push"
+  ],
+  "c0_workflow_path": ".github/workflows/ci.yml",
+  "original_configuration": {
+    "permissions": {
+      "workflow": null
+    },
+    "checkout": {
+      "lint-build-test": [
+        "default"
+      ]
+    }
+  },
+  "hardened_configuration": {
+    "permissions": {
+      "workflow": {
+        "contents": "read"
+      }
+    },
+    "checkout": {
+      "lint-build-test": [
+        "default"
+      ]
+    }
+  },
+  "corrected_configuration": {
+    "permissions": {
+      "workflow": {
+        "contents": "read",
+        "actions": "read"
+      }
+    },
+    "checkout": {
+      "lint-build-test": [
+        "default"
+      ]
+    }
+  },
+  "pre_correction": {
+    "permissions": {
+      "workflow": {
+        "contents": "read"
+      }
+    },
+    "checkout": {
+      "lint-build-test": [
+        "default"
+      ]
+    }
+  },
+  "intermediate_count": 1,
+  "c0_sha": "420afc3d61be87d0d9508df534173984d7016c73",
+  "c0_url": "https://github.com/nuxeo/Nuxeo-Satori-UI/commit/420afc3d61be87d0d9508df534173984d7016c73",
+  "c0_date": "2026-08-24T15:54:48Z",
+  "c0_message": "feat(phase-6): step 4 — SAST via CodeQL, and SCA as the 16th gate\n\nBefore this the repository had NO static application security testing. Its\nsecurity assurance was `npm audit` — dependencies, not our code — plus human\nreview. Human review is what found all nine security defects fixed after the\nPhase 5 adversarial review. Tooling found none, because there was no tooling.\n\n**CodeQL** runs `security-and-quality` on push, on PR, and weekly. Weekly matters:\nCodeQL's queries update independently of our code, so a new query can find an old\nbug that a push-only run would never see. No build step — the JS/TS analysis reads\nsource directly, and skipping `npm ci` means the job does not need\nSATORI_GH_READONLY_TOKEN, so it cannot silently stop running on a fork.\n\n**`supply-chain`** is the 16th gate. It fails on:\n  - any high or critical in the PRODUCTION tree — not allowlistable at all\n  - a non-blocking production advisory with no dated, unexpired justification\n  - an allowlist entry for an advisory the audit no longer reports\n  - a production dependency that nothing imports\n  - an exception for a dependency that is now referenced, or no longer declared\n\nIt gates on `--omit=dev` deliberately. Dev-inclusive is 9 high and 13 moderate,\nnone of which reaches a customer; gating on that would be permanently red and so\nbypassed, the same reasoning as the coverage ratchet. The dev total is reported on\nevery run so it cannot be quietly forgotten either.\n\nAcceptances now expire. The one production finding — quill, low, XSS via HTML\nexport — is accepted until 2026-11-30 with a reason. An expired entry fails, so\n\"it's only a low\" is a decision with a review date rather than a permanent one.\n\nSix negative controls, all confirmed red: expired entry, missing entry, an unused\ndependency reappearing, an exception for an undeclared package, an acceptance of a\nnon-existent advisory, and a blocking severity the allowlist must not excuse.\n\n**The gate found two more unused production dependencies than were recorded.**\n`openai` and `express` were known debt; `cors` and `dotenv` were not. All four\nremoved, 31 production deps to 29. Not tidiness: `openai` in `dependencies` is the\nsingle clearest reason a reader concludes this application makes direct LLM calls.\n\nRemoving them hit the lockfile hazard from the other direction —\n`npm install --package-lock-only` pruned two unrelated nested `@emnapi` entries and\nthe lockfile gate caught it at once, 2 unresolvable edges. Restored the known-good\nlock and removed the three root entries by hand, per the repo rule. All 225\nplatform-tagged entries preserved, `npm ci --dry-run` clean.\n\nTwo bugs in my own gate, both instructive. It read `package.json` while scanning\nfor references, so every dependency matched its own declaration and the check found\nnothing. Then, with substring matching, `tslib` counted as referenced because **this\ngate's own doc comment** contains `\"tslib\": \"^2.8.1\"` while explaining the first\nbug. Now matched as real module specifiers only — including the bare side-effect\n`import 'x';` form, whose omission has been a defect twice before here.\n\n**New guardrail, `checkSanitizerPairing`** (11 invariants now). Every\n`bypassSecurityTrustHtml` must have a `DOMPurify.sanitize()` or `escapeHtml()` in\nthe same class member. All nine calls were already safe, but that safety is a\n*pairing* and nothing enforced it: deleting one `sanitize()` would leave a\ncompiling, passing, stored-XSS hole on a path that renders `note:note` — content\nany user with write access can author. It also underwrites the quill acceptance,\nwhose stated reason is that every render path sanitises. Scoped to the enclosing\nmember so a neighbouring method cannot vouch for a bypass, and it fails on zero\nfindings. Falsified three ways, including the vacuous-pass control.\n\nAdding the 16th gate turned `beta:state` red again — all six completed phases cited\na 15/15 re-gate. Re-gated at 16/16 and re-cited rather than relaxing the check.\nThird time adding a gate has done this; all three times the gate was right.\n\nHonest caveat, recorded in H4 rather than buried: CodeQL would very likely have\nfound none of the nine defects that adversarial review found. Blob-URL lifecycles,\nunguarded subscriptions and an `<img [src]>` bypassing the interceptor are\narchitectural and lifecycle defects, not the taint-flow patterns a generic query\nsuite is good at. SAST closes a class of gap; it does not replace the review that\nhas actually been finding things here.\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>",
+  "c1_sha": "a8ffe49cd62051e20fdf84b4009b2201dfacf473",
+  "c1_url": "https://github.com/nuxeo/Nuxeo-Satori-UI/commit/a8ffe49cd62051e20fdf84b4009b2201dfacf473",
+  "c1_date": "2026-08-24T16:10:34Z",
+  "c1_message": "fix(phase-6): SAST already existed — 21 alerts nobody was reading, 6 high\n\nCorrecting my own previous commit and every document that said **\"No SAST\"**. That\nwas wrong, and had been for a month. GitHub CodeQL **default setup** was configured\non 2026-07-24 and has analysed every push since: 87 JS/TS rules, weekly plus\non-push. It was returning **21 open alerts, 6 of them high**.\n\nMy advanced CodeQL workflow could not run alongside it — \"CodeQL analyses from\nadvanced configurations cannot be processed when the default setup is enabled\" —\nand default setup is a repository-level setting I should not switch off\nunilaterally. So the workflow is removed. Its `security-and-quality` suite would\nadd queries over the `default` suite in use; raising the suite is a repo setting\nand is recorded as a decision, not taken here.\n\nTwo compounding reasons nobody saw the alerts:\n\n  1. Default setup analyses the PULL-REQUEST ref, so they live under\n     refs/pull/145/head. `GET /code-scanning/alerts` with no `ref` reports on the\n     default branch, where there are none. Asking the obvious question returned a\n     reassuring zero — I made exactly that mistake before checking properly.\n  2. Nothing in the gate pipeline, the phase evidence or CI ever asked.\n\nThe gap was never the tool. A tool ran, found things, and no process consumed the\noutput — the same failure mode as a gate nobody has watched go red, one layer out.\n\nAll 21 are in scripts and tooling, not the shipped application. All fixed:\n\n  * `esc()` in publish-confluence.mjs escaped `& < >` but NOT `\"`, and its output\n    goes into double-quoted XML attributes — `ac:alt=\"…\"`, `href=\"…\"`,\n    `ri:content-title=\"…\"`. A title containing a quote closes the attribute and\n    injects markup. One function, fourteen of the twenty-one alerts. `unesc()`\n    updated in step, with `&amp;` undone last so `&amp;quot;` cannot decode in two\n    passes — the mirror of the double-escaping bug that published `Cost &amp;amp; TCO`.\n    Round-trip verified over seven cases including quotes, apostrophes and backslashes.\n  * CQL injection in `findByTitle`: escaped `\"` but not `\\`, so a title ending in a\n    backslash escaped the closing quote. Backslash first, then quote.\n  * `deck.html`'s `esc()` — same missing characters, same attribute context.\n  * Regex injection in upgrade-rehearsal.mjs: `--break-slot` went into `new RegExp`\n    unescaped. A slot name containing `.` or `(` would match something other than\n    itself, and the negative control would \"pass\" against a slot never present.\n    Re-verified: `--break-slot toolbar` still goes red on exactly one check.\n  * Incomplete regex escape in extension-reference-drift.mjs, three sites — covered\n    `.[]'` and not `$ ( ) * + ? ^ { } |`. Replaced with a full `reEscape()`. These\n    are gates: a pattern that matches the wrong thing is worse than one that fails.\n  * verify-confluence.mjs stripped tags with a single-pass regex to look for raw\n    Markdown headings. Not exploitable — nothing is rendered — but a tag-stripper\n    that does not strip tags can miss what it is looking for. Asks directly now.\n  * ci.yml had no `permissions:` block, the only one of nine without. Now\n    `contents: read`.\n\nAnd the durable part: a new gate, `beta:code-scanning`, reads the alerts. Its most\nimportant assertion is that **a ref with no analyses is not a clean ref** — the\nprecise trap above, where `0 open alerts` from an unscanned ref reads exactly like\nclean. Medium and low need dated, expiring acceptances; high and critical are not\nallowlistable. Not yet registered in the pipeline: the 21 alerts are still open\nagainst the pre-fix analysis, so it is registered once CodeQL has re-run and I can\nshow it green rather than asserting it.\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>",
+  "c1_pr_url": "https://github.com/nuxeo/Nuxeo-Satori-UI/pull/145",
+  "c2_sha": "00e99a616b75244b4634885aa476b4b217a57d2b",
+  "c2_url": "https://github.com/nuxeo/Nuxeo-Satori-UI/commit/00e99a616b75244b4634885aa476b4b217a57d2b",
+  "c2_date": "2026-08-25T02:48:15Z",
+  "c2_message": "fix(ci): restore `actions: read` — the permissions block I added broke the build\n\n`nrwl/nx-set-shas@v4` queries the workflow-runs API to find the last successful run\nto diff affected projects against. Adding `permissions: contents: read` removed the\nbroader default and it began failing with `Resource not accessible by integration`.\n\nTwo runs went red before I looked, on a commit whose own message was about closing a\nsecurity gap. The lesson is the repo's own: I added a least-privilege change because\nCodeQL flagged the missing block, verified it locally where the permission is\nirrelevant, and pushed without waiting for the one check that could see it. `gh run\nlist` is in the agent contract precisely for this.\n\n`actions: read` is the minimum that restores it; `contents: read` stays.\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>",
+  "c2_pr_url": "https://github.com/nuxeo/Nuxeo-Satori-UI/pull/145",
+  "days_until_correction": 0.442836,
+  "key": "00e99a616",
+  "affected_job": "lint-build-test",
+  "affected_step": "nrwl/nx-set-shas@v4",
+  "triggering_context": "Feature branch push within PR 145",
+  "expected_functionality": "Query the last successful run to compute affected projects",
+  "observed_failure": "Workflow-runs API returned Resource not accessible by integration",
+  "modification_source": "CodeQL finding cited by author",
+  "regression_category": "CI metadata lookup",
+  "correction_type": "More precise permission configuration",
+  "security_property_after_correction": "Preserved",
+  "causal_explanation": "C1 allowed only contents read. C2 grants actions read for the run lookup while retaining read-only contents and no explicit writes.",
+  "alternative_explanations": "Historical defaults unknown. Other CI failures occurred before C1. Both changes are within one PR, so this is a branch regression.",
+  "case_id": "CASE-004",
+  "hardening_category": "GITHUB_TOKEN permissions",
+  "structural_pattern": "permission adjustment",
+  "affected_operation": "Query the last successful run to compute affected projects",
+  "intended_security_property": "Restrict the CI token to read access.",
+  "evidence_type": "Corrective commit and interval run",
+  "evidence_url": "https://github.com/nuxeo/Nuxeo-Satori-UI/commit/00e99a616b75244b4634885aa476b4b217a57d2b",
+  "evidence_excerpt": "fix(ci): restore `actions: read` — the permissions block I added broke the build\n\n`nrwl/nx-set-shas@v4` queries the workflow-runs API to find the last successful run\nto diff affected projects against. Adding `permissions: contents: read` removed the\nbroader default and it began failing with `Resource not accessible by integration`.\n\nTwo runs went red before I looked, on a commit whose own message was about closing a\nsecurity gap. The lesson is the repo's own: I added a least-privilege change because\nCodeQL flagged the missing block, verified it locally where the permission is\nirrelevant, and p",
+  "interval_run": "https://github.com/nuxeo/Nuxeo-Satori-UI/actions/runs/32802682085",
+  "issue_url": null,
+  "confidence_level": "High",
+  "reproducibility_assessment": "Historical evidence only. No controlled reproduction.",
+  "inclusion_status": "Accepted",
+  "exclusion_reason": null,
+  "manual_review_status": "Single analyst, documented attribution",
+  "later_success": "https://github.com/nuxeo/Nuxeo-Satori-UI/actions/runs/32802785879"
+}

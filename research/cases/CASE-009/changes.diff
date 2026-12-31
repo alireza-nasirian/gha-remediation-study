@@ -1,0 +1,24 @@
+--- before
++++ hardened
+@@ -16,7 +16,9 @@
+   update-sentinel:
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: actions/checkout@v6
++      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++        with:
++          persist-credentials: false
+ 
+       - name: Update timestamp
+         run: date -u +"%Y-%m-%dT%H:%M:%SZ" > .release-sentinel
+--- pre_correction
++++ corrected
+@@ -17,8 +17,6 @@
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+-        with:
+-          persist-credentials: false
+ 
+       - name: Update timestamp
+         run: date -u +"%Y-%m-%dT%H:%M:%SZ" > .release-sentinel

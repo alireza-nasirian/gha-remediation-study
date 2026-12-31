@@ -1,0 +1,86 @@
+{
+  "triple": [
+    {
+      "sha": "348e61d0a425cc8d7a89f666f4b6ac7383620848",
+      "url": "https://github.com/Arthurdw/ronky/commit/348e61d0a425cc8d7a89f666f4b6ac7383620848",
+      "date": "2026-10-15T14:32:54Z",
+      "message": "fix(security): autofix Overly Broad Permissions in GitHub Actions Workflows is risky (#330)\n\nCo-authored-by: aikido-autofix[bot] <119856028+aikido-autofix[bot]@users.noreply.github.com>",
+      "parents": [
+        "0fea65e6beb01686fbb312c807b3f1eaa1990d7e"
+      ],
+      "tree": "469951d8a89f70113fa788b2bfaa8bf4cc3edbcc"
+    },
+    {
+      "sha": "fa9889b03291c0a2bf56c99e1ecb9d28b6b16e1c",
+      "url": "https://github.com/Arthurdw/ronky/commit/fa9889b03291c0a2bf56c99e1ecb9d28b6b16e1c",
+      "date": "2026-10-15T14:46:41Z",
+      "message": "fix(security): Restricted release job to default branch and disabled credential persistence (#331)\n\nCo-authored-by: aikido-autofix[bot] <119856028+aikido-autofix[bot]@users.noreply.github.com>",
+      "parents": [
+        "348e61d0a425cc8d7a89f666f4b6ac7383620848"
+      ],
+      "tree": "2a3feb42fe3c9da480551f973e29970b127e4b9e"
+    },
+    {
+      "sha": "026c8d6445758df3df017ae4ab7815853eac67a2",
+      "url": "https://github.com/Arthurdw/ronky/commit/026c8d6445758df3df017ae4ab7815853eac67a2",
+      "date": "2026-10-15T15:20:33Z",
+      "message": "fix(ci): persist checkout credentials so release can push (#337)\n\nRelease pilot pushes the version bump and tag with git, which failed with no credentials after persist-credentials was disabled. Also skip rust-cache saving in the release job, where trybuild artifacts broke it.",
+      "parents": [
+        "488a57e035764ff06a875d5d7150dcb1a30cc76a"
+      ],
+      "tree": "b6c80e1673e341b1457c2d4b714341e13e86278b"
+    }
+  ],
+  "intervening": [
+    {
+      "sha": "f401d4106940a76ab62d753cf59d8eeb654e5a6e",
+      "url": "https://github.com/Arthurdw/ronky/commit/f401d4106940a76ab62d753cf59d8eeb654e5a6e",
+      "date": "2026-10-15T14:48:55Z",
+      "message": "fix(security): autofix 3rd party Github Actions should be pinned (#332)\n\nCo-authored-by: aikido-autofix[bot] <119856028+aikido-autofix[bot]@users.noreply.github.com>",
+      "parents": [
+        "fa9889b03291c0a2bf56c99e1ecb9d28b6b16e1c"
+      ],
+      "tree": "f7be27a0f0ac86b24000b0cadf85386ed72c88d3"
+    },
+    {
+      "sha": "068fbb753b58600f1896631a331d1ca2ba92430c",
+      "url": "https://github.com/Arthurdw/ronky/commit/068fbb753b58600f1896631a331d1ca2ba92430c",
+      "date": "2026-10-15T14:51:04Z",
+      "message": "fix(security): set persist-credentials explicitly on checkout (#333)",
+      "parents": [
+        "f401d4106940a76ab62d753cf59d8eeb654e5a6e"
+      ],
+      "tree": "30e07a11d84548015c2ee8c87e1ab2ad9c4d3f82"
+    },
+    {
+      "sha": "8f0f7a943dc68fb19befbbacfb27a852a46c0148",
+      "url": "https://github.com/Arthurdw/ronky/commit/8f0f7a943dc68fb19befbbacfb27a852a46c0148",
+      "date": "2026-10-15T14:52:08Z",
+      "message": "fix: opt examples out of workspace lints explicitly (#334)",
+      "parents": [
+        "068fbb753b58600f1896631a331d1ca2ba92430c"
+      ],
+      "tree": "18fa71abe4ae3fbecefa9988195c854df035420b"
+    },
+    {
+      "sha": "4b55c51bfe24f33fcd1f6e32c08895efc95996a8",
+      "url": "https://github.com/Arthurdw/ronky/commit/4b55c51bfe24f33fcd1f6e32c08895efc95996a8",
+      "date": "2026-10-15T14:54:08Z",
+      "message": "fix(derive): remove unused sonic-rs dependency (#335)",
+      "parents": [
+        "8f0f7a943dc68fb19befbbacfb27a852a46c0148"
+      ],
+      "tree": "24b8a30f84e5c64c4eb26d606a6e2031cd744d1a"
+    },
+    {
+      "sha": "488a57e035764ff06a875d5d7150dcb1a30cc76a",
+      "url": "https://github.com/Arthurdw/ronky/commit/488a57e035764ff06a875d5d7150dcb1a30cc76a",
+      "date": "2026-10-15T14:55:02Z",
+      "message": "fix(security): autofix 3rd party Github Actions should be pinned (#336)\n\nCo-authored-by: aikido-autofix[bot] <119856028+aikido-autofix[bot]@users.noreply.github.com>",
+      "parents": [
+        "4b55c51bfe24f33fcd1f6e32c08895efc95996a8"
+      ],
+      "tree": "7240fd81df0dbea07c55c168eba82d9dfe1acc24"
+    }
+  ]
+}

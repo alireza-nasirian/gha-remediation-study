@@ -1,0 +1,835 @@
+{
+  "triple": [
+    {
+      "sha": "6a587b29a916e6f117333f54eea7f4fe37ad394b",
+      "url": "https://github.com/mozilla/fxa/commit/6a587b29a916e6f117333f54eea7f4fe37ad394b",
+      "date": "2026-02-27T17:21:22Z",
+      "message": "Merge pull request #20118 from mozilla/nshirley/func-test-improvement-1\n\nchore(fxa): Remove requirement for CI when setting bypass token",
+      "parents": [
+        "224c98329f91f1f028b94ecf7a668ca4585dcd64",
+        "80ebc3313855ab493b61986ec5d734549b41b05d"
+      ],
+      "tree": "aa6093c3ece9d0ae3f92f254c960d6799626ddf7"
+    },
+    {
+      "sha": "a7335b2673f38ab3191d11dd873d9f27bcf1c198",
+      "url": "https://github.com/mozilla/fxa/commit/a7335b2673f38ab3191d11dd873d9f27bcf1c198",
+      "date": "2026-02-27T18:36:08Z",
+      "message": "fix FXA-13208: implement guidelines for github actions",
+      "parents": [
+        "6a587b29a916e6f117333f54eea7f4fe37ad394b"
+      ],
+      "tree": "6dd451411b9692be4bb3a3678b91190570dea2a3"
+    },
+    {
+      "sha": "04c56631ea97fe32b8e1f23e67c3840d5768a4ba",
+      "url": "https://github.com/mozilla/fxa/commit/04c56631ea97fe32b8e1f23e67c3840d5768a4ba",
+      "date": "2026-03-10T20:26:40Z",
+      "message": "fix(workflows): restore git push credentials in workflows that use persist-credentials: false\n\nBecause:\n\n* A prior security hardening commit added persist-credentials: false to all checkouts across three workflows. While appropriate for read-only checkouts, this setting strips the credential helper from the git config, which broke git push in any checkout that a\n   subsequent push step depends on. The affected checkouts were the gh-pages branch checkouts in cleanup-storybooks and deploy-storybooks, and the sole checkout in tag-release.\n\nThis commit:\n\n* Removes persist-credentials: false from the specific checkouts that feed into push steps, while leaving it in place on read-only checkouts (e.g. the main-repo script checkout in cleanup-storybooks and the repo checkout in deploy-storybooks). This\n  restores implicit GITHUB_TOKEN credential persistence for those steps without widening the credential scope of unrelated checkouts in the same job.\n\nCloses #",
+      "parents": [
+        "20db6dfd5a5f3baa74826da227436fee99adf29d"
+      ],
+      "tree": "b77541f9060f88d2502b3894d189306377b4c77a"
+    }
+  ],
+  "intervening": [
+    {
+      "sha": "da366f1a6d2b52d92e7e06cc8dfa2eb70d0be282",
+      "url": "https://github.com/mozilla/fxa/commit/da366f1a6d2b52d92e7e06cc8dfa2eb70d0be282",
+      "date": "2026-02-26T15:08:31Z",
+      "message": "fxa-12622: Migrate 24 Mocha integration tests to Jest",
+      "parents": [
+        "adf1f608b1cb69930c51484ab1c0a0849387394c"
+      ],
+      "tree": "638f1ac3b5f77d0cf4fe8620ea04a02e8a870673"
+    },
+    {
+      "sha": "1e7d4e23b5fe30c937392d2c6a04afa11955a6b1",
+      "url": "https://github.com/mozilla/fxa/commit/1e7d4e23b5fe30c937392d2c6a04afa11955a6b1",
+      "date": "2026-02-26T18:25:34Z",
+      "message": "chore(fxa): Remove the \"Firefox Fortress\" service\nBecause:\n\n* We don't have a need for Fortress anymore.\n\nThis commit:\n\n* Removes the Firefox Fortress service\n\nCloses #PAY-267",
+      "parents": [
+        "362fb5daa8e829a3492f2a00c04ba3ee860b0cb2"
+      ],
+      "tree": "4f6f4783eb0aebd2f2d48f988b446050a507cdad"
+    },
+    {
+      "sha": "04ed70169ac3640daf25bdb3701eba463f39abca",
+      "url": "https://github.com/mozilla/fxa/commit/04ed70169ac3640daf25bdb3701eba463f39abca",
+      "date": "2026-02-26T22:20:26Z",
+      "message": "feat(payments-next): Redirect user to Subscription Management on payment update\nBecause:\n\n* Stripe's PaymentElement has several UX issues around how Link cards are displayed. These are not controllable by us, and as a workaround we will redirect users to the base Subscription Management page when they successfully change their default payment method.\n\nThis commit:\n\n* Updates the redirect/validation logic that occurs when the user submits their updated payment method\n\nCloses #PAY-3536",
+      "parents": [
+        "8014bb09a7803cf1ba6850cfbfde302c0e5ba888"
+      ],
+      "tree": "13b0c0718654ec4ccfabfaa19fdeb037c938cf56"
+    },
+    {
+      "sha": "c6e16e2c4514baa8413f91183ca4421aae7466d1",
+      "url": "https://github.com/mozilla/fxa/commit/c6e16e2c4514baa8413f91183ca4421aae7466d1",
+      "date": "2026-02-27T16:30:02Z",
+      "message": "cleanup(signin): Adjust signin stories for better documentation\n\nBecause:\n* Signin states are confusing\n\nThis commit:\n* Adjusts Signin story names, consolidates some stories, accounts for others\n* Adds a comment above isPasswordNeeded\n* Changes an integration mock that had wantsKeys=true when that integration never wantsKeys and updates tests\n\ncloses FXA-13204",
+      "parents": [
+        "b7f67a6603311bb29983327c78fc520f7d50066d"
+      ],
+      "tree": "007c2bf8db10fef95490577291ea14bf909f9595"
+    },
+    {
+      "sha": "53081e7eff9b65273f6fafe0b720193ef3d23359",
+      "url": "https://github.com/mozilla/fxa/commit/53081e7eff9b65273f6fafe0b720193ef3d23359",
+      "date": "2026-02-27T18:20:48Z",
+      "message": "Merge pull request #20112 from mozilla/PAY-267-remove-the-firefox-fortress-service\n\nchore(fxa): Remove the \"Firefox Fortress\" service",
+      "parents": [
+        "6a587b29a916e6f117333f54eea7f4fe37ad394b",
+        "1e7d4e23b5fe30c937392d2c6a04afa11955a6b1"
+      ],
+      "tree": "612bbf512bb37c8a9959674db02a0453cef4e511"
+    },
+    {
+      "sha": "c6a6e3920b37342761192ff7b9d0668cd1ae4fa3",
+      "url": "https://github.com/mozilla/fxa/commit/c6a6e3920b37342761192ff7b9d0668cd1ae4fa3",
+      "date": "2026-02-27T18:51:02Z",
+      "message": "Merge pull request #20115 from mozilla/PAY-3536\n\nfeat(payments-next): Redirect user to Subscription Management on payment update",
+      "parents": [
+        "53081e7eff9b65273f6fafe0b720193ef3d23359",
+        "04ed70169ac3640daf25bdb3701eba463f39abca"
+      ],
+      "tree": "62c7c3ceb38e1330da7bb2cef6e2ac027067019c"
+    },
+    {
+      "sha": "620daa15588ff6257bc49551badf2eeb3a3242d0",
+      "url": "https://github.com/mozilla/fxa/commit/620daa15588ff6257bc49551badf2eeb3a3242d0",
+      "date": "2026-02-27T20:44:38Z",
+      "message": "feat(payments-next): Add Free Trial Nimbus config\nBecause:\n\n* We will be using Nimbus to control whether free trials are enabled or disable globally. This will prevent the feature rolling out to eligible users before it is complete\n\nThis commit:\n\n* Adds in the configs needed for the Nimbus feature flag\n\nCloses #PAY-3555",
+      "parents": [
+        "c6a6e3920b37342761192ff7b9d0668cd1ae4fa3"
+      ],
+      "tree": "787d8aeb4c14cd6b8a33c8e84c30254ba0b9df32"
+    },
+    {
+      "sha": "62b343f440ee38209fe40663a1459be5db6dcc69",
+      "url": "https://github.com/mozilla/fxa/commit/62b343f440ee38209fe40663a1459be5db6dcc69",
+      "date": "2026-02-27T20:51:40Z",
+      "message": "Merge pull request #20114 from mozilla/FXA-13204\n\ncleanup(signin): Adjust signin stories for better documentation",
+      "parents": [
+        "c6a6e3920b37342761192ff7b9d0668cd1ae4fa3",
+        "c6e16e2c4514baa8413f91183ca4421aae7466d1"
+      ],
+      "tree": "304f496687791ba4cbdb624227d77b96c7b1c6c6"
+    },
+    {
+      "sha": "e3da348339165947127843879f8ba83c7f8b0d8a",
+      "url": "https://github.com/mozilla/fxa/commit/e3da348339165947127843879f8ba83c7f8b0d8a",
+      "date": "2026-02-27T21:21:11Z",
+      "message": "Merge pull request #20122 from mozilla/PAY-3555\n\nfeat(payments-next): Add Free Trial Nimbus config",
+      "parents": [
+        "62b343f440ee38209fe40663a1459be5db6dcc69",
+        "620daa15588ff6257bc49551badf2eeb3a3242d0"
+      ],
+      "tree": "4404855312546923bd0cc5813fa28ac3fe8e90ca"
+    },
+    {
+      "sha": "4180b1dc5380b4d77870428e4f827ed9f994b71c",
+      "url": "https://github.com/mozilla/fxa/commit/4180b1dc5380b4d77870428e4f827ed9f994b71c",
+      "date": "2026-02-28T00:36:02Z",
+      "message": "polish(auth): Remove stray console.log",
+      "parents": [
+        "c6a6e3920b37342761192ff7b9d0668cd1ae4fa3"
+      ],
+      "tree": "15ab14852770ce2701c2a744031c6141574bf194"
+    },
+    {
+      "sha": "399648eb67dfb5d65fa984b332d40e454fd03741",
+      "url": "https://github.com/mozilla/fxa/commit/399648eb67dfb5d65fa984b332d40e454fd03741",
+      "date": "2026-03-02T17:37:04Z",
+      "message": "refactor(settings): make third party auth buttons not use form\n\nBecause:\n\n* using <form> for navigation is confusing and unnecessarily complex with query params and metrics involved\n\nThis commit:\n\n* avoids using <form> for navigation\n\nCloses FXA-12949",
+      "parents": [
+        "e3da348339165947127843879f8ba83c7f8b0d8a"
+      ],
+      "tree": "6c470cbc090bf3dd80f1e2da0d5f9b3be25412f6"
+    },
+    {
+      "sha": "4c9d8d7d2467c9ca2a67df76845e5014fabe9ffd",
+      "url": "https://github.com/mozilla/fxa/commit/4c9d8d7d2467c9ca2a67df76845e5014fabe9ffd",
+      "date": "2026-03-02T18:07:30Z",
+      "message": "Merge pull request #20087 from mozilla/FXA-12949\n\nfix(settings): fix metrics not always emitted for third party auth",
+      "parents": [
+        "e3da348339165947127843879f8ba83c7f8b0d8a",
+        "399648eb67dfb5d65fa984b332d40e454fd03741"
+      ],
+      "tree": "6c470cbc090bf3dd80f1e2da0d5f9b3be25412f6"
+    },
+    {
+      "sha": "37ca5f30c25f24a1263b85fc064aedbac35fbf19",
+      "url": "https://github.com/mozilla/fxa/commit/37ca5f30c25f24a1263b85fc064aedbac35fbf19",
+      "date": "2026-03-02T19:28:29Z",
+      "message": "bug(settings): Entering invalid ARK breaks reset flow",
+      "parents": [
+        "c6a6e3920b37342761192ff7b9d0668cd1ae4fa3"
+      ],
+      "tree": "5de35da7995e576c09305170b83a2f3da04cec51"
+    },
+    {
+      "sha": "144f0fb81ac278721d4c52d643751d71d65f0ba4",
+      "url": "https://github.com/mozilla/fxa/commit/144f0fb81ac278721d4c52d643751d71d65f0ba4",
+      "date": "2026-03-02T20:06:22Z",
+      "message": "Merge pull request #20121 from mozilla/FXA-13162\n\nCommits on Feb 27, 2026      bug(settings): Entering invalid ARK breaks reset flow",
+      "parents": [
+        "4c9d8d7d2467c9ca2a67df76845e5014fabe9ffd",
+        "37ca5f30c25f24a1263b85fc064aedbac35fbf19"
+      ],
+      "tree": "fb43b246bfd98090140bfc01135676f4c73a035d"
+    },
+    {
+      "sha": "d78ab4e86904f9ca5e712a01ae430b150719162c",
+      "url": "https://github.com/mozilla/fxa/commit/d78ab4e86904f9ca5e712a01ae430b150719162c",
+      "date": "2026-03-02T23:07:41Z",
+      "message": "feat(assets): Add new kit image for cms\n\nBecause:\n\n* New image needed for customization\n\nThis commit:\n\n* Adds new svg to assets\n\nCloses #FXA-13216",
+      "parents": [
+        "144f0fb81ac278721d4c52d643751d71d65f0ba4"
+      ],
+      "tree": "68d4a19137106830b12f21c3e568e0bfe2e09aca"
+    },
+    {
+      "sha": "cb7473ad87b6aba22c77046768556f503e5708be",
+      "url": "https://github.com/mozilla/fxa/commit/cb7473ad87b6aba22c77046768556f503e5708be",
+      "date": "2026-03-02T23:36:39Z",
+      "message": "Merge pull request #20129 from mozilla/FXA-13216\n\nfeat(assets): Add new kit image for cms",
+      "parents": [
+        "144f0fb81ac278721d4c52d643751d71d65f0ba4",
+        "d78ab4e86904f9ca5e712a01ae430b150719162c"
+      ],
+      "tree": "68d4a19137106830b12f21c3e568e0bfe2e09aca"
+    },
+    {
+      "sha": "50d66eaf140af45f994311ee3abac11564ecccab",
+      "url": "https://github.com/mozilla/fxa/commit/50d66eaf140af45f994311ee3abac11564ecccab",
+      "date": "2026-03-03T17:08:06Z",
+      "message": "feat(payments-next): Update SubscriptionEndingReminder email\nBecause:\n\n* Per Legal, we should update the sentence to use the same terminology as the “Stay subscribed” button.\n* We should also navigate the customer directly to the Subscription Management page as opposed to the Account Settings page to reduce additional task.\n\nThis commit:\n\n* Changes “If you’d like to continue using [Product], you can reactivate your subscription in Account Settings before [end-date].” to “If you’d like to continue using [Product], you can stay subscribed in Subscription Management before [end-date].”\n* Navigates user to manageSubscriptionUrl instead of accountSettingsUrl\n\nCloses #[PAY-3557](https://mozilla-hub.atlassian.net/browse/PAY-3557)",
+      "parents": [
+        "e3da348339165947127843879f8ba83c7f8b0d8a"
+      ],
+      "tree": "5d3530b2633c4a2344b175139612aa5e15395f13"
+    },
+    {
+      "sha": "cd51cd9df88be2885aee80f2260e16cffb79e1eb",
+      "url": "https://github.com/mozilla/fxa/commit/cd51cd9df88be2885aee80f2260e16cffb79e1eb",
+      "date": "2026-03-03T17:11:13Z",
+      "message": "fix(payments-ui): Do not display stale coupon error message before actual error\n\nThis pull request:\n- Updates to pass in the correct/latest error message managed in `errorMessage` into CouponError component, instead of error (not the source of truth)\n\nCloses:\n- PAY-3419",
+      "parents": [
+        "cb7473ad87b6aba22c77046768556f503e5708be"
+      ],
+      "tree": "1b24141a452c9352a3e9b8347ff73b7c61f5fa2e"
+    },
+    {
+      "sha": "849c2249b6f87619c720643ee26c6e8c90b9083f",
+      "url": "https://github.com/mozilla/fxa/commit/849c2249b6f87619c720643ee26c6e8c90b9083f",
+      "date": "2026-03-03T17:48:22Z",
+      "message": "Add experimental images.  Fix FXA-13205",
+      "parents": [
+        "cb7473ad87b6aba22c77046768556f503e5708be"
+      ],
+      "tree": "c4f99d2171495721a670aaef1e1cec934c022de6"
+    },
+    {
+      "sha": "8abf8a696c7d43f5a0874606a09cf5815935ea90",
+      "url": "https://github.com/mozilla/fxa/commit/8abf8a696c7d43f5a0874606a09cf5815935ea90",
+      "date": "2026-03-03T17:56:07Z",
+      "message": "Merge pull request #20132 from mozilla/clouserw-patch-4\n\nAdd experimental images.  Fix FXA-13205",
+      "parents": [
+        "cb7473ad87b6aba22c77046768556f503e5708be",
+        "849c2249b6f87619c720643ee26c6e8c90b9083f"
+      ],
+      "tree": "c4f99d2171495721a670aaef1e1cec934c022de6"
+    },
+    {
+      "sha": "c9c81d49bc2dbb2882030f5d042b9859107d0c33",
+      "url": "https://github.com/mozilla/fxa/commit/c9c81d49bc2dbb2882030f5d042b9859107d0c33",
+      "date": "2026-03-03T17:57:02Z",
+      "message": "Merge pull request #20131 from mozilla/fix_couponform2\n\nfix(payments-ui): Do not display stale coupon error message before actual error",
+      "parents": [
+        "8abf8a696c7d43f5a0874606a09cf5815935ea90",
+        "cd51cd9df88be2885aee80f2260e16cffb79e1eb"
+      ],
+      "tree": "51fc8f1b604309f1a7d6093444e03e447a3730a6"
+    },
+    {
+      "sha": "fc5826ec05d9f3a84cb849906f658d3746072264",
+      "url": "https://github.com/mozilla/fxa/commit/fc5826ec05d9f3a84cb849906f658d3746072264",
+      "date": "2026-03-03T18:58:59Z",
+      "message": "Merge pull request #20124 from mozilla/polish-stray-log\n\npolish(auth): Remove stray console.log",
+      "parents": [
+        "c9c81d49bc2dbb2882030f5d042b9859107d0c33",
+        "4180b1dc5380b4d77870428e4f827ed9f994b71c"
+      ],
+      "tree": "4465c1ad1e337f7651f4be3406b515f4e2356c36"
+    },
+    {
+      "sha": "8ed04025aafb1a8b1581dfb9ac051162882232aa",
+      "url": "https://github.com/mozilla/fxa/commit/8ed04025aafb1a8b1581dfb9ac051162882232aa",
+      "date": "2026-03-03T19:46:48Z",
+      "message": "feat(payments-next): Replace console logging calls with LoggerService\n\nBecause:\n* LoggerService provides better metadata and consistent log levels across the application than the console logs permit\n\nThis commit:\n* Replaces console calls with LoggerService in NestJS services, Next.js route handlers, and server actions\n* Adds an optional logger parameter to type-cacheable cache strategies, defaulting to console to preserve existing behavior\n\nCloses #PAY-2131",
+      "parents": [
+        "fc5826ec05d9f3a84cb849906f658d3746072264"
+      ],
+      "tree": "30e56b6e7a34fe21c3f1b35ed535cfe3374a7120"
+    },
+    {
+      "sha": "4f48d9763c61a66929f8a917723fd7858ffa4f2e",
+      "url": "https://github.com/mozilla/fxa/commit/4f48d9763c61a66929f8a917723fd7858ffa4f2e",
+      "date": "2026-03-03T21:23:25Z",
+      "message": "feat(payments-next): Add free trial configuration to Strapi\nBecause:\n\n* Relying Parties should be able to control the details of a free trial including marketing language specific to the free trial.\n\nThis commit:\n\n* Adds free trial query, util, factories, types to fetch free trials records.\n* Updates ProductConfigurationManager to return the content\n\nCloses #[PAY-3542](https://mozilla-hub.atlassian.net/browse/PAY-3542)",
+      "parents": [
+        "224c98329f91f1f028b94ecf7a668ca4585dcd64"
+      ],
+      "tree": "1f0398e073415cc4ddf31423e4554896c1476f0b"
+    },
+    {
+      "sha": "694462dcdba316cc1100359c95440075b1a108b0",
+      "url": "https://github.com/mozilla/fxa/commit/694462dcdba316cc1100359c95440075b1a108b0",
+      "date": "2026-03-04T01:28:26Z",
+      "message": "chore(deps): bump underscore from 1.13.7 to 1.13.8\n\nBumps [underscore](https://github.com/jashkenas/underscore) from 1.13.7 to 1.13.8.\n- [Commits](https://github.com/jashkenas/underscore/compare/1.13.7...1.13.8)\n\n---\nupdated-dependencies:\n- dependency-name: underscore\n  dependency-version: 1.13.8\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+      "parents": [
+        "fc5826ec05d9f3a84cb849906f658d3746072264"
+      ],
+      "tree": "5ac99c6e2dc2fe0823c2c65065cfe253de5cb6a4"
+    },
+    {
+      "sha": "ee5cbf385c98707a7a2645e0420784afb390f6eb",
+      "url": "https://github.com/mozilla/fxa/commit/ee5cbf385c98707a7a2645e0420784afb390f6eb",
+      "date": "2026-03-04T02:57:05Z",
+      "message": "feat(functional-tests): add pairing E2E tests with Marionette authority\n\nAdd two-device Firefox pairing flow tests using Marionette (authority) + Playwright (supplicant):\n- Basic pairing: sign in, generate QR URL, supplicant connects, approve, confirm\n- 2FA pairing: same flow with TOTP-enabled account, handles TOTP on both sign-in and authority approval\n\nIncludes Marionette client library, Firefox process manager, pairing helpers, and unit tests.\nTests run serially to avoid Marionette port conflicts.",
+      "parents": [
+        "c6a6e3920b37342761192ff7b9d0668cd1ae4fa3"
+      ],
+      "tree": "0cef280d14b6a8607bbd353cdf8e2de71876216f"
+    },
+    {
+      "sha": "3e02967c1b9fac430a26f776326fa1727a41ec1a",
+      "url": "https://github.com/mozilla/fxa/commit/3e02967c1b9fac430a26f776326fa1727a41ec1a",
+      "date": "2026-03-04T03:11:26Z",
+      "message": "bug(auth): Two sign in emails being sent",
+      "parents": [
+        "144f0fb81ac278721d4c52d643751d71d65f0ba4"
+      ],
+      "tree": "9475ba46706ac91879396c3ecdbd8039d2359688"
+    },
+    {
+      "sha": "453ac85be50c02472fc89a1384bb09fbbb384f71",
+      "url": "https://github.com/mozilla/fxa/commit/453ac85be50c02472fc89a1384bb09fbbb384f71",
+      "date": "2026-03-04T03:18:43Z",
+      "message": "Merge pull request #20119 from mozilla/react-pair\n\nfeat(functional-tests): add pairing E2E test with marionette authority",
+      "parents": [
+        "fc5826ec05d9f3a84cb849906f658d3746072264",
+        "ee5cbf385c98707a7a2645e0420784afb390f6eb"
+      ],
+      "tree": "487891351e203e74ad654039c84df70e3bbc14a5"
+    },
+    {
+      "sha": "40d6e600fc06739f9eeb8d5197d540051b3b34f4",
+      "url": "https://github.com/mozilla/fxa/commit/40d6e600fc06739f9eeb8d5197d540051b3b34f4",
+      "date": "2026-03-04T13:29:01Z",
+      "message": "Merge pull request #20125 from mozilla/PAY-3557-update-subscription-ending-reminder-email\n\nfeat(payments-next): Update SubscriptionEndingReminder email",
+      "parents": [
+        "453ac85be50c02472fc89a1384bb09fbbb384f71",
+        "50d66eaf140af45f994311ee3abac11564ecccab"
+      ],
+      "tree": "a6d85f56d6ee7e4ff749a98e7223726909a02c41"
+    },
+    {
+      "sha": "1290a705d41655509008fe3d10e2e71e9a79631f",
+      "url": "https://github.com/mozilla/fxa/commit/1290a705d41655509008fe3d10e2e71e9a79631f",
+      "date": "2026-03-04T16:50:50Z",
+      "message": "Merge pull request #20109 from mozilla/fxa-12622\n\nfix(test): Migrate more Mocha integration tests to Jest PART 1",
+      "parents": [
+        "40d6e600fc06739f9eeb8d5197d540051b3b34f4",
+        "da366f1a6d2b52d92e7e06cc8dfa2eb70d0be282"
+      ],
+      "tree": "c54e9c60248661eabfc4540bdf8f1edcb663db41"
+    },
+    {
+      "sha": "9c91af719d929b6c65b510e415873b60e3eb90ec",
+      "url": "https://github.com/mozilla/fxa/commit/9c91af719d929b6c65b510e415873b60e3eb90ec",
+      "date": "2026-03-04T18:53:59Z",
+      "message": "feat(settings): add passwordless otp ui\nBecause:\n\n- The passwordless otp signup/signin needs its own pages that vary\n  slightly from existing signin flows.\n\nThis commit:\n\n- Adds signin and signup pages, containers and components\n- Adds frontend enable config var and override query param\n- Adds functional tests for passwordless otp sign-in and sign-up pages\n- Adds storybook entries for passwordless pages\n\nCloses #FXA-13017 #FXA-13018",
+      "parents": [
+        "144f0fb81ac278721d4c52d643751d71d65f0ba4"
+      ],
+      "tree": "cc7c76f732b28695db0c64e9d59a67bedf40633a"
+    },
+    {
+      "sha": "0d83395b72374e31ee29201cb513b9f4c9b689e8",
+      "url": "https://github.com/mozilla/fxa/commit/0d83395b72374e31ee29201cb513b9f4c9b689e8",
+      "date": "2026-03-04T19:17:27Z",
+      "message": "Merge pull request #20130 from mozilla/FXA-13125\n\nbug(auth): Two sign in emails being sent",
+      "parents": [
+        "1290a705d41655509008fe3d10e2e71e9a79631f",
+        "3e02967c1b9fac430a26f776326fa1727a41ec1a"
+      ],
+      "tree": "874af04d827353885d2ec089001622ded5df23fe"
+    },
+    {
+      "sha": "f4c4f284d902be64a66d8df6b91571fe5c9b3292",
+      "url": "https://github.com/mozilla/fxa/commit/f4c4f284d902be64a66d8df6b91571fe5c9b3292",
+      "date": "2026-03-04T19:32:37Z",
+      "message": "Merge pull request #20104 from mozilla/fxa-13017-frontend-otp\n\nfeat(settings): add passwordless otp ui",
+      "parents": [
+        "0d83395b72374e31ee29201cb513b9f4c9b689e8",
+        "9c91af719d929b6c65b510e415873b60e3eb90ec"
+      ],
+      "tree": "9a963a098555a212123d61c1370bf6ad2498a2ad"
+    },
+    {
+      "sha": "aabdc277d59ac42ca7663e2cfe564022496ac932",
+      "url": "https://github.com/mozilla/fxa/commit/aabdc277d59ac42ca7663e2cfe564022496ac932",
+      "date": "2026-03-04T22:30:23Z",
+      "message": "feat(fxa-auth-server): Migrate Mocha integration tests to Jest and add remote test specs",
+      "parents": [
+        "f4c4f284d902be64a66d8df6b91571fe5c9b3292"
+      ],
+      "tree": "9b740daecc3d1a282ccab7ddbc316362985e5185"
+    },
+    {
+      "sha": "06a07daf9086293809316587022e87aeccf07b05",
+      "url": "https://github.com/mozilla/fxa/commit/06a07daf9086293809316587022e87aeccf07b05",
+      "date": "2026-03-04T22:48:24Z",
+      "message": "fix(settings): Top content hidden on mobile\n\nBecause:\n\n- Without viewport-fit=cover, browsers do not expose env(safe-area-inset-*) values to the page, causing content to render under the status bar or notch in embedded webview contexts\n- The sticky header would pin beneath the native chrome on scroll without a matching safe area offset\n\nThis commit:\n\n- Adds viewport-fit=cover to the viewport meta tag to unlock safe area inset values on iOS and Android\n- Adds padding-top: env(safe-area-inset-top) to body to keep content below the status bar on page load\n- Updates the sticky header's top offset to env(safe-area-inset-top) so it remains visible below the notch when scrolling\n\nCloses #FXA-13203",
+      "parents": [
+        "fc5826ec05d9f3a84cb849906f658d3746072264"
+      ],
+      "tree": "03762db2587b75ebe202033b326b632bcfab2440"
+    },
+    {
+      "sha": "99d11d773e193a1a127c98e8cc9fe47fa5db828c",
+      "url": "https://github.com/mozilla/fxa/commit/99d11d773e193a1a127c98e8cc9fe47fa5db828c",
+      "date": "2026-03-05T03:35:32Z",
+      "message": "fix(fxa-settings): Handle missing account data in localStorage (FXA-13170)",
+      "parents": [
+        "6a587b29a916e6f117333f54eea7f4fe37ad394b"
+      ],
+      "tree": "36a968327233caa492395e57b6deec664e589fe7"
+    },
+    {
+      "sha": "98a9c126c41ea3cb8d39b427e1bd196dc257dc90",
+      "url": "https://github.com/mozilla/fxa/commit/98a9c126c41ea3cb8d39b427e1bd196dc257dc90",
+      "date": "2026-03-05T04:05:48Z",
+      "message": "Merge pull request #20127 from mozilla/fxa-13170\n\nfix(fxa-settings): Handle missing account data in localStorage",
+      "parents": [
+        "f4c4f284d902be64a66d8df6b91571fe5c9b3292",
+        "99d11d773e193a1a127c98e8cc9fe47fa5db828c"
+      ],
+      "tree": "f28c388d41ac72236df65f6138bf7a12cdb954f3"
+    },
+    {
+      "sha": "0e169bb4cb077f571d5b7e6829096934e03d671b",
+      "url": "https://github.com/mozilla/fxa/commit/0e169bb4cb077f571d5b7e6829096934e03d671b",
+      "date": "2026-03-05T13:14:09Z",
+      "message": "Merge pull request #20123 from mozilla/PAY-3542-add-free-trial-configuration-to-strapi\n\nfeat(payments-next): Add free trial configuration to Strapi",
+      "parents": [
+        "98a9c126c41ea3cb8d39b427e1bd196dc257dc90",
+        "4f48d9763c61a66929f8a917723fd7858ffa4f2e"
+      ],
+      "tree": "aba890da1ad3e19bffca617f7c5f71e055ea6a2f"
+    },
+    {
+      "sha": "aaa978c9fb7fe2e7605e7903d806c9f78d6ce852",
+      "url": "https://github.com/mozilla/fxa/commit/aaa978c9fb7fe2e7605e7903d806c9f78d6ce852",
+      "date": "2026-03-05T17:37:30Z",
+      "message": "feat(fxa-auth-server): Migrate integration tests to Jest & fix pairing TOTP test (FXA-12624)\n\nMigrate 4 Mocha integration test files to Jest .in.spec.ts format:\n- subscription_tests: all 13 test cases (disabled + enabled w/ in-process server)\n- token_code_tests: email-2fa verification flow (6 tests)\n- token_expiry_tests: expired token handling (2 tests)\n- verifier_upgrade_tests: verifier version upgrade (1 skipped test)\n\nFix flaky pairing flow TOTP test:\n- Wait for navigation after TOTP code submit in enterTotpCodeViaMarionette\n- Replace .toPass() polling with page.waitForURL for supplicant success check\n\nAlso fix CORS test in misc_tests by adding corsOrigin config override.",
+      "parents": [
+        "0e169bb4cb077f571d5b7e6829096934e03d671b"
+      ],
+      "tree": "b01f40326223a9295c3141e506c7ca9692a5dfaf"
+    },
+    {
+      "sha": "72c765f78f0bf9a6f5bb9ad178352ea578b682a5",
+      "url": "https://github.com/mozilla/fxa/commit/72c765f78f0bf9a6f5bb9ad178352ea578b682a5",
+      "date": "2026-03-05T19:16:14Z",
+      "message": "chore: add Claude Code skills and unignore .claude/skills\n\nAdds six Claude Code slash command skills:\n- security-review: OWASP, secrets, XSS/injection, CORS, crypto, OTP/TOTP, session replay, rate limiting, PII, Docker, CI\n- check-docs: grammar, typos, JSDoc, README, API docs, changelog summary\n- check-smells: design, implementation, test, and dependency smells\n- check-react: component design, hooks, performance, a11y, state management\n- check-githistory: cross-references current changes against git history for regressions\n- explain-code: architecture, annotated walkthrough, gotchas for experienced engineers\n\nAlso unignores .claude/skills/ in .gitignore so skills are tracked in version control.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>",
+      "parents": [
+        "f4c4f284d902be64a66d8df6b91571fe5c9b3292"
+      ],
+      "tree": "5ff5c705ad6226654e3f78e72518952de2bbd8e7"
+    },
+    {
+      "sha": "6a88348fa6162338552fa1d66688430d053ce913",
+      "url": "https://github.com/mozilla/fxa/commit/6a88348fa6162338552fa1d66688430d053ce913",
+      "date": "2026-03-05T19:38:08Z",
+      "message": "Merge pull request #20142 from mozilla/chore-add-skills\n\nchore: add Claude Code skills and unignore .claude/skills",
+      "parents": [
+        "0e169bb4cb077f571d5b7e6829096934e03d671b",
+        "72c765f78f0bf9a6f5bb9ad178352ea578b682a5"
+      ],
+      "tree": "181f3d522353b7c895b9c5f4e5863135f1f9f43c"
+    },
+    {
+      "sha": "e9d0a3285d5dceaad0fb9b75f42af09c2e9dde9f",
+      "url": "https://github.com/mozilla/fxa/commit/e9d0a3285d5dceaad0fb9b75f42af09c2e9dde9f",
+      "date": "2026-03-05T21:08:44Z",
+      "message": "feat(fxa-auth-server): Migrate 19 route unit tests from Mocha to co-located Jest (FXA-12610)\n\nMigrate test files from test/local/routes/ to co-located .spec.ts files\nunder lib/routes/, following the pattern established by ip-profiling.spec.ts.\nMocha originals are kept in place (coexistence). 280 tests across 19 suites.",
+      "parents": [
+        "0e169bb4cb077f571d5b7e6829096934e03d671b"
+      ],
+      "tree": "f0c37624982560e2da670e0b9a12158a659c8793"
+    },
+    {
+      "sha": "c27b5c52bb48c55c76b84ebce5eead4032dd313b",
+      "url": "https://github.com/mozilla/fxa/commit/c27b5c52bb48c55c76b84ebce5eead4032dd313b",
+      "date": "2026-03-05T22:03:58Z",
+      "message": "fix(payments-next): Update copy and Cancel action",
+      "parents": [
+        "e3da348339165947127843879f8ba83c7f8b0d8a"
+      ],
+      "tree": "7553c70d548ad4b01db5075a29347fbd7654ba2c"
+    },
+    {
+      "sha": "67ee6f2d0a05c0b2faf7fe765e9edf83fe0ad8f5",
+      "url": "https://github.com/mozilla/fxa/commit/67ee6f2d0a05c0b2faf7fe765e9edf83fe0ad8f5",
+      "date": "2026-03-05T22:20:07Z",
+      "message": "Merge pull request #20128 from mozilla/PAY-3559\n\nfix(payments-next): Update copy and Cancel action\n\nBecause\n    Per legal feedback, we need to\n        add an After that sentence on our churn flows\n        cancel subscription instead of continue to cancel\n\nThis pull request\n    Standard Cancel\n        Updated \"Stay subscribed\" button label to \"Keep subscription\" as the button navigates the customer to Subscription Management and not Stay subscribed page.\n    Churn Cancel\n        Added \"After that...\" sentence\n        Updated \"Continue to cancel\" button to \"Cancel subscription\"\n        Added success message for when subscription is successfully canceled\n        Added \"You can turn your subscription back on...\" sentence\n        Added message for already_canceling_at_period_end upon refresh\n        Moved out error message for already_canceling_at_period_end and into its own component as it is reused three times (CancelChurn, Churn Error, InterstitialOffer)\n    Churn Stay\n        Add \"After that...\" sentence\n    Offer\n        Created InterstitialOffer component\n        Updated \"Continue to cancel\" button to \"Cancel subscription\"\n        Added success message for when subscription is successfully canceled\n        Added \"You can turn your subscription back on...\" sentence\n        Added message for already_canceling_at_period_end upon refresh",
+      "parents": [
+        "6a88348fa6162338552fa1d66688430d053ce913",
+        "c27b5c52bb48c55c76b84ebce5eead4032dd313b"
+      ],
+      "tree": "7a075d558e1220ac29da18dea97c1f498f433c54"
+    },
+    {
+      "sha": "50cefce31a93a467a9d40a332bee7e3e49a93c16",
+      "url": "https://github.com/mozilla/fxa/commit/50cefce31a93a467a9d40a332bee7e3e49a93c16",
+      "date": "2026-03-06T21:38:31Z",
+      "message": "fix missed delete account procedure version change",
+      "parents": [
+        "67ee6f2d0a05c0b2faf7fe765e9edf83fe0ad8f5"
+      ],
+      "tree": "11a41c674e1fed5bd43dbcff7c318a71087ea663"
+    },
+    {
+      "sha": "cef7081ca430f096e56b73beada6d4dac484fb7e",
+      "url": "https://github.com/mozilla/fxa/commit/cef7081ca430f096e56b73beada6d4dac484fb7e",
+      "date": "2026-03-09T13:09:21Z",
+      "message": "fix(payments-next): [Link] New Link default payment method is not added if \"Email\" and \"Mobile number\" fields are populated in the \"Manage payment methods\" page\nBecause:\n\n* When user wants to save Payment method as Link, it saves as card instead.\n\nThis commit:\n\n* Removes setupFutureUsage: 'off_session' from StripeElementsOptions. It's also redundant, since we have mode: 'setup' there already.\n\nCloses #[PAY-3564](https://mozilla-hub.atlassian.net/browse/PAY-3564)",
+      "parents": [
+        "6a88348fa6162338552fa1d66688430d053ce913"
+      ],
+      "tree": "2c46fde9ab9aa65e8fa407301c63f2187b35169c"
+    },
+    {
+      "sha": "3dc808da440216d0d36d9da2998fe264fd6b3c77",
+      "url": "https://github.com/mozilla/fxa/commit/3dc808da440216d0d36d9da2998fe264fd6b3c77",
+      "date": "2026-03-09T15:31:12Z",
+      "message": "Merge pull request #20137 from mozilla/dependabot/npm_and_yarn/underscore-1.13.8\n\nchore(deps): bump underscore from 1.13.7 to 1.13.8",
+      "parents": [
+        "67ee6f2d0a05c0b2faf7fe765e9edf83fe0ad8f5",
+        "694462dcdba316cc1100359c95440075b1a108b0"
+      ],
+      "tree": "5048f581dc06843b215abf65b220d1b186917b1a"
+    },
+    {
+      "sha": "0ecedd7fecf6a040792bc6ad72afea94a28ec35d",
+      "url": "https://github.com/mozilla/fxa/commit/0ecedd7fecf6a040792bc6ad72afea94a28ec35d",
+      "date": "2026-03-09T15:44:11Z",
+      "message": "chore(deps): bump underscore from 1.13.7 to 1.13.8\n\nBumps [underscore](https://github.com/jashkenas/underscore) from 1.13.7 to 1.13.8.\n- [Commits](https://github.com/jashkenas/underscore/compare/1.13.7...1.13.8)\n\n---\nupdated-dependencies:\n- dependency-name: underscore\n  dependency-version: 1.13.8\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+      "parents": [
+        "3dc808da440216d0d36d9da2998fe264fd6b3c77"
+      ],
+      "tree": "2c5660e7e6cf724ca81f7edafdefbcde1f9d9801"
+    },
+    {
+      "sha": "ca4a834e7c9dd01244d4f269fb8e4d48557f9f78",
+      "url": "https://github.com/mozilla/fxa/commit/ca4a834e7c9dd01244d4f269fb8e4d48557f9f78",
+      "date": "2026-03-09T16:41:47Z",
+      "message": "fix(passwordless): Fix passwordless login & 2FA, add session state tests",
+      "parents": [
+        "67ee6f2d0a05c0b2faf7fe765e9edf83fe0ad8f5"
+      ],
+      "tree": "9536000414f070d8f1f62a0ccd8cd4275e6e4db2"
+    },
+    {
+      "sha": "56e9686d328bbc791ec97c3b937786ccff44f1e5",
+      "url": "https://github.com/mozilla/fxa/commit/56e9686d328bbc791ec97c3b937786ccff44f1e5",
+      "date": "2026-03-09T17:03:21Z",
+      "message": "Merge pull request #20160 from mozilla/dependabot/npm_and_yarn/underscore-1.13.8\n\nchore(deps): bump underscore from 1.13.7 to 1.13.8",
+      "parents": [
+        "3dc808da440216d0d36d9da2998fe264fd6b3c77",
+        "0ecedd7fecf6a040792bc6ad72afea94a28ec35d"
+      ],
+      "tree": "2c5660e7e6cf724ca81f7edafdefbcde1f9d9801"
+    },
+    {
+      "sha": "5fc08abf2b72c5892b8ee2bc19c03f9b79070b74",
+      "url": "https://github.com/mozilla/fxa/commit/5fc08abf2b72c5892b8ee2bc19c03f9b79070b74",
+      "date": "2026-03-09T17:13:59Z",
+      "message": "Merge pull request #20157 from mozilla/fxa-13232\n\nfix(passwordless): Fix passwordless login & 2fa, add session state tests",
+      "parents": [
+        "56e9686d328bbc791ec97c3b937786ccff44f1e5",
+        "ca4a834e7c9dd01244d4f269fb8e4d48557f9f78"
+      ],
+      "tree": "fce869ed1d04b4176c43c404ecad32039279b3df"
+    },
+    {
+      "sha": "7186575b16b3072ff45b8506de6749744d223c40",
+      "url": "https://github.com/mozilla/fxa/commit/7186575b16b3072ff45b8506de6749744d223c40",
+      "date": "2026-03-09T17:15:11Z",
+      "message": "Merge pull request #20155 from mozilla/fix-delete-account-proc-version\n\nfix(db): missed delete account procedure version change",
+      "parents": [
+        "5fc08abf2b72c5892b8ee2bc19c03f9b79070b74",
+        "50cefce31a93a467a9d40a332bee7e3e49a93c16"
+      ],
+      "tree": "6e2be6d7006b5b24b95a70213da5969577cdb758"
+    },
+    {
+      "sha": "cf91efa115049aaae2fbcd4518ada4bf8fb204a4",
+      "url": "https://github.com/mozilla/fxa/commit/cf91efa115049aaae2fbcd4518ada4bf8fb204a4",
+      "date": "2026-03-09T17:19:02Z",
+      "message": "Merge pull request #20141 from mozilla/FXA-13203\n\nfix(settings): Top content hidden on mobile",
+      "parents": [
+        "7186575b16b3072ff45b8506de6749744d223c40",
+        "06a07daf9086293809316587022e87aeccf07b05"
+      ],
+      "tree": "1b8414a7e4945051c75d9547e1133a551ce0c372"
+    },
+    {
+      "sha": "0b72bca9483481369788d5305bb7e9756e9a508c",
+      "url": "https://github.com/mozilla/fxa/commit/0b72bca9483481369788d5305bb7e9756e9a508c",
+      "date": "2026-03-09T17:26:31Z",
+      "message": "Merge pull request #20145 from mozilla/fxa-12624-v3\n\nfeat(fxa-auth-server): Migrate subscription & token integration tests PART 4",
+      "parents": [
+        "cf91efa115049aaae2fbcd4518ada4bf8fb204a4",
+        "aaa978c9fb7fe2e7605e7903d806c9f78d6ce852"
+      ],
+      "tree": "d9dcd7c023b12ac7fddb80b1d71912c461d7842a"
+    },
+    {
+      "sha": "15af9dd9330ecd6b5f5e5d08cc833350f11e2f22",
+      "url": "https://github.com/mozilla/fxa/commit/15af9dd9330ecd6b5f5e5d08cc833350f11e2f22",
+      "date": "2026-03-09T18:01:59Z",
+      "message": "fix(fxa-settings): Prevent duplicate passwordless OTP sends on page refresh (FXA-13230)",
+      "parents": [
+        "0b72bca9483481369788d5305bb7e9756e9a508c"
+      ],
+      "tree": "eae471ca3a5ec691c6cbe2bca693940186c2099b"
+    },
+    {
+      "sha": "82aa181d56b57753889e275553fe915e398cc0c3",
+      "url": "https://github.com/mozilla/fxa/commit/82aa181d56b57753889e275553fe915e398cc0c3",
+      "date": "2026-03-09T18:43:23Z",
+      "message": "Merge pull request #20158 from mozilla/fxa-13230\n\nfix(fxa-settings): Prevent duplicate passwordless OTP sends on page reload",
+      "parents": [
+        "0b72bca9483481369788d5305bb7e9756e9a508c",
+        "15af9dd9330ecd6b5f5e5d08cc833350f11e2f22"
+      ],
+      "tree": "eae471ca3a5ec691c6cbe2bca693940186c2099b"
+    },
+    {
+      "sha": "566b091357849fd50529bd9a43516cdf5167d000",
+      "url": "https://github.com/mozilla/fxa/commit/566b091357849fd50529bd9a43516cdf5167d000",
+      "date": "2026-03-09T19:05:53Z",
+      "message": "feat(passkeys): add auth server passkey configs\n\nBecause:\n\n* we need to load passkey configs to auth server\n\nThis commit:\n\n* defines convict passkey configs\n\nCloses FXA-13057",
+      "parents": [
+        "82aa181d56b57753889e275553fe915e398cc0c3"
+      ],
+      "tree": "f35222f9236d2cd8952133adc891f4b868c76725"
+    },
+    {
+      "sha": "f85a47bfc633eefeb6ca3022d29f3e356cce1efc",
+      "url": "https://github.com/mozilla/fxa/commit/f85a47bfc633eefeb6ca3022d29f3e356cce1efc",
+      "date": "2026-03-09T19:35:58Z",
+      "message": "Merge pull request #20133 from mozilla/FXA-13057\n\nfeat(passkeys): add auth server passkey configs",
+      "parents": [
+        "82aa181d56b57753889e275553fe915e398cc0c3",
+        "566b091357849fd50529bd9a43516cdf5167d000"
+      ],
+      "tree": "f35222f9236d2cd8952133adc891f4b868c76725"
+    },
+    {
+      "sha": "7fe9eff7d248150fe331d80d39e1ad012511810e",
+      "url": "https://github.com/mozilla/fxa/commit/7fe9eff7d248150fe331d80d39e1ad012511810e",
+      "date": "2026-03-09T19:40:09Z",
+      "message": "test(fxa-auth-server): migrate DB, Redis & storage tests from Mocha to Jest (FXA-12564)\n\n- Convert DB, Redis, and storage test files from Mocha/Chai to Jest\n- Set maxWorkers=4 for Jest unit tests to prevent OOM kills\n- Use page.waitForURL for pairing flow success check in functional tests",
+      "parents": [
+        "f85a47bfc633eefeb6ca3022d29f3e356cce1efc"
+      ],
+      "tree": "9c9bc11bfc48f580bdc3eef7c24b0d83e60d841c"
+    },
+    {
+      "sha": "2fac79702080a20b3a72d7038799a5cdf0aa976f",
+      "url": "https://github.com/mozilla/fxa/commit/2fac79702080a20b3a72d7038799a5cdf0aa976f",
+      "date": "2026-03-09T20:06:49Z",
+      "message": "Merge pull request #20144 from mozilla/fxa-12564-migrate-db-redis-storage-tests\n\ntest(fxa-auth-server): migrate DB, Redis & storage tests from Mocha PART 3",
+      "parents": [
+        "f85a47bfc633eefeb6ca3022d29f3e356cce1efc",
+        "7fe9eff7d248150fe331d80d39e1ad012511810e"
+      ],
+      "tree": "9c9bc11bfc48f580bdc3eef7c24b0d83e60d841c"
+    },
+    {
+      "sha": "0b9ef8fff0112814d128d48d3bbc6409b456c1ef",
+      "url": "https://github.com/mozilla/fxa/commit/0b9ef8fff0112814d128d48d3bbc6409b456c1ef",
+      "date": "2026-03-09T23:40:41Z",
+      "message": "feat(passkeys): Add passkey manager functions\n\nBecause:\n- The passkey routes needs to enforce business rules before touching the database\n\nThis commit:\n- Implements PasskeyManager with the full passkey lifecycle: register, post-auth update, list, rename, delete, and bulk delete\n- Guards maxPasskeysPerUser config with @Min(1) to prevent accidentally disabling registration\n- Adds unit and integration tests for the manager\n\nCloses #FXA-13064",
+      "parents": [
+        "2fac79702080a20b3a72d7038799a5cdf0aa976f"
+      ],
+      "tree": "a9ad5f29e05edad3017597d306fb56ee6bb81fa1"
+    },
+    {
+      "sha": "e15be325da2338bdc7b887cbe45cbc8e97850eee",
+      "url": "https://github.com/mozilla/fxa/commit/e15be325da2338bdc7b887cbe45cbc8e97850eee",
+      "date": "2026-03-10T00:01:08Z",
+      "message": "jest-junit CI only",
+      "parents": [
+        "0b9ef8fff0112814d128d48d3bbc6409b456c1ef"
+      ],
+      "tree": "663f00073007f2b2436fb6bd9a335633c9b41767"
+    },
+    {
+      "sha": "b343151997bb874e70de0e2e2605612feab60b4b",
+      "url": "https://github.com/mozilla/fxa/commit/b343151997bb874e70de0e2e2605612feab60b4b",
+      "date": "2026-03-10T00:29:25Z",
+      "message": "Merge pull request #20110 from mozilla/fxa-12623\n\nfix(test): Migrate more Mocha integration tests to Jest PART 2",
+      "parents": [
+        "2fac79702080a20b3a72d7038799a5cdf0aa976f",
+        "aabdc277d59ac42ca7663e2cfe564022496ac932"
+      ],
+      "tree": "515f5f3a2db6aa36595d76d1d1e907e6053913d7"
+    },
+    {
+      "sha": "1ef7d730b883924e4b154664eb0bea64164cbd18",
+      "url": "https://github.com/mozilla/fxa/commit/1ef7d730b883924e4b154664eb0bea64164cbd18",
+      "date": "2026-03-10T16:26:28Z",
+      "message": "Merge pull request #20147 from mozilla/fxa-12610\n\nfeat(fxa-auth-server): Migrate 19 route unit tests from Mocha to Jest PART 6",
+      "parents": [
+        "b343151997bb874e70de0e2e2605612feab60b4b",
+        "e9d0a3285d5dceaad0fb9b75f42af09c2e9dde9f"
+      ],
+      "tree": "0db75a8f9243053a47adba410753c876d09cd7b3"
+    },
+    {
+      "sha": "6e666670d293b2cef43fffd443d74cd7545cea6c",
+      "url": "https://github.com/mozilla/fxa/commit/6e666670d293b2cef43fffd443d74cd7545cea6c",
+      "date": "2026-03-10T16:52:41Z",
+      "message": "fix(signin): Render cached signin for passwordless users in Sync flow\n\nBecause:\n* We recently made some changes to the Signin page to hide the third party auth buttons in favor of showing a cached sign in view for passwordless users signing into Sync. There is a bug where we render the password input for passwordless users trying to sign into Sync\n\nThis commit:\n* Updates the isPasswordNeeded logic to always exclude users that do not have a password\n* Navigates these users to set password instead and does not send web channel messages until password creation is complete\n\ncloses FXA-13251",
+      "parents": [
+        "b343151997bb874e70de0e2e2605612feab60b4b"
+      ],
+      "tree": "aab2c7d6a7c4c318f4affca17253e5319e772a38"
+    },
+    {
+      "sha": "d6b7c8ad9272c5fdd3c56b9f957475c0645507bf",
+      "url": "https://github.com/mozilla/fxa/commit/d6b7c8ad9272c5fdd3c56b9f957475c0645507bf",
+      "date": "2026-03-10T17:44:46Z",
+      "message": "Merge pull request #20148 from mozilla/PAY-3564-link-new-link-default-payment-method-is-not-added-if-email-and-mobile-number-fields-are-populated-in-the-manage-payment-methods-page\n\nfix(payments-next): [Link] New Link default payment method is not added if \"Email\" and \"Mobile number\" fields are populated in the \"Manage payment methods\" page",
+      "parents": [
+        "1ef7d730b883924e4b154664eb0bea64164cbd18",
+        "cef7081ca430f096e56b73beada6d4dac484fb7e"
+      ],
+      "tree": "1187cc53467ab42f704ff099c30e222f10f64196"
+    },
+    {
+      "sha": "8996c73858990a42dd85a5cea8de1591ecb650a0",
+      "url": "https://github.com/mozilla/fxa/commit/8996c73858990a42dd85a5cea8de1591ecb650a0",
+      "date": "2026-03-10T18:05:45Z",
+      "message": "Merge pull request #20134 from mozilla/PAY-2131\n\nfeat(payments-next): Replace console logging calls with LoggerService",
+      "parents": [
+        "d6b7c8ad9272c5fdd3c56b9f957475c0645507bf",
+        "8ed04025aafb1a8b1581dfb9ac051162882232aa"
+      ],
+      "tree": "2cfaa146912f3c1a8cedfb0dcde49a25b83a8c7e"
+    },
+    {
+      "sha": "cad1e171f5d526174f749fcc60850fbb346476f2",
+      "url": "https://github.com/mozilla/fxa/commit/cad1e171f5d526174f749fcc60850fbb346476f2",
+      "date": "2026-03-10T19:11:09Z",
+      "message": "fix(lint): Fixes auth-server jest workers lint",
+      "parents": [
+        "8996c73858990a42dd85a5cea8de1591ecb650a0"
+      ],
+      "tree": "f83c038a5915f80591d4d5bbe4502f91b035c61e"
+    },
+    {
+      "sha": "3b575498b9d1a1c4226c9f6190f23b6278d42211",
+      "url": "https://github.com/mozilla/fxa/commit/3b575498b9d1a1c4226c9f6190f23b6278d42211",
+      "date": "2026-03-10T19:26:52Z",
+      "message": "Merge pull request #20120 from fkiriakos07/zizmor-auto-fixes\n\nfix FXA-13208: implement guidelines for github actions",
+      "parents": [
+        "8996c73858990a42dd85a5cea8de1591ecb650a0",
+        "a7335b2673f38ab3191d11dd873d9f27bcf1c198"
+      ],
+      "tree": "94b65bafbb1e1e22a358cfe134a769c56c81e109"
+    },
+    {
+      "sha": "54acdfe602968222d4c49ffad79b66318602b3b1",
+      "url": "https://github.com/mozilla/fxa/commit/54acdfe602968222d4c49ffad79b66318602b3b1",
+      "date": "2026-03-10T19:27:18Z",
+      "message": "Merge pull request #20168 from mozilla/fix-workers\n\nfix(lint): Fixes auth-server jest workers lint",
+      "parents": [
+        "3b575498b9d1a1c4226c9f6190f23b6278d42211",
+        "cad1e171f5d526174f749fcc60850fbb346476f2"
+      ],
+      "tree": "3a6d84b01ccbe26548cb3ca6731a04df663b351b"
+    },
+    {
+      "sha": "c8970f917ba16a7855a0e017fc4b12cffc96d3b8",
+      "url": "https://github.com/mozilla/fxa/commit/c8970f917ba16a7855a0e017fc4b12cffc96d3b8",
+      "date": "2026-03-10T19:28:10Z",
+      "message": "Merge pull request #20135 from mozilla/FXA-13064\n\nfeat(passkeys): Add passkey manager functions",
+      "parents": [
+        "54acdfe602968222d4c49ffad79b66318602b3b1",
+        "e15be325da2338bdc7b887cbe45cbc8e97850eee"
+      ],
+      "tree": "2375a9a56607e7c8d751c17465d38d57d2ff4461"
+    },
+    {
+      "sha": "5f71be242f344ff35f07bd2be7731a8c77e02fc2",
+      "url": "https://github.com/mozilla/fxa/commit/5f71be242f344ff35f07bd2be7731a8c77e02fc2",
+      "date": "2026-03-10T19:28:39Z",
+      "message": "chore(deps): bump actions/upload-artifact from 6 to 7\n\nBumps [actions/upload-artifact](https://github.com/actions/upload-artifact) from 6 to 7.\n- [Release notes](https://github.com/actions/upload-artifact/releases)\n- [Commits](https://github.com/actions/upload-artifact/compare/v6...v7)\n\n---\nupdated-dependencies:\n- dependency-name: actions/upload-artifact\n  dependency-version: '7'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+      "parents": [
+        "c8970f917ba16a7855a0e017fc4b12cffc96d3b8"
+      ],
+      "tree": "d9b277c0c8365195f18121394e693cb7b75c46ee"
+    },
+    {
+      "sha": "5ae1396c078f91a8df3eccb7d9b8fbcb7289d8f4",
+      "url": "https://github.com/mozilla/fxa/commit/5ae1396c078f91a8df3eccb7d9b8fbcb7289d8f4",
+      "date": "2026-03-10T19:28:42Z",
+      "message": "chore(deps): bump actions/download-artifact from 7 to 8\n\nBumps [actions/download-artifact](https://github.com/actions/download-artifact) from 7 to 8.\n- [Release notes](https://github.com/actions/download-artifact/releases)\n- [Commits](https://github.com/actions/download-artifact/compare/v7...v8)\n\n---\nupdated-dependencies:\n- dependency-name: actions/download-artifact\n  dependency-version: '8'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+      "parents": [
+        "c8970f917ba16a7855a0e017fc4b12cffc96d3b8"
+      ],
+      "tree": "758386bd0857acae95f9e18f53c14fc24ca26848"
+    },
+    {
+      "sha": "d3d77e940b4ee0a4ead62c04ba1e64dacd6860ca",
+      "url": "https://github.com/mozilla/fxa/commit/d3d77e940b4ee0a4ead62c04ba1e64dacd6860ca",
+      "date": "2026-03-10T19:39:15Z",
+      "message": "Merge pull request #20162 from mozilla/FXA-13251\n\nfix(signin): Render cached signin for passwordless users in Sync flow",
+      "parents": [
+        "c8970f917ba16a7855a0e017fc4b12cffc96d3b8",
+        "6e666670d293b2cef43fffd443d74cd7545cea6c"
+      ],
+      "tree": "dfda1360209e61a35ec85982b3e954d81fa9e112"
+    },
+    {
+      "sha": "8ab2fd530d5ea4940cbd4eb6f8b745280eed78d8",
+      "url": "https://github.com/mozilla/fxa/commit/8ab2fd530d5ea4940cbd4eb6f8b745280eed78d8",
+      "date": "2026-03-10T19:51:18Z",
+      "message": "Merge pull request #20116 from mozilla/dependabot/github_actions/actions/upload-artifact-7\n\nchore(deps): bump actions/upload-artifact from 6 to 7",
+      "parents": [
+        "d3d77e940b4ee0a4ead62c04ba1e64dacd6860ca",
+        "5f71be242f344ff35f07bd2be7731a8c77e02fc2"
+      ],
+      "tree": "10e17bae5d6deeb3e1b4834e3df9e71bb1c361d8"
+    },
+    {
+      "sha": "20db6dfd5a5f3baa74826da227436fee99adf29d",
+      "url": "https://github.com/mozilla/fxa/commit/20db6dfd5a5f3baa74826da227436fee99adf29d",
+      "date": "2026-03-10T19:53:31Z",
+      "message": "Merge pull request #20117 from mozilla/dependabot/github_actions/actions/download-artifact-8\n\nchore(deps): bump actions/download-artifact from 7 to 8",
+      "parents": [
+        "8ab2fd530d5ea4940cbd4eb6f8b745280eed78d8",
+        "5ae1396c078f91a8df3eccb7d9b8fbcb7289d8f4"
+      ],
+      "tree": "bb273081c9b6b25cdd86659a09e03a32bd8cc20f"
+    }
+  ]
+}

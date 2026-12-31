@@ -1,0 +1,46 @@
+{
+  "triple": [
+    {
+      "sha": "ab2d6e040c60ed64b6d11827f2dc63a1bd3d4e96",
+      "url": "https://github.com/vuminhhoa/vuminhhoa/commit/ab2d6e040c60ed64b6d11827f2dc63a1bd3d4e96",
+      "date": "2026-11-10T00:01:12Z",
+      "message": "Update recent writing from the blog",
+      "parents": [
+        "68fbbc0af594bdd9da4564b9e931320f886feead"
+      ],
+      "tree": "96f8bb2edeb5c8af3e161844ce92d552bed2deea"
+    },
+    {
+      "sha": "b561573c2dc6b1650bfd6fc30ceffcfc9267f744",
+      "url": "https://github.com/vuminhhoa/vuminhhoa/commit/b561573c2dc6b1650bfd6fc30ceffcfc9267f744",
+      "date": "2026-11-11T10:28:29Z",
+      "message": "ci: pin checkout, scope write permission to the job, drop persisted token\n\nPin actions/checkout to the v7.0.1 commit SHA instead of a movable tag,\ndefault the workflow to no permissions with contents: write only on the\nupdate job, and stop checkout from writing GITHUB_TOKEN into .git/config\n(blog-post-workflow sets its own authenticated remote).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "parents": [
+        "ab2d6e040c60ed64b6d11827f2dc63a1bd3d4e96"
+      ],
+      "tree": "f95405e0642007b8e4bc9ba876399972d5c6b8d5"
+    },
+    {
+      "sha": "9c703d303bc8b284de81226ba378d7db4e2949ba",
+      "url": "https://github.com/vuminhhoa/vuminhhoa/commit/9c703d303bc8b284de81226ba378d7db4e2949ba",
+      "date": "2026-11-28T18:35:20Z",
+      "message": "ci: keep checkout's credentials so the README push authenticates\n\npersist-credentials: false (b561573) broke every run since 2026-11-11:\nblog-post-workflow sets its remote to https://<token>@github.com, which\nGITHUB_TOKEN can't authenticate with, so git push asked for a password.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "parents": [
+        "dde9cd5322f3c9c070d181b7138a1977bf4e233a"
+      ],
+      "tree": "5e9aca36e6a8b921357af2f4c7084c9e1a57886c"
+    }
+  ],
+  "intervening": [
+    {
+      "sha": "dde9cd5322f3c9c070d181b7138a1977bf4e233a",
+      "url": "https://github.com/vuminhhoa/vuminhhoa/commit/dde9cd5322f3c9c070d181b7138a1977bf4e233a",
+      "date": "2026-11-28T16:28:41Z",
+      "message": "Point projects at atticloom.com, mention AtticLoom\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "parents": [
+        "b561573c2dc6b1650bfd6fc30ceffcfc9267f744"
+      ],
+      "tree": "40d26dec5a815909685d0f0fe5b719f59882fefa"
+    }
+  ]
+}

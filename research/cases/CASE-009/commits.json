@@ -1,0 +1,35 @@
+{
+  "triple": [
+    {
+      "sha": "189340a0b00a0f59edf0f6edf2152b17d478e4f0",
+      "url": "https://github.com/simonwhitaker/guardian-quiz-ios/commit/189340a0b00a0f59edf0f6edf2152b17d478e4f0",
+      "date": "2026-08-01T00:29:31Z",
+      "message": "Update release sentinel timestamp",
+      "parents": [
+        "1b4dc99d52d0bad86409e7b1a97fcd4f38bb4c0d"
+      ],
+      "tree": "dd91334be122a6900831e67a84c0b724599323a4"
+    },
+    {
+      "sha": "9248f9f5ffee3e0bcd1644cce3d94fb715aa260c",
+      "url": "https://github.com/simonwhitaker/guardian-quiz-ios/commit/9248f9f5ffee3e0bcd1644cce3d94fb715aa260c",
+      "date": "2026-08-10T18:59:06Z",
+      "message": "Run zizmor --fix-all",
+      "parents": [
+        "189340a0b00a0f59edf0f6edf2152b17d478e4f0"
+      ],
+      "tree": "c158c91f762d4d9d15f06f6d11f0d6344b682de4"
+    },
+    {
+      "sha": "d41bd92f72f500ae19beba6bbce06fb93b2c85fa",
+      "url": "https://github.com/simonwhitaker/guardian-quiz-ios/commit/d41bd92f72f500ae19beba6bbce06fb93b2c85fa",
+      "date": "2026-09-01T08:25:22Z",
+      "message": "Remove persist-credentials from checkout step\n\nRemoved persist-credentials option from checkout action.\r\n\r\nDenying persist credentials is best practice but for this workflow it's overkill, and it broke the push.",
+      "parents": [
+        "9248f9f5ffee3e0bcd1644cce3d94fb715aa260c"
+      ],
+      "tree": "093c95caf388d69bb4a19b54ad2645d01ad72746"
+    }
+  ],
+  "intervening": []
+}

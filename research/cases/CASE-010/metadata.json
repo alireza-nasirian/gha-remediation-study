@@ -1,0 +1,113 @@
+{
+  "repository": "vuminhhoa/vuminhhoa",
+  "repository_url": "https://github.com/vuminhhoa/vuminhhoa",
+  "primary_language": null,
+  "stars": 0,
+  "archived": false,
+  "fork": false,
+  "default_branch": "main",
+  "collection_timestamp": "2026-12-30T23:59:54.066821+00:00",
+  "workflow_path": ".github/workflows/blog-posts.yml",
+  "workflow_name": "Update blog posts",
+  "relevant_trigger": [
+    "repository_dispatch",
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "c0_workflow_path": ".github/workflows/blog-posts.yml",
+  "original_configuration": {
+    "permissions": {
+      "workflow": {
+        "contents": "write"
+      }
+    },
+    "checkout": {
+      "update": [
+        "default"
+      ]
+    }
+  },
+  "hardened_configuration": {
+    "permissions": {
+      "workflow": {},
+      "update": {
+        "contents": "write"
+      }
+    },
+    "checkout": {
+      "update": [
+        false
+      ]
+    }
+  },
+  "corrected_configuration": {
+    "permissions": {
+      "workflow": {},
+      "update": {
+        "contents": "write"
+      }
+    },
+    "checkout": {
+      "update": [
+        "default"
+      ]
+    }
+  },
+  "pre_correction": {
+    "permissions": {
+      "workflow": {},
+      "update": {
+        "contents": "write"
+      }
+    },
+    "checkout": {
+      "update": [
+        false
+      ]
+    }
+  },
+  "intermediate_count": 1,
+  "c0_sha": "ab2d6e040c60ed64b6d11827f2dc63a1bd3d4e96",
+  "c0_url": "https://github.com/vuminhhoa/vuminhhoa/commit/ab2d6e040c60ed64b6d11827f2dc63a1bd3d4e96",
+  "c0_date": "2026-11-10T00:01:12Z",
+  "c0_message": "Update recent writing from the blog",
+  "c1_sha": "b561573c2dc6b1650bfd6fc30ceffcfc9267f744",
+  "c1_url": "https://github.com/vuminhhoa/vuminhhoa/commit/b561573c2dc6b1650bfd6fc30ceffcfc9267f744",
+  "c1_date": "2026-11-11T10:28:29Z",
+  "c1_message": "ci: pin checkout, scope write permission to the job, drop persisted token\n\nPin actions/checkout to the v7.0.1 commit SHA instead of a movable tag,\ndefault the workflow to no permissions with contents: write only on the\nupdate job, and stop checkout from writing GITHUB_TOKEN into .git/config\n(blog-post-workflow sets its own authenticated remote).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+  "c1_pr_url": null,
+  "c2_sha": "9c703d303bc8b284de81226ba378d7db4e2949ba",
+  "c2_url": "https://github.com/vuminhhoa/vuminhhoa/commit/9c703d303bc8b284de81226ba378d7db4e2949ba",
+  "c2_date": "2026-11-28T18:35:20Z",
+  "c2_message": "ci: keep checkout's credentials so the README push authenticates\n\npersist-credentials: false (b561573) broke every run since 2026-11-11:\nblog-post-workflow sets its remote to https://<token>@github.com, which\nGITHUB_TOKEN can't authenticate with, so git push asked for a password.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+  "c2_pr_url": null,
+  "days_until_correction": 17.33809,
+  "key": "9c703d303",
+  "affected_job": "update",
+  "affected_step": "gautamkrishnar/blog-post-workflow",
+  "triggering_context": "Blog update dispatch or schedule requiring a README change",
+  "expected_functionality": "Push refreshed blog entries to the profile README",
+  "observed_failure": "Git requested a password during push",
+  "modification_source": "Explicit token-scoping and checkout hardening",
+  "regression_category": "Git repository write",
+  "correction_type": "Credential configuration adjustment",
+  "security_property_after_correction": "Fully reverted",
+  "causal_explanation": "The blog action's remote did not authenticate independently according to C2. Removing false restores checkout authentication while retaining job-scoped write.",
+  "alternative_explanations": "C1 also pinned checkout and moved permissions. One interval success means the author's every-run claim is not taken literally. Post-fix events can differ.",
+  "case_id": "CASE-010",
+  "hardening_category": "Credential persistence",
+  "structural_pattern": "persistence restored",
+  "affected_operation": "Push refreshed blog entries to the profile README",
+  "intended_security_property": "Keep checkout credentials unavailable to later Git operations by default.",
+  "evidence_type": "Corrective commit and interval run",
+  "evidence_url": "https://github.com/vuminhhoa/vuminhhoa/commit/9c703d303bc8b284de81226ba378d7db4e2949ba",
+  "evidence_excerpt": "ci: keep checkout's credentials so the README push authenticates\n\npersist-credentials: false (b561573) broke every run since 2026-11-11:\nblog-post-workflow sets its remote to https://<token>@github.com, which\nGITHUB_TOKEN can't authenticate with, so git push asked for a password.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+  "interval_run": "https://github.com/vuminhhoa/vuminhhoa/actions/runs/46172809233",
+  "issue_url": null,
+  "confidence_level": "High",
+  "reproducibility_assessment": "Historical evidence only. No controlled reproduction.",
+  "inclusion_status": "Accepted",
+  "exclusion_reason": null,
+  "manual_review_status": "Single analyst, documented attribution",
+  "later_success": "https://github.com/vuminhhoa/vuminhhoa/actions/runs/46176681243"
+}

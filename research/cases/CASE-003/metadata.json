@@ -1,0 +1,117 @@
+{
+  "repository": "fespino/resgraph",
+  "repository_url": "https://github.com/fespino/resgraph",
+  "primary_language": "Python",
+  "stars": 1,
+  "archived": false,
+  "fork": false,
+  "default_branch": "main",
+  "collection_timestamp": "2026-12-31T00:00:20.654361+00:00",
+  "workflow_path": ".github/workflows/ci.yml",
+  "workflow_name": "CI",
+  "relevant_trigger": [
+    "push",
+    "pull_request"
+  ],
+  "c0_workflow_path": ".github/workflows/ci.yml",
+  "original_configuration": {
+    "permissions": {
+      "workflow": null,
+      "test": {
+        "contents": "write",
+        "pull-requests": "write"
+      }
+    },
+    "checkout": {
+      "test": [
+        "default"
+      ]
+    }
+  },
+  "hardened_configuration": {
+    "permissions": {
+      "workflow": null,
+      "test": {
+        "contents": "write",
+        "pull-requests": "write"
+      }
+    },
+    "checkout": {
+      "test": [
+        false
+      ]
+    }
+  },
+  "corrected_configuration": {
+    "permissions": {
+      "workflow": null,
+      "test": {
+        "contents": "write",
+        "pull-requests": "write"
+      }
+    },
+    "checkout": {
+      "test": [
+        true
+      ]
+    }
+  },
+  "pre_correction": {
+    "permissions": {
+      "workflow": null,
+      "test": {
+        "contents": "write",
+        "pull-requests": "write"
+      }
+    },
+    "checkout": {
+      "test": [
+        false
+      ]
+    }
+  },
+  "intermediate_count": 6,
+  "c0_sha": "72f19ce30ded21693e7006518806a442c4266cac",
+  "c0_url": "https://github.com/fespino/resgraph/commit/72f19ce30ded21693e7006518806a442c4266cac",
+  "c0_date": "2026-07-27T10:37:08Z",
+  "c0_message": "ci: TruffleHog secret scan, OSV dependency scan, bandit, dependabot\n\nPinned action SHAs, --only-verified TruffleHog with PR-diff scanning,\nchecksum-verified osv-scanner binary, staggered weekly crons,\nconcurrency cancel-in-progress, job timeouts.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
+  "c1_sha": "435e4e062837ad5d9d7dfe14ba3a25b829d0b363",
+  "c1_url": "https://github.com/fespino/resgraph/commit/435e4e062837ad5d9d7dfe14ba3a25b829d0b363",
+  "c1_date": "2026-07-27T10:41:00Z",
+  "c1_message": "ci: pin all actions by SHA, zizmor workflow audit, SECURITY.md\n\nzizmor lints the workflows themselves (unpinned actions, credential\npersistence, template injection) — the CI's supply chain is part of\nthe attack surface. All action refs now commit-SHA-pinned;\npersist-credentials disabled on checkouts. SECURITY.md routes reports\nto GitHub private vulnerability reporting.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
+  "c1_pr_url": "https://github.com/fespino/resgraph/pull/3",
+  "c2_sha": "95027396ede3007bfeed4092af4b8dfe304bb7fe",
+  "c2_url": "https://github.com/fespino/resgraph/commit/95027396ede3007bfeed4092af4b8dfe304bb7fe",
+  "c2_date": "2026-07-27T11:26:59Z",
+  "c2_message": "fix(ci): restore checkout credentials for coverage data-branch push (#13)\n\npy-cov-action pushes python-coverage-comment-action-data via git on\nmain pushes; persist-credentials:false left git unauthenticated and\nbroke CI on the first merge (issue #12). Exception documented in\n.github/zizmor.yml.\n\nCloses #12.",
+  "c2_pr_url": "https://github.com/fespino/resgraph/pull/13",
+  "days_until_correction": 0.031933,
+  "key": "95027396e",
+  "affected_job": "test",
+  "affected_step": "Coverage comment",
+  "triggering_context": "Push to main following merge, unlike a PR API comment",
+  "expected_functionality": "Push coverage history to the data branch",
+  "observed_failure": "Coverage action could not read a Git username",
+  "modification_source": "SHA pinning and zizmor audit PR 3",
+  "regression_category": "Git repository write",
+  "correction_type": "Credential configuration adjustment",
+  "security_property_after_correction": "Fully reverted",
+  "causal_explanation": "The action uses Git on main even though it uses the API for PRs. C2 persists the token again and documents a scanner exception.",
+  "alternative_explanations": "C1 also changes checkout major version. C2 retains that version. Issue 12 and PR 13 may share an author.",
+  "case_id": "CASE-003",
+  "hardening_category": "Credential persistence",
+  "structural_pattern": "persistence restored",
+  "affected_operation": "Push coverage history to the data branch",
+  "intended_security_property": "Keep checkout credentials unavailable to later Git operations by default.",
+  "evidence_type": "Corrective commit and interval run",
+  "evidence_url": "https://github.com/fespino/resgraph/commit/95027396ede3007bfeed4092af4b8dfe304bb7fe",
+  "evidence_excerpt": "fix(ci): restore checkout credentials for coverage data-branch push (#13)\n\npy-cov-action pushes python-coverage-comment-action-data via git on\nmain pushes; persist-credentials:false left git unauthenticated and\nbroke CI on the first merge (issue #12). Exception documented in\n.github/zizmor.yml.\n\nCloses #12.",
+  "interval_run": "https://github.com/fespino/resgraph/actions/runs/30260592675",
+  "issue_url": "https://github.com/fespino/resgraph/issues/12",
+  "confidence_level": "High",
+  "reproducibility_assessment": "Historical evidence only. No controlled reproduction.",
+  "inclusion_status": "Accepted",
+  "exclusion_reason": null,
+  "manual_review_status": "Single analyst, documented attribution",
+  "later_success": "https://github.com/fespino/resgraph/actions/runs/30261977042"
+}

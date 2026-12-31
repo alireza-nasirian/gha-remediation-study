@@ -1,0 +1,109 @@
+{
+  "repository": "simonwhitaker/guardian-quiz-ios",
+  "repository_url": "https://github.com/simonwhitaker/guardian-quiz-ios",
+  "primary_language": "Swift",
+  "stars": 0,
+  "archived": false,
+  "fork": false,
+  "default_branch": "main",
+  "collection_timestamp": "2026-12-30T23:59:37.223354+00:00",
+  "workflow_path": ".github/workflows/update-release-sentinel.yml",
+  "workflow_name": "Trigger a release",
+  "relevant_trigger": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "c0_workflow_path": ".github/workflows/update-release-sentinel.yml",
+  "original_configuration": {
+    "permissions": {
+      "workflow": {
+        "contents": "write"
+      }
+    },
+    "checkout": {
+      "update-sentinel": [
+        "default"
+      ]
+    }
+  },
+  "hardened_configuration": {
+    "permissions": {
+      "workflow": {
+        "contents": "write"
+      }
+    },
+    "checkout": {
+      "update-sentinel": [
+        false
+      ]
+    }
+  },
+  "corrected_configuration": {
+    "permissions": {
+      "workflow": {
+        "contents": "write"
+      }
+    },
+    "checkout": {
+      "update-sentinel": [
+        "default"
+      ]
+    }
+  },
+  "pre_correction": {
+    "permissions": {
+      "workflow": {
+        "contents": "write"
+      }
+    },
+    "checkout": {
+      "update-sentinel": [
+        false
+      ]
+    }
+  },
+  "intermediate_count": 0,
+  "c0_sha": "189340a0b00a0f59edf0f6edf2152b17d478e4f0",
+  "c0_url": "https://github.com/simonwhitaker/guardian-quiz-ios/commit/189340a0b00a0f59edf0f6edf2152b17d478e4f0",
+  "c0_date": "2026-08-01T00:29:31Z",
+  "c0_message": "Update release sentinel timestamp",
+  "c1_sha": "9248f9f5ffee3e0bcd1644cce3d94fb715aa260c",
+  "c1_url": "https://github.com/simonwhitaker/guardian-quiz-ios/commit/9248f9f5ffee3e0bcd1644cce3d94fb715aa260c",
+  "c1_date": "2026-08-10T18:59:06Z",
+  "c1_message": "Run zizmor --fix-all",
+  "c1_pr_url": null,
+  "c2_sha": "d41bd92f72f500ae19beba6bbce06fb93b2c85fa",
+  "c2_url": "https://github.com/simonwhitaker/guardian-quiz-ios/commit/d41bd92f72f500ae19beba6bbce06fb93b2c85fa",
+  "c2_date": "2026-09-01T08:25:22Z",
+  "c2_message": "Remove persist-credentials from checkout step\n\nRemoved persist-credentials option from checkout action.\r\n\r\nDenying persist credentials is best practice but for this workflow it's overkill, and it broke the push.",
+  "c2_pr_url": null,
+  "days_until_correction": 21.559907,
+  "key": "d41bd92f7",
+  "affected_job": "update-sentinel",
+  "affected_step": "Commit and push",
+  "triggering_context": "Monthly or manual sentinel refresh with a changed timestamp",
+  "expected_functionality": "Push a timestamp commit to trigger a release",
+  "observed_failure": "Developer reports a broken push",
+  "modification_source": "zizmor --fix-all",
+  "regression_category": "Git repository write",
+  "correction_type": "Credential configuration adjustment",
+  "security_property_after_correction": "Fully reverted",
+  "causal_explanation": "C1 disabled persistence before a plain push. C2 removes that checkout option while retaining the action pin.",
+  "alternative_explanations": "Pinning changed at C1. The failed run alone does not identify the step. The narrow rollback and commit message link it to authentication.",
+  "case_id": "CASE-009",
+  "hardening_category": "Credential persistence",
+  "structural_pattern": "persistence restored",
+  "affected_operation": "Push a timestamp commit to trigger a release",
+  "intended_security_property": "Keep checkout credentials unavailable to later Git operations by default.",
+  "evidence_type": "Corrective commit and interval run",
+  "evidence_url": "https://github.com/simonwhitaker/guardian-quiz-ios/commit/d41bd92f72f500ae19beba6bbce06fb93b2c85fa",
+  "evidence_excerpt": "Remove persist-credentials from checkout step\n\nRemoved persist-credentials option from checkout action.\r\n\r\nDenying persist credentials is best practice but for this workflow it's overkill, and it broke the push.",
+  "interval_run": "https://github.com/simonwhitaker/guardian-quiz-ios/actions/runs/33465010293",
+  "issue_url": null,
+  "confidence_level": "High",
+  "reproducibility_assessment": "Historical evidence only. No controlled reproduction.",
+  "inclusion_status": "Accepted",
+  "exclusion_reason": null,
+  "manual_review_status": "Single analyst, documented attribution",
+  "later_success": "https://github.com/simonwhitaker/guardian-quiz-ios/actions/runs/36811462828"
+}

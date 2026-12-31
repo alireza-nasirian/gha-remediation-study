@@ -1,0 +1,112 @@
+{
+  "repository": "mozilla/fxa",
+  "repository_url": "https://github.com/mozilla/fxa",
+  "primary_language": "TypeScript",
+  "stars": 698,
+  "archived": false,
+  "fork": false,
+  "default_branch": "main",
+  "collection_timestamp": "2026-12-31T00:00:26.692372+00:00",
+  "workflow_path": ".github/workflows/tag-release.yml",
+  "workflow_name": "Tag Release",
+  "relevant_trigger": [
+    "workflow_dispatch"
+  ],
+  "c0_workflow_path": ".github/workflows/tag-release.yml",
+  "original_configuration": {
+    "permissions": {
+      "workflow": {},
+      "tagrelease": {
+        "contents": "write"
+      }
+    },
+    "checkout": {
+      "tagrelease": [
+        "default"
+      ]
+    }
+  },
+  "hardened_configuration": {
+    "permissions": {
+      "workflow": {},
+      "tagrelease": {
+        "contents": "write"
+      }
+    },
+    "checkout": {
+      "tagrelease": [
+        false
+      ]
+    }
+  },
+  "corrected_configuration": {
+    "permissions": {
+      "workflow": {},
+      "tagrelease": {
+        "contents": "write"
+      }
+    },
+    "checkout": {
+      "tagrelease": [
+        "default"
+      ]
+    }
+  },
+  "pre_correction": {
+    "permissions": {
+      "workflow": {},
+      "tagrelease": {
+        "contents": "write"
+      }
+    },
+    "checkout": {
+      "tagrelease": [
+        false
+      ]
+    }
+  },
+  "intermediate_count": 76,
+  "c0_sha": "6a587b29a916e6f117333f54eea7f4fe37ad394b",
+  "c0_url": "https://github.com/mozilla/fxa/commit/6a587b29a916e6f117333f54eea7f4fe37ad394b",
+  "c0_date": "2026-02-27T17:21:22Z",
+  "c0_message": "Merge pull request #20118 from mozilla/nshirley/func-test-improvement-1\n\nchore(fxa): Remove requirement for CI when setting bypass token",
+  "c1_sha": "a7335b2673f38ab3191d11dd873d9f27bcf1c198",
+  "c1_url": "https://github.com/mozilla/fxa/commit/a7335b2673f38ab3191d11dd873d9f27bcf1c198",
+  "c1_date": "2026-02-27T18:36:08Z",
+  "c1_message": "fix FXA-13208: implement guidelines for github actions",
+  "c1_pr_url": "https://github.com/mozilla/fxa/pull/20120",
+  "c2_sha": "04c56631ea97fe32b8e1f23e67c3840d5768a4ba",
+  "c2_url": "https://github.com/mozilla/fxa/commit/04c56631ea97fe32b8e1f23e67c3840d5768a4ba",
+  "c2_date": "2026-03-10T20:26:40Z",
+  "c2_message": "fix(workflows): restore git push credentials in workflows that use persist-credentials: false\n\nBecause:\n\n* A prior security hardening commit added persist-credentials: false to all checkouts across three workflows. While appropriate for read-only checkouts, this setting strips the credential helper from the git config, which broke git push in any checkout that a\n   subsequent push step depends on. The affected checkouts were the gh-pages branch checkouts in cleanup-storybooks and deploy-storybooks, and the sole checkout in tag-release.\n\nThis commit:\n\n* Removes persist-credentials: false from the specific checkouts that feed into push steps, while leaving it in place on read-only checkouts (e.g. the main-repo script checkout in cleanup-storybooks and the repo checkout in deploy-storybooks). This\n  restores implicit GITHUB_TOKEN credential persistence for those steps without widening the credential scope of unrelated checkouts in the same job.\n\nCloses #",
+  "c2_pr_url": "https://github.com/mozilla/fxa/pull/20169",
+  "days_until_correction": 11.076759,
+  "key": "04c56631e",
+  "affected_job": "tagrelease",
+  "affected_step": "Commit update to branch / Make a new tag",
+  "triggering_context": "Manual release with nonempty versionNumber",
+  "expected_functionality": "Push train branch and annotated version tag",
+  "observed_failure": "Developer reports broken Git push in tag-release",
+  "modification_source": "FXA-13208 workflow guidelines",
+  "regression_category": "Release and tag creation",
+  "correction_type": "Credential configuration adjustment",
+  "security_property_after_correction": "Fully reverted",
+  "causal_explanation": "C1 disabled credential persistence before the branch and tag pushes. C2 removes that setting for this checkout, retaining protections on unrelated read-only checkouts elsewhere.",
+  "alternative_explanations": "No run returned for this window. C1 also changed variable handling. C2 leaves it intact. The statement does not distinguish which push ran first to failure.",
+  "case_id": "CASE-008",
+  "hardening_category": "Credential persistence",
+  "structural_pattern": "persistence restored",
+  "affected_operation": "Push train branch and annotated version tag",
+  "intended_security_property": "Keep checkout credentials unavailable to later Git operations by default.",
+  "evidence_type": "Corrective commit",
+  "evidence_url": "https://github.com/mozilla/fxa/commit/04c56631ea97fe32b8e1f23e67c3840d5768a4ba",
+  "evidence_excerpt": "fix(workflows): restore git push credentials in workflows that use persist-credentials: false\n\nBecause:\n\n* A prior security hardening commit added persist-credentials: false to all checkouts across three workflows. While appropriate for read-only checkouts, this setting strips the credential helper from the git config, which broke git push in any checkout that a\n   subsequent push step depends on. The affected checkouts were the gh-pages branch checkouts in cleanup-storybooks and deploy-storybooks, and the sole checkout in tag-release.\n\nThis commit:\n\n* Removes persist-credentials: false from t",
+  "interval_run": null,
+  "issue_url": null,
+  "confidence_level": "High",
+  "reproducibility_assessment": "Historical evidence only. No controlled reproduction.",
+  "inclusion_status": "Accepted",
+  "exclusion_reason": null,
+  "manual_review_status": "Single analyst, documented attribution",
+  "later_success": null
+}

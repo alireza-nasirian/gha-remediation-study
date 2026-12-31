@@ -1,0 +1,117 @@
+{
+  "repository": "a2ui-project/a2ui",
+  "repository_url": "https://github.com/a2ui-project/a2ui",
+  "primary_language": "TypeScript",
+  "stars": 20617,
+  "archived": false,
+  "fork": false,
+  "default_branch": "main",
+  "collection_timestamp": "2026-12-31T00:00:09.991840+00:00",
+  "workflow_path": ".github/workflows/docs.yml",
+  "workflow_name": "Docs",
+  "relevant_trigger": [
+    "push",
+    "pull_request"
+  ],
+  "c0_workflow_path": ".github/workflows/docs.yml",
+  "original_configuration": {
+    "permissions": {
+      "workflow": null,
+      "build_and_deploy": {
+        "contents": "write",
+        "actions": "read"
+      }
+    },
+    "checkout": {
+      "build_and_deploy": [
+        "default"
+      ]
+    }
+  },
+  "hardened_configuration": {
+    "permissions": {
+      "workflow": null,
+      "build_and_deploy": {
+        "contents": "write",
+        "actions": "read"
+      }
+    },
+    "checkout": {
+      "build_and_deploy": [
+        false
+      ]
+    }
+  },
+  "corrected_configuration": {
+    "permissions": {
+      "workflow": null,
+      "build_and_deploy": {
+        "contents": "write",
+        "actions": "read"
+      }
+    },
+    "checkout": {
+      "build_and_deploy": [
+        true
+      ]
+    }
+  },
+  "pre_correction": {
+    "permissions": {
+      "workflow": null,
+      "build_and_deploy": {
+        "contents": "write",
+        "actions": "read"
+      }
+    },
+    "checkout": {
+      "build_and_deploy": [
+        false
+      ]
+    }
+  },
+  "intermediate_count": 35,
+  "c0_sha": "501e86c350e3abf11b8e2f55f7420c0603c7df37",
+  "c0_url": "https://github.com/a2ui-project/a2ui/commit/501e86c350e3abf11b8e2f55f7420c0603c7df37",
+  "c0_date": "2026-06-24T21:25:18Z",
+  "c0_message": "Update auto-assignee lists auto-assignment.mjs (#1653)\n\nSigned-off-by: Selam Waktola <selamw@google.com>\nCo-authored-by: Yegor <yjbanov@google.com>",
+  "c1_sha": "80f6cbbc42b1a46306bdc5f65d4f01cba3dff989",
+  "c1_url": "https://github.com/a2ui-project/a2ui/commit/80f6cbbc42b1a46306bdc5f65d4f01cba3dff989",
+  "c1_date": "2026-06-24T22:47:14Z",
+  "c1_message": "Automated security fixes for github actions (#1752)",
+  "c1_pr_url": "https://github.com/a2ui-project/a2ui/pull/1752",
+  "c2_sha": "7076a4154f83a1e2b091a16602db2943741564c0",
+  "c2_url": "https://github.com/a2ui-project/a2ui/commit/7076a4154f83a1e2b091a16602db2943741564c0",
+  "c2_date": "2026-07-06T17:57:03Z",
+  "c2_message": "fix(ci): restore git credential persistence in Docs workflow (#1906)\n\nThe Docs workflow deploys the built documentation to the `gh-pages` branch using `mkdocs gh-deploy`. This requires write permissions and active git credentials to push back to the repository.\n\nA previous security hardening PR #1752 (commit 80f6cbbc42b1a46306bdc5f65d4f01cba3dff989) set `persist-credentials: false` in the checkout step, which broke the deployment because Git could no longer authenticate to push the changes. Setting `persist-credentials: true` restores this functionality.\n\nTAG=agy\n\nCONV=f3098806-0c35-46e4-931b-2103cd81c0e6",
+  "c2_pr_url": "https://github.com/a2ui-project/a2ui/pull/1906",
+  "days_until_correction": 11.798484,
+  "key": "7076a4154",
+  "affected_job": "build_and_deploy",
+  "affected_step": "Deploy development version from main branch",
+  "triggering_context": "Push to main, outside the PR link-check path",
+  "expected_functionality": "Publish documentation to gh-pages",
+  "observed_failure": "MkDocs deployment could no longer authenticate its push",
+  "modification_source": "Automated security PR 1752",
+  "regression_category": "Deployment",
+  "correction_type": "Credential configuration adjustment",
+  "security_property_after_correction": "Fully reverted",
+  "causal_explanation": "The deployment relies on Git after checkout. C2 changes false to true and leaves the new uv command in place.",
+  "alternative_explanations": "An intervening uv migration changed the invocation. The failed deployment runs the migrated file and the isolated C2 retains that migration.",
+  "case_id": "CASE-002",
+  "hardening_category": "Credential persistence",
+  "structural_pattern": "persistence restored",
+  "affected_operation": "Publish documentation to gh-pages",
+  "intended_security_property": "Keep checkout credentials unavailable to later Git operations by default.",
+  "evidence_type": "Corrective commit and interval run",
+  "evidence_url": "https://github.com/a2ui-project/a2ui/commit/7076a4154f83a1e2b091a16602db2943741564c0",
+  "evidence_excerpt": "fix(ci): restore git credential persistence in Docs workflow (#1906)\n\nThe Docs workflow deploys the built documentation to the `gh-pages` branch using `mkdocs gh-deploy`. This requires write permissions and active git credentials to push back to the repository.\n\nA previous security hardening PR #1752 (commit 80f6cbbc42b1a46306bdc5f65d4f01cba3dff989) set `persist-credentials: false` in the checkout step, which broke the deployment because Git could no longer authenticate to push the changes. Setting `persist-credentials: true` restores this functionality.\n\nTAG=agy\n\nCONV=f3098806-0c35-46e4-931b-",
+  "interval_run": "https://github.com/a2ui-project/a2ui/actions/runs/28557277617",
+  "issue_url": null,
+  "confidence_level": "High",
+  "reproducibility_assessment": "Historical evidence only. No controlled reproduction.",
+  "inclusion_status": "Accepted",
+  "exclusion_reason": null,
+  "manual_review_status": "Single analyst, documented attribution",
+  "later_success": "https://github.com/a2ui-project/a2ui/actions/runs/28812204464"
+}

@@ -1,0 +1,6 @@
+period,html_url,head_sha,created_at,head_branch,event,conclusion,run_attempt,head_blob_matches,failed_steps
+before,https://github.com/simonwhitaker/guardian-quiz-ios/actions/runs/30675660086,1b4dc99d52d0bad86409e7b1a97fcd4f38bb4c0d,2026-08-01T00:29:26Z,main,schedule,success,1,before,
+interval,https://github.com/simonwhitaker/guardian-quiz-ios/actions/runs/33465010293,9248f9f5ffee3e0bcd1644cce3d94fb715aa260c,2026-09-01T03:06:44Z,main,schedule,failure,2,"hardened,pre_correction",
+after,https://github.com/simonwhitaker/guardian-quiz-ios/actions/runs/36811462828,7e72b1f50d5c70a1dcb2cf58e8fe67e302fcbcca,2026-10-01T03:38:45Z,main,schedule,success,1,corrected,
+after,https://github.com/simonwhitaker/guardian-quiz-ios/actions/runs/41270778615,72f5ee61c8115c79da2d2657e85e81d27fa22853,2026-11-01T03:50:57Z,main,schedule,success,1,corrected,
+after,https://github.com/simonwhitaker/guardian-quiz-ios/actions/runs/46659636871,cf5a3cd313c009aca1767f823bbeae622351a408,2026-12-01T13:44:56Z,main,schedule,success,1,corrected,
