@@ -1,0 +1,9 @@
+{
+  "html_url": "https://github.com/woodbrettm/icon-sprite/pull/27",
+  "title": "chore(workspace): remove gh actions.lock and update devcontainers",
+  "body": "- Add possibility for a custom devcontainer config\n- Remove devcontainer lockfile as no longer using gh cli\n- Revert from using github actions.lock back to pinning actions uses: versions to SHAs.\n- Update any `.yml` extensions to `.yaml` for better consistently\n- Bump pnpm version\n\nRegarding the actions.lock:\n \nThe reason for this is that The actions.lock file currently only enforces usage in the caller github workflow. Any reusable workflows (like the repo's `task_*` workflows, as well as composite actions are not enforced from the lockfile. A downside to pinning uses: to SHAs without using a lockfile, is that there's no dependency graph for dependabot to track security alerts. However it will still bump versions.",
+  "created_at": "2026-12-20T07:04:49Z",
+  "merged_at": "2026-12-20T07:13:13Z",
+  "merge_commit_sha": "4f4b6561a82532b8b6cfa8d03af6ed969261d6a3",
+  "closed_at": "2026-12-20T07:13:13Z"
+}

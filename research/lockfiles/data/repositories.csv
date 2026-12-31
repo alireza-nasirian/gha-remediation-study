@@ -1,0 +1,17 @@
+case,repository,role,account,pr,pr_commits,other_paths
+LOCK-001,boostsecurityio/poutine,calibration,User,https://github.com/boostsecurityio/poutine/pull/462,1,[]
+LOCK-002,carson-networks/budget,sample,User,https://github.com/carson-networks/budget/pull/189,9,"['Dockerfile', 'package.json', 'pnpm-lock.yaml', 'renovate.json']"
+LOCK-003,dotnet/BenchmarkDotNet,sample,User,https://github.com/dotnet/BenchmarkDotNet/pull/3325,1,['.github/actions/report-failed-tests/action.yaml']
+LOCK-004,square/leakcanary,sample,User,https://github.com/square/leakcanary/pull/3030,1,[]
+LOCK-005,rizsotto/Bear,sample,User,,0,['.github/dependabot.yml']
+LOCK-006,LibChecker/LibChecker,sample,User,https://github.com/LibChecker/LibChecker/pull/2320,2,[]
+LOCK-007,tsuru/tsuru,sample,User,https://github.com/tsuru/tsuru/pull/2934,9,['CONTRIBUTORS']
+LOCK-008,reearth/scaffold,sample,User,https://github.com/reearth/scaffold/pull/72,2,[]
+LOCK-009,qishibo/AnotherRedisDesktopManager,sample,User,https://github.com/qishibo/AnotherRedisDesktopManager/pull/1445,7,[]
+LOCK-010,scottbrown/scruffy,sample,User,https://github.com/scottbrown/scruffy/pull/22,1,['README.md']
+LOCK-011,iijlab/ssoview,sample,User,https://github.com/iijlab/ssoview/pull/50,1,[]
+LOCK-012,Shougo/dein.vim,sample,User,,0,[]
+LOCK-013,home-assistant/apps,sample,User,https://github.com/home-assistant/apps/pull/4943,2,"['.gitattributes', '.github/renovate.json']"
+LOCK-014,draptik/MediPlan,sample,User,https://github.com/draptik/MediPlan/pull/253,1,"['lefthook.yml', 'renovate.json']"
+LOCK-015,tarumzu/dotfiles,sample,User,https://github.com/tarumzu/dotfiles/pull/77,1,"['CLAUDE.md', 'renovate.json']"
+LOCK-016,jluszcz/AdventOfCode-rs,sample,User,https://github.com/jluszcz/AdventOfCode-rs/pull/53,2,[]

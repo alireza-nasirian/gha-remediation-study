@@ -1,0 +1,18 @@
+{
+"LOCK-001":"Calibration for direct preservation. Checkout comments naming v4, setup-go comments naming v5 and CodeQL comments naming v3.29.5 disagree with the locked tags. The old SHA agrees in each instance. CodeQL init, autobuild, analyze and upload-sarif share one repository pin. The poutine-action main branch now has a pin but its prior execution is unknown. The upload-pages-artifact entry also records an upload-artifact SHA.",
+"LOCK-002":"The nine-commit PR combines Node 26, Vitest and container changes with lock verification. Four setup-node steps and four pnpm/action-setup steps disappear. Five of those eight were SHA-pinned. New pnpm/setup steps make a version-only comparison inappropriate for the removed operations.",
+"LOCK-003":"Fourteen workspace action references move from ./ to $/. This changes the source of local code. Four calls reach the report-failed-tests composite. Its test-reporter step retains d1b5dff0 through a lock entry. The other two local manifests contain no nested uses.",
+"LOCK-004":"Gradle wrapper-validation and setup-gradle share a commit. Partial tags such as setup-java v5 narrow to full tags. A later workflow adds verification on pull requests.",
+"LOCK-005":"The Rust toolchain action moves from stable to v1. Prior branch resolution is unknown. A new build job verifies the lock and the same commit changes Dependabot configuration.",
+"LOCK-006":"Crowdin changes from master to a release tag. The preceding commit in this two-commit PR changes Android permissions and checkout persistence. Those edits are already in C0 and excluded from the C1 configuration count.",
+"LOCK-007":"The Docker image job now depends on lock verification. The release job explicitly requests contents write and supplies GoReleaser v2.18.2. These edits complicate attribution. The discussion records the switch from inline pins to a lockfile.",
+"LOCK-008":"The PR attributes the omission of release.yml to a missing nested changelog-action commit. The release step kept its inline SHA. PR 73 changes reearth/actions and adds release.yml to the lockfile. This is a documented coverage correction. No execution failure is established.",
+"LOCK-009":"The same commit sets read-only contents permissions, disables checkout credential persistence in several builds and narrows the scope of macOS signing environment variables. Follow-up observation lasts less than a day.",
+"LOCK-010":"A new verification workflow adds a pull request check. The commit also changes the README. The eight existing mutable steps have no historical commit baseline.",
+"LOCK-011":"The new verification workflow invokes the extension's verify action. Two local reusable workflow calls remain outside direct action coverage.",
+"LOCK-012":"The lock records two distinct checkout versions. Later maintenance updates the older checkout entry. No evidence identifies this as repair of a migration failure.",
+"LOCK-013":"A verification workflow and Renovate settings accompany migration. The updater calls a reusable workflow by SHA. PR 4943 targeted add-renovate. Its merge SHA is the first observed addition in default branch history.",
+"LOCK-014":"CI adds a verification job alongside changes to Lefthook and Renovate. Subsequent bot updates include mise-action and setup-go.",
+"LOCK-015":"A dedicated verification workflow is added. Renovate configuration changes and subsequent action updates are distinct from repairs.",
+"LOCK-016":"An Advent of Code exercise repository. All five jobs calling reusable workflows use mutable v2 references, including a new verification caller. Empty workflow lists yield zero direct action pins. Subsequent replacement of shared workflows changes the lock structure."
+}

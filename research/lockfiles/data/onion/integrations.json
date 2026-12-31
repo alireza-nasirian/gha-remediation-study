@@ -1,0 +1,37 @@
+[
+  {
+    "sha": "46021d92f31ba7780d85955d0259f0944ec95010",
+    "url": "https://github.com/onion-lang/onion/commit/46021d92f31ba7780d85955d0259f0944ec95010",
+    "date": "2026-12-06T11:25:05Z",
+    "message": "Merge pull request #3365 from onion-lang/c\n\nactions.lock",
+    "author_type": "User",
+    "parents": [
+      "a2cd2281b596f9b6128c225cce8b5f124ee69a6a",
+      "c5f0afca93a52f78b0ae9e01bc3d6468eb2018d1"
+    ],
+    "files": [
+      ".github/workflows/actions.lock"
+    ]
+  },
+  {
+    "sha": "30bee7c6b1c1614f9c6f1147166062c5b9560d0b",
+    "url": "https://github.com/onion-lang/onion/commit/30bee7c6b1c1614f9c6f1147166062c5b9560d0b",
+    "date": "2026-12-06T15:04:43Z",
+    "message": "Merge pull request #3372 from onion-lang/pr/gen-yml\n\nGenerate lockfiles",
+    "author_type": "User",
+    "parents": [
+      "15de9df710baf64fb1c0355835b86964a4c90ecf",
+      "c1c178a67765ed9709ca88815ac9cbd9988d43d3"
+    ],
+    "files": [
+      ".github/workflows/actions.lock",
+      ".github/workflows/dependabot-auto-merge.yml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/dogfood.yml",
+      ".github/workflows/evolution-risk-gate.yml",
+      ".github/workflows/evolution-veto-window.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/scala.yml"
+    ]
+  }
+]
