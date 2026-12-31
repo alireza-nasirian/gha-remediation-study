@@ -1,0 +1,33 @@
+{
+  "code": [
+    "filename:actions.lock path:.github/workflows",
+    "filename:actions.lock path:.github/workflows/",
+    "filename:actions.lock",
+    "filename:actions.lock path:/.github/workflows",
+    "filename:actions.lock dependencies path:.github/workflows"
+  ],
+  "commits": [
+    "actions.lock",
+    "gh actions-lock",
+    "adopt workflow lockfiles",
+    "add workflow lockfile",
+    "GitHub Actions lockfile",
+    "lock action dependencies",
+    "migrate to actions.lock",
+    "workflow dependency locking",
+    "gh-actions-lock"
+  ],
+  "issues": [
+    "actions.lock adopt",
+    "actions.lock SHA pinning",
+    "actions.lock generate",
+    "actions.lock verify",
+    "actions.lock local action",
+    "actions.lock fix",
+    "actions.lock revert",
+    "actions.lock repo:boostsecurityio/poutine repo:carson-networks/budget repo:dotnet/BenchmarkDotNet repo:square/leakcanary repo:rizsotto/Bear",
+    "actions.lock repo:LibChecker/LibChecker repo:tsuru/tsuru repo:reearth/scaffold repo:qishibo/AnotherRedisDesktopManager repo:scottbrown/scruffy",
+    "actions.lock repo:iijlab/ssoview repo:Shougo/dein.vim repo:home-assistant/apps repo:draptik/MediPlan repo:tarumzu/dotfiles",
+    "actions.lock repo:jluszcz/AdventOfCode-rs"
+  ]
+}
