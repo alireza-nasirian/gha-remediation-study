@@ -24,16 +24,49 @@ Chosen for direct attribution, narrow diffs, event or step evidence, and diversi
 
 ## Descriptive results
 
-| Dimension | Counts in ten accepted cases |
-|---|---|
-| Target | Checkout credential persistence 7, GITHUB_TOKEN scopes 3 |
-| Primary affected operation | Git writes 4, release/tag creation 2, documentation deployment 1, CI metadata lookup 1, PR interaction 1, reusable workflow integration 1 |
-| Repair strategy | Checkout configuration adjustment 6, direct permission rollback 2, alternative implementation 1, more precise permission grant 1 |
-| Targeted property at selected operation | Fully reverted 8, preserved 2, partially preserved 0, unknown 0 |
+Each table counts the same 10 validated cases, one per repository.
 
-The median C1-to-C2 committer interval was 5.76 days, ranging from about 34 minutes to 21.56 days. Five corrections were committed within one day. These are commit intervals, not downtime, discovery time or merge latency. All selected triples are from 2026.
+### Hardening categories
+
+| Category | Count |
+|---|---:|
+| Checkout credential persistence | 7 |
+| `GITHUB_TOKEN` permissions | 3 |
+
+### Functional regression taxonomy
+
+| Affected operation | Count |
+|---|---:|
+| Git repository write | 4 |
+| Release and tag creation | 2 |
+| Documentation deployment | 1 |
+| CI metadata lookup | 1 |
+| Pull request interaction | 1 |
+| Reusable workflow integration | 1 |
+
+### Corrective strategies
+
+| Strategy | Count |
+|---|---:|
+| Credential configuration adjustment | 6 |
+| Complete revert of the permission change | 2 |
+| Alternative implementation | 1 |
+| More precise permission configuration | 1 |
+
+### Security outcome
+
+| Targeted restriction after correction | Count |
+|---|---:|
+| Fully reverted | 8 |
+| Preserved | 2 |
+| Partially preserved | 0 |
+| Unknown | 0 |
 
 A rollback here concerns one targeted restriction. For example, Mozilla re-enabled credentials for a push checkout while retaining other checkout protections. The narrower property in SPIRV-Tools survived, although the security implications of supplying the token to Git separately remain untested.
+
+### Time to correction
+
+The median C1-to-C2 committer interval was 5.76 days, ranging from about 34 minutes to 21.56 days. Five corrections were committed within one day. These are commit intervals, not downtime, discovery time or merge latency. All selected triples are from 2026.
 
 ## Implications for differential testing
 
