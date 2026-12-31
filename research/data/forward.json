@@ -1,0 +1,321 @@
+[
+  {
+    "repo": "Fbi-Boy/arch-linux-handbook",
+    "sha": "d6609867fef80174910ffba0ca925f859021ddfa",
+    "start": "2026-09-27T04:01:49Z",
+    "until": "2026-12-26T04:01:49+00:00",
+    "censored": false,
+    "paths": [
+      ".github/workflows/links.yml",
+      ".github/workflows/markdown.yml",
+      ".github/workflows/site.yml"
+    ],
+    "changes": [
+      {
+        "sha": "d6609867fef80174910ffba0ca925f859021ddfa",
+        "path": ".github/workflows/links.yml",
+        "diff": [
+          "+permissions:",
+          "+  contents: read"
+        ]
+      },
+      {
+        "sha": "d6609867fef80174910ffba0ca925f859021ddfa",
+        "path": ".github/workflows/markdown.yml",
+        "diff": [
+          "+permissions:",
+          "+  contents: read"
+        ]
+      },
+      {
+        "sha": "d6609867fef80174910ffba0ca925f859021ddfa",
+        "path": ".github/workflows/site.yml",
+        "diff": [
+          "+permissions:",
+          "+  contents: read"
+        ]
+      }
+    ],
+    "branch": "main",
+    "visible": true,
+    "truncated": false,
+    "count_page1": 4
+  },
+  {
+    "repo": "sheraztariq033/Atom-Strike",
+    "sha": "5871e33dd43d2b08f210aabe2bfa350d470b1a1d",
+    "start": "2026-12-14T21:32:23Z",
+    "until": "2026-12-30T23:59:59+00:00",
+    "censored": true,
+    "paths": [
+      ".github/workflows/build-apk.yml"
+    ],
+    "changes": [
+      {
+        "sha": "633b06cda6189ca74230e18d0d22b9487b81a474",
+        "path": ".github/workflows/build-apk.yml",
+        "diff": [
+          "+          persist-credentials: false",
+          "+    permissions:",
+          "+      contents: write",
+          "+          persist-credentials: false"
+        ]
+      },
+      {
+        "sha": "8d6a22027617956b609d432c57153531b3f49abd",
+        "path": ".github/workflows/build-apk.yml",
+        "diff": [
+          "-  contents: write",
+          "+  contents: read",
+          "+    permissions:",
+          "+      contents: write"
+        ]
+      },
+      {
+        "sha": "d48ed3fc368de46f2187267c080fdd8d35a281aa",
+        "path": ".github/workflows/build-apk.yml",
+        "diff": [
+          "+          persist-credentials: false",
+          "+    permissions:",
+          "+      contents: write",
+          "+          persist-credentials: false"
+        ]
+      },
+      {
+        "sha": "666ec6bf92d91860caaa0226b325721f72d7a958",
+        "path": ".github/workflows/build-apk.yml",
+        "diff": [
+          "+      id-token: write",
+          "+      attestations: write"
+        ]
+      },
+      {
+        "sha": "22b0931198eb82d763e655f95c17770e0b1b0230",
+        "path": ".github/workflows/build-apk.yml",
+        "diff": [
+          "+      id-token: write",
+          "+      attestations: write"
+        ]
+      },
+      {
+        "sha": "60b6f02a3e006ea95947e64f48d4469a1539bfba",
+        "path": ".github/workflows/build-apk.yml",
+        "diff": [
+          "+          persist-credentials: false"
+        ]
+      },
+      {
+        "sha": "383b9bae9ff9d6010e2c3e3eb8bf0e217cc9b588",
+        "path": ".github/workflows/build-apk.yml",
+        "diff": [
+          "+          persist-credentials: false",
+          "+          persist-credentials: false",
+          "-      contents: write",
+          "+      contents: read"
+        ]
+      }
+    ],
+    "branch": "main",
+    "visible": false,
+    "truncated": false,
+    "count_page1": 23
+  },
+  {
+    "repo": "firebase/firebase-admin-node",
+    "sha": "b231b7562aae1905a19dc7943c2a70cfd3c0b995",
+    "start": "2026-06-30T18:29:49Z",
+    "until": "2026-09-28T18:29:49+00:00",
+    "censored": false,
+    "paths": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/nightly.yml",
+      ".github/workflows/release.yml"
+    ],
+    "changes": [
+      {
+        "sha": "b231b7562aae1905a19dc7943c2a70cfd3c0b995",
+        "path": ".github/workflows/ci.yml",
+        "diff": [
+          "+permissions:",
+          "+  contents: read",
+          "+        persist-credentials: false"
+        ]
+      },
+      {
+        "sha": "b231b7562aae1905a19dc7943c2a70cfd3c0b995",
+        "path": ".github/workflows/nightly.yml",
+        "diff": [
+          "+permissions:",
+          "+  contents: read",
+          "+        persist-credentials: false"
+        ]
+      },
+      {
+        "sha": "b231b7562aae1905a19dc7943c2a70cfd3c0b995",
+        "path": ".github/workflows/release.yml",
+        "diff": [
+          "+permissions:",
+          "+  contents: read",
+          "+        persist-credentials: false",
+          "+        persist-credentials: true # zizmor: ignore[artipacked]"
+        ]
+      }
+    ],
+    "branch": "main",
+    "visible": true,
+    "truncated": false,
+    "count_page1": 1
+  },
+  {
+    "repo": "LeilaoMi/sales-copilot-Premium",
+    "sha": "2365b9d58eb3f60322914fc03803a03b65368edc",
+    "start": "2026-11-10T01:39:24Z",
+    "until": "2026-12-30T23:59:59+00:00",
+    "censored": true,
+    "paths": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/supabase-keepalive.yml"
+    ],
+    "changes": [
+      {
+        "sha": "2365b9d58eb3f60322914fc03803a03b65368edc",
+        "path": ".github/workflows/ci.yml",
+        "diff": [
+          "+          persist-credentials: false",
+          "+          persist-credentials: false"
+        ]
+      },
+      {
+        "sha": "2365b9d58eb3f60322914fc03803a03b65368edc",
+        "path": ".github/workflows/supabase-keepalive.yml",
+        "diff": [
+          "-  actions: write   # \u53ea\u7ed9 stay-enabled \u8c03\u300c\u542f\u7528\u5de5\u4f5c\u6d41\u300d\u63a5\u53e3\u7528",
+          "+    permissions:",
+          "+      actions: write   # \u53ea\u7ed9 stay-enabled \u8c03\u300c\u542f\u7528\u5de5\u4f5c\u6d41\u300d\u63a5\u53e3\u7528"
+        ]
+      },
+      {
+        "sha": "9fc469d14da7c215733ea161778eba614e6dc93f",
+        "path": ".github/workflows/security.yml",
+        "diff": [
+          "+    permissions:",
+          "+      contents: read",
+          "+      security-events: write",
+          "+      actions: read",
+          "+    permissions:",
+          "+      contents: read",
+          "+      pull-requests: write"
+        ]
+      },
+      {
+        "sha": "93423cead474a8bde0be0aec4c02fd40a7ef1923",
+        "path": ".github/workflows/dependabot-automerge.yml",
+        "diff": [
+          "+permissions: {}",
+          "+    permissions:",
+          "+      contents: write",
+          "+      pull-requests: write"
+        ]
+      },
+      {
+        "sha": "c9eaf66027666e9ffc154f4add73e7abbc7fbbaa",
+        "path": ".github/workflows/independent-review-gate.yml",
+        "diff": [
+          "+permissions:",
+          "+  statuses: write",
+          "+  pull-requests: read",
+          "+  issues: read",
+          "+  contents: read"
+        ]
+      }
+    ],
+    "branch": "main",
+    "visible": true,
+    "truncated": false,
+    "count_page1": 7
+  },
+  {
+    "repo": "tanushgargjanuary-bot/ci-templates",
+    "sha": "8c0eb23dbb040036c22f11f6ad4d4f58c96a3e51",
+    "start": "2026-12-20T08:13:39Z",
+    "until": "2026-12-30T23:59:59+00:00",
+    "censored": true,
+    "paths": [
+      ".github/workflows/_node-ci.yml",
+      ".github/workflows/_python-ci.yml",
+      ".github/workflows/_rust-ci.yml"
+    ],
+    "changes": [
+      {
+        "sha": "8c0eb23dbb040036c22f11f6ad4d4f58c96a3e51",
+        "path": ".github/workflows/_node-ci.yml",
+        "diff": [
+          "+permissions:",
+          "+  contents: read"
+        ]
+      },
+      {
+        "sha": "8c0eb23dbb040036c22f11f6ad4d4f58c96a3e51",
+        "path": ".github/workflows/_python-ci.yml",
+        "diff": [
+          "+permissions:",
+          "+  contents: read"
+        ]
+      },
+      {
+        "sha": "8c0eb23dbb040036c22f11f6ad4d4f58c96a3e51",
+        "path": ".github/workflows/_rust-ci.yml",
+        "diff": [
+          "+permissions:",
+          "+  contents: read"
+        ]
+      }
+    ],
+    "branch": "main",
+    "visible": true,
+    "truncated": false,
+    "count_page1": 1
+  },
+  {
+    "repo": "gylitobernardo5-debug/IA-LI",
+    "sha": "8f7718a224f8a3aab28745b3613dc1e318332a65",
+    "start": "2026-12-23T15:40:02Z",
+    "until": "2026-12-30T23:59:59+00:00",
+    "censored": true,
+    "paths": [
+      ".github/workflows/android.yml"
+    ],
+    "changes": [
+      {
+        "sha": "8f7718a224f8a3aab28745b3613dc1e318332a65",
+        "path": ".github/workflows/android.yml",
+        "diff": [
+          "-  contents: write",
+          "+  contents: read",
+          "+    permissions:",
+          "+      contents: write"
+        ]
+      },
+      {
+        "sha": "8791479657faf786f1ca89504da8c1cdd3559b3d",
+        "path": ".github/workflows/android-build.yml",
+        "diff": [
+          "+permissions:",
+          "+  contents: read"
+        ]
+      },
+      {
+        "sha": "faee0490e5ef1769f9111f8421b919fe9ed6260e",
+        "path": ".github/workflows/android.yml",
+        "diff": [
+          "+permissions:",
+          "+  contents: read"
+        ]
+      }
+    ],
+    "branch": "main",
+    "visible": true,
+    "truncated": false,
+    "count_page1": 10
+  }
+]

@@ -1,0 +1,166 @@
+repository,repository_url,primary_language,stars,archived,fork,default_branch,collection_timestamp,workflow_path,workflow_name,relevant_trigger,c0_workflow_path,original_configuration,hardened_configuration,corrected_configuration,pre_correction,intermediate_count,c0_sha,c0_url,c0_date,c0_message,c1_sha,c1_url,c1_date,c1_message,c1_pr_url,c2_sha,c2_url,c2_date,c2_message,c2_pr_url,days_until_correction,key,affected_job,affected_step,triggering_context,expected_functionality,observed_failure,modification_source,regression_category,correction_type,security_property_after_correction,causal_explanation,alternative_explanations,case_id,hardening_category,structural_pattern,affected_operation,intended_security_property,evidence_type,evidence_url,evidence_excerpt,interval_run,issue_url,confidence_level,reproducibility_assessment,inclusion_status,exclusion_reason,manual_review_status,later_success,lead_id,source_urls,search_sources,lead_title
+ivuorinen/dotfiles,https://github.com/ivuorinen/dotfiles,Shell,3,False,False,main,2026-12-30T23:59:42.100549+00:00,.github/workflows/update-submodules.yml,Update submodules,"[""schedule"", ""workflow_dispatch""]",.github/workflows/update-submodules.yml,"{""permissions"": {""workflow"": {""contents"": ""read""}, ""update-submodules"": {""contents"": ""write""}}, ""checkout"": {""update-submodules"": [""default""]}}","{""permissions"": {""workflow"": {}, ""update-submodules"": {""contents"": ""write""}}, ""checkout"": {""update-submodules"": [false]}}","{""permissions"": {""workflow"": {}, ""update-submodules"": {""contents"": ""write""}}, ""checkout"": {""update-submodules"": [true]}}","{""permissions"": {""workflow"": {}, ""update-submodules"": {""contents"": ""write""}}, ""checkout"": {""update-submodules"": [false]}}",18,17b35f296f8c5110e85afaf38d4c7cfeb310cd16,https://github.com/ivuorinen/dotfiles/commit/17b35f296f8c5110e85afaf38d4c7cfeb310cd16,2026-07-06T20:23:07Z,chore(scripts): install packaging library for x-compare-versions.py,48d61c9ae8c2e9d61039a3f0e96251ee58695fd8,https://github.com/ivuorinen/dotfiles/commit/48d61c9ae8c2e9d61039a3f0e96251ee58695fd8,2026-07-06T20:23:08Z,"ci(workflows): harden checkouts, add concurrency, bump actions
+
+persist-credentials: false on checkouts, concurrency cancel groups, explicit job names, yaml-language-server schema headers, and pr-lint/daily-version bumps.",,e979f4a2a8d4d6d82a56f0b82235314e059a963a,https://github.com/ivuorinen/dotfiles/commit/e979f4a2a8d4d6d82a56f0b82235314e059a963a,2026-07-10T14:58:59Z,"fix(ci): keep persist-credentials on submodule-update checkout for git push
+
+Same zizmor-hardening regression as the daily release: persist-credentials:
+false broke the raw 'git push' in the Push changes step (the token: input
+only authenticates the clone, not later pushes). Restore persist-credentials:
+true with an inline zizmor ignore[artipacked].",,3.774896,e979f4a2a,,,,,,,,,,,,,,,,,,,,,,Low,,Inconclusive,"C2 reports a submodule push problem, but the interval run succeeded and the conditional push may never have executed. Possible preventive fix.",Screened,,e979f4a2a8d4d6d82a56f0b82235314e059a963a,"[""https://github.com/ivuorinen/dotfiles/commit/e979f4a2a8d4d6d82a56f0b82235314e059a963a""]","[[""A"", ""\""persist-credentials\"" \""broke\"" \""push\""""], [""A"", ""\""persist-credentials\"" \""hardening\"" \""broke\""""], [""A"", ""\""restore persist-credentials\""""]]",fix(ci): keep persist-credentials on submodule-update checkout for git push
+JamesWoolfenden/scoop,https://github.com/JamesWoolfenden/scoop,PowerShell,1,False,False,main,2026-12-30T23:59:45.907167+00:00,.github/workflows/crusher.yml,crusher,"[""repository_dispatch"", ""workflow_dispatch"", ""push""]",.github/workflows/crusher.yml,"{""permissions"": {""workflow"": null}, ""checkout"": {""update-crusher"": [""default""]}}","{""permissions"": {""workflow"": null}, ""checkout"": {""update-crusher"": [false]}}","{""permissions"": {""workflow"": null, ""update-crusher"": {""contents"": ""write""}}, ""checkout"": {""update-crusher"": [true]}}","{""permissions"": {""workflow"": null}, ""checkout"": {""update-crusher"": [false]}}",0,ba6bd5f35b19f894d25c12334449291f6ceee37a,https://github.com/JamesWoolfenden/scoop/commit/ba6bd5f35b19f894d25c12334449291f6ceee37a,2026-12-11T13:36:41Z,ghat Updated,5f64f920d7ea1435eff5ad1bd7f383b9e52da06c,https://github.com/JamesWoolfenden/scoop/commit/5f64f920d7ea1435eff5ad1bd7f383b9e52da06c,2026-12-11T14:14:32Z,"fix: harden workflows per zizmor (persist-credentials, cache poisoning, permissions)",,ad4a4e7c4aee31b13df9b334d7535ef2e241b842,https://github.com/JamesWoolfenden/scoop/commit/ad4a4e7c4aee31b13df9b334d7535ef2e241b842,2026-12-11T14:46:10Z,"fix: restore checkout credentials for git-auto-commit and set explicit job permissions
+
+persist-credentials: false broke git-auto-commit-action's push (exit 128).",,0.021968,ad4a4e7c4,,,,,,,,,,,,,,,,,,,,,,Low,,Inconclusive,Bulk change. The inspected crusher workflow succeeded at C1. The message does not isolate which manifest failed and C2 also grants write.,Screened,,ad4a4e7c4aee31b13df9b334d7535ef2e241b842,"[""https://github.com/JamesWoolfenden/scoop/commit/ad4a4e7c4aee31b13df9b334d7535ef2e241b842""]","[[""A"", ""\""persist-credentials\"" \""broke\"" \""push\""""]]",fix: restore checkout credentials for git-auto-commit and set explicit job permissions
+sortitionfoundation/sortition-algorithms,https://github.com/sortitionfoundation/sortition-algorithms,Python,2,False,False,main,2026-12-31T00:00:15.614358+00:00,.github/workflows/on-release-main.yml,release-main,"[""release""]",.github/workflows/on-release-main.yml,"{""permissions"": {""workflow"": null, ""set-version"": {""contents"": ""write"", ""pull-requests"": ""write""}, ""publish"": {""contents"": ""read"", ""pull-requests"": ""write""}, ""deploy-docs"": {""contents"": ""write"", ""pull-requests"": ""write""}}, ""checkout"": {""set-version"": [""default""], ""publish"": [""default""], ""deploy-docs"": [""default""]}}","{""permissions"": {""workflow"": null, ""set-version"": {""contents"": ""write"", ""pull-requests"": ""write""}, ""publish"": {""contents"": ""read"", ""pull-requests"": ""write""}, ""deploy-docs"": {""contents"": ""write"", ""pull-requests"": ""write""}}, ""checkout"": {""set-version"": [false], ""publish"": [false], ""deploy-docs"": [false]}}","{""permissions"": {""workflow"": null, ""set-version"": {""contents"": ""write"", ""pull-requests"": ""write""}, ""publish"": {""contents"": ""read"", ""id-token"": ""write""}, ""deploy-docs"": {""contents"": ""write"", ""pull-requests"": ""write""}}, ""checkout"": {""set-version"": [false], ""publish"": [false], ""deploy-docs"": [true]}}","{""permissions"": {""workflow"": null, ""set-version"": {""contents"": ""write"", ""pull-requests"": ""write""}, ""publish"": {""contents"": ""read"", ""id-token"": ""write""}, ""deploy-docs"": {""contents"": ""write"", ""pull-requests"": ""write""}}, ""checkout"": {""set-version"": [false], ""publish"": [false], ""deploy-docs"": [false]}}",1,2c444fd724d5d464365796bae609ae8d9639f65a,https://github.com/sortitionfoundation/sortition-algorithms/commit/2c444fd724d5d464365796bae609ae8d9639f65a,2026-04-30T13:12:08Z,pin github actions to hashes,580fc8036dbeee91bcca80db50f8f6a18569609d,https://github.com/sortitionfoundation/sortition-algorithms/commit/580fc8036dbeee91bcca80db50f8f6a18569609d,2026-04-30T13:18:21Z,"Fix various github actions security weaknesses
+
+- dependency cooldown in dependabot
+- turn off persist-credentials for checkout actions",,3679332957cab251fca8610b4f124e4c3375939b,https://github.com/sortitionfoundation/sortition-algorithms/commit/3679332957cab251fca8610b4f124e4c3375939b,2026-04-30T14:43:41Z,"fix(ci): persist credentials for deploy-docs job
+
+The security hardening in 580fc80 set persist-credentials: false on every
+checkout. That broke `mkdocs gh-deploy` in the release-main workflow because
+the deploy step pushes to the gh-pages branch and had no GITHUB_TOKEN in git
+config to authenticate the push.
+
+Restore persist-credentials: true on this one job. The other jobs correctly
+stay at false. The job already has contents: write, so the token is scoped
+only to what gh-deploy actually needs (a push to gh-pages in this repo).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>",,0.059259,367933295,,,,,,,,,,,,,,,,,,,,,,Low,,Inconclusive,Explicit deployment account but no release run returned between commits. Cannot distinguish a preventive change or deleted run in this short interval.,Screened,,3679332957cab251fca8610b4f124e4c3375939b,"[""https://github.com/sortitionfoundation/sortition-algorithms/commit/3679332957cab251fca8610b4f124e4c3375939b""]","[[""A"", ""\""persist-credentials\"" \""broke\"" \""push\""""], [""A"", ""\""persist-credentials\"" \""hardening\"" \""broke\""""], [""A"", ""\""restore persist-credentials\""""]]",fix(ci): persist credentials for deploy-docs job
+lanpartydb/lanpartydb-data,https://github.com/lanpartydb/lanpartydb-data,Python,12,False,False,main,2026-12-31T00:00:31.537664+00:00,.github/workflows/build-data-archive.yml,Build data archive,"[""workflow_call""]",.github/workflows/build-data-archive.yml,"{""permissions"": {""workflow"": {}, ""build-data-archive"": {""contents"": ""write""}}, ""checkout"": {""build-data-archive"": [""default""]}}","{""permissions"": {""workflow"": {}, ""build-data-archive"": {""contents"": ""write""}}, ""checkout"": {""build-data-archive"": [false]}}","{""permissions"": {""workflow"": {}, ""build-data-archive"": {""contents"": ""write""}}, ""checkout"": {""build-data-archive"": [""default""]}}","{""permissions"": {""workflow"": {}, ""build-data-archive"": {""contents"": ""write""}}, ""checkout"": {""build-data-archive"": [false]}}",0,dc00bc0c926caf3300d9f07b0d469b0aeaeac85e,https://github.com/lanpartydb/lanpartydb-data/commit/dc00bc0c926caf3300d9f07b0d469b0aeaeac85e,2026-04-10T12:11:21Z,Explicitly grant `contents: write` for archive building in main workflow,2ae56876dc5e4006f8f5d510734d66b2594de1d5,https://github.com/lanpartydb/lanpartydb-data/commit/2ae56876dc5e4006f8f5d510734d66b2594de1d5,2026-04-10T12:15:37Z,Do not persist credentials in archive building workflow,,834a9d50bc8dc9fbca4cf7bd50d6ba005bd15009,https://github.com/lanpartydb/lanpartydb-data/commit/834a9d50bc8dc9fbca4cf7bd50d6ba005bd15009,2026-04-10T12:16:52Z,"Revert ""Do not persist credentials in archive building workflow""
+
+Not persisting credentials will fail the `git push` in the last step of
+the archive building workflow.
+
+This reverts commit 2ae56876dc5e4006f8f5d510734d66b2594de1d5.",,0.000868,834a9d50b,,,,,,,,,,,,,,,,,,,,,,Low,,Inconclusive,Future-tense prediction and rollback in 75 seconds. No observed failure established.,Screened,,834a9d50bc8dc9fbca4cf7bd50d6ba005bd15009,"[""https://github.com/lanpartydb/lanpartydb-data/commit/834a9d50bc8dc9fbca4cf7bd50d6ba005bd15009""]","[[""A"", ""\""persist-credentials\"" \""revert\"" \""push\""""]]","Revert ""Do not persist credentials in archive building workflow"""
+HarperFast/harper,https://github.com/HarperFast/harper,JavaScript,92,False,False,main,2026-12-31T00:06:22.511952+00:00,.github/workflows/claude-review.yml,Claude PR Review,"[""pull_request""]",.github/workflows/claude-review.yml,"{""permissions"": {""workflow"": null}, ""checkout"": {}}","{""permissions"": {""workflow"": {}}, ""checkout"": {}}","{""permissions"": {""workflow"": null}, ""checkout"": {}}","{""permissions"": {""workflow"": {}}, ""checkout"": {}}",119,ac846f7ba7cebb0ea8c07339ee2e728156481e5e,https://github.com/HarperFast/harper/commit/ac846f7ba7cebb0ea8c07339ee2e728156481e5e,2026-05-15T14:43:14Z,"spike: capture restart_service crash signature on Windows (#549)
+
+DO NOT MERGE. Diagnostic branch to capture the actual crash signature
+when `restart_service { service: 'http_workers' }` runs inside the
+blob component test context on Windows.
+
+Removes both the suite-level Windows skip and the two per-test
+restart_service Windows skips in 23_blob.mjs. The existing
+`run-integration-apiTests-windows` CI job will run, the blob context
+will trigger the crash Kris documented in `0751644f`, and the existing
+`harper-integration-api-test-logs-windows` artifact upload will
+capture hdb.log + stdouts + stderrs for analysis.
+
+Once the artifact is downloaded and #549 has a real stack trace,
+this branch should be closed without merging — the production fix
+lives in `lmdb-js` native binding cleanup or in Harper's worker
+shutdown ordering, neither of which involves un-skipping these tests
+in this manner.",491851921a87192ced7777ed74215863e02e92aa,https://github.com/HarperFast/harper/commit/491851921a87192ced7777ed74215863e02e92aa,2026-05-18T18:13:53Z,"ci: bump ai-review-prompts pin to 13cdfab (post #37 + #38 + #39) + caller hardening
+
+Three changes from ai-review-prompts main since this PR was first opened:
+
+  - #37: harper/common.md gains ""Meta-checks"" section (test
+    validity / right target / premise) + existing-dep reuse,
+    CI workflow hygiene, lockfile drift bullets.
+  - #38: label-gated review for bot-authored PRs. Trusted member
+    applies `claude-review` label on a renovate / dependabot PR;
+    `labeled` event admits the run with the labeler instead of
+    the bot PR author.
+  - #39: workflow-level `permissions: {}` on all reusables in
+    ai-review-prompts. Defense-in-depth; per-job grants remain
+    the load-bearing protection.
+
+Caller changes in this commit:
+
+  - Pin bumped to `13cdfab` (post-#37 + post-#38 + post-#39).
+  - `pull_request: types:` adds `labeled` so the new bot-PR
+    gesture fires.
+  - Workflow-level `permissions: {}` on this caller. Per-job
+    grants in the reusable take effect via GH Actions' override
+    semantics — no functional impact, just makes the deny
+    explicit at every level (paired with HarperFast/harper#568's
+    repo-wide audit on the non-claude workflows).
+
+Repo-side prerequisite (already applied via `gh label create`):
+
+  - `claude-review` label exists on this repo.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)",https://github.com/HarperFast/harper/pull/561,72e63de9d2b2bdb0ff5b0a1efbe20e049c6c1101,https://github.com/HarperFast/harper/commit/72e63de9d2b2bdb0ff5b0a1efbe20e049c6c1101,2026-05-18T19:18:56Z,"fix(ci): unbreak claude-review.yml — remove caller-side permissions: {}
+
+main's Claude PR Review has been failing at startup_failure since #561
+merged. Root cause: caller's workflow-level `permissions: {}` caps the
+reusable's per-job grants per GitHub's calling-workflow-caps-reusable
+rule, blocking the reusable from acquiring the `contents: read +
+pull-requests: write + id-token: write` its review job needs.
+
+  - Removes the workflow-level `permissions: {}` block added in #561.
+  - Bumps `ai-review-prompts-ref` from `13cdfab` → `f22bf7d` to pick
+    up HarperFast/ai-review-prompts#40 which removed the symmetric
+    `permissions: {}` from the reusables for the same reason.
+
+Per-job permissions in the reusable are unchanged and remain the
+effective protection (they always were). The label-gated review for
+bot-authored PRs (#38, the `claude-review` label) and the calibration
+layer update (#37, meta-checks + reuse / CI / lockfile rules) stay
+in place — only the broken hardening attempt from #39 is rolled back.
+
+Followup: HarperFast/harper#568 (broader GITHUB_TOKEN hardening)
+remains the right framing for tightening permissions repo-wide. That
+retry should be empirical (find a working precedent, validate against
+it) rather than rational, which is the mistake that broke main.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)",https://github.com/HarperFast/harper/pull/576,0.045174,72e63de9d,,,,,,,,,,,,,,,,,,,,,,Low,,Inconclusive,Caller and external reusable both changed permission policy and pins. Independent contribution of caller rollback unresolved.,Screened,,72e63de9d2b2bdb0ff5b0a1efbe20e049c6c1101,"[""https://github.com/HarperFast/harper/commit/72e63de9d2b2bdb0ff5b0a1efbe20e049c6c1101""]","[[""A"", ""\""permissions\"" \""hardening\"" \""broke\"" \""workflow\""""]]",fix(ci): unbreak claude-review.yml — remove caller-side permissions: {}
+ar-io/network-portal,https://github.com/ar-io/network-portal,TypeScript,8,False,False,develop,2026-12-31T00:06:30.883694+00:00,.github/workflows/pr-preview.yml,PR Preview Deployment,"[""pull_request""]",.github/workflows/pr-preview.yml,"{""permissions"": {""workflow"": null}, ""checkout"": {""build"": [""default""], ""deploy-preview"": [""default""]}}","{""permissions"": {""workflow"": null, ""build"": {""contents"": ""read""}, ""deploy-preview"": {""contents"": ""read"", ""pull-requests"": ""write""}}, ""checkout"": {""build"": [false], ""deploy-preview"": [false]}}","{""permissions"": {""workflow"": null, ""build"": {""contents"": ""read""}, ""deploy-preview"": {""contents"": ""read"", ""pull-requests"": ""write"", ""actions"": ""write""}}, ""checkout"": {""build"": [false], ""deploy-preview"": [false]}}","{""permissions"": {""workflow"": null, ""build"": {""contents"": ""read""}, ""deploy-preview"": {""contents"": ""read"", ""pull-requests"": ""write""}}, ""checkout"": {""build"": [false], ""deploy-preview"": [false]}}",1,baf21770b7f9b069b9726c89891c9df13c4831ce,https://github.com/ar-io/network-portal/commit/baf21770b7f9b069b9726c89891c9df13c4831ce,2026-08-23T16:09:36Z,"chore: drop dead modules, harden the preview workflow, refresh CLAUDE.md
+
+Removes src/services/events.ts and src/utils/errors.ts. Neither has an importer
+on develop or on any active branch; the only references left are pre-Solana
+wallet connectors on branches untouched for four to nine months. events.ts also
+imported eventemitter3, which is not in package.json at all — it resolved by
+hoisting and would have broken on any lockfile change.
+
+The preview workflow deploys to Arweave permanently on every push to an open PR,
+with no dedupe, so three quick pushes stored three full bundles and only the last
+was ever opened. Adds a per-PR concurrency group so superseded runs are cancelled.
+
+It also built without VITE_SOLANA_RPC_URL, so previews silently ran against the
+public rate-limited RPC and behaved differently from staging and production —
+which reads as a bug in the PR rather than a gap in the workflow. Both build
+steps now receive the endpoints.
+
+Two smaller fixes there: the deploy job pinned Node 20 while .nvmrc requires
+24.16.0, and the build matrix had no setup-node at all, so it ignored .nvmrc and
+cached nothing. Both now read node-version-file. The build job no longer runs on
+PR close, where its output was discarded.
+
+CLAUDE.md still described Sentry wrapping the router and a /src/services
+directory that no longer exists. Also documents the mARIO/ARIO boundary, the
+transaction write shape, the SDK import split, the env/secrets model, and why
+SETTINGS_VERSION must be bumped when a shipped default has to reach existing
+users.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>",f0dc922d97c9cf8929336c37b578b8e3e8e7cc88,https://github.com/ar-io/network-portal/commit/f0dc922d97c9cf8929336c37b578b8e3e8e7cc88,2026-08-23T16:17:37Z,"ci: harden the preview workflow after review
+
+Least-privilege permissions on both jobs and persist-credentials: false on
+checkout, so the workflow token is not left in .git/config where a later step
+could read it. deploy-preview keeps pull-requests: write because ar-io-deploy
+posts the preview URL back to the PR.
+
+Drops the RPC secrets from the validation job. A pull request can change
+package.json scripts or source, and lint/test/build need no reachable endpoint —
+the build only inlines whatever string it is given — so passing them there added
+exposure for nothing. The deploy build still gets them; without real endpoints
+the preview would not behave like staging or production, which is the gap this
+workflow change set out to close.
+
+Adds a presence check on the deploy. Unlike production this warns rather than
+fails: a preview on public RPC is degraded but still worth reviewing, and a hard
+failure would block review entirely.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>",https://github.com/ar-io/network-portal/pull/332,a85406d61cb552f8189f8322997aba7b7f2bb7ab,https://github.com/ar-io/network-portal/commit/a85406d61cb552f8189f8322997aba7b7f2bb7ab,2026-08-23T18:52:51Z,"ci: restore the deploy cache permission that hardening removed
+
+Granting only contents: read and pull-requests: write broke deduplication.
+ar-io-deploy caches its transaction log in an Actions cache, deleting and
+re-saving it on every run, and both steps are continue-on-error — so the save
+failed silently and each preview re-uploaded files that had not changed. That is
+the opposite of what tightening the workflow was meant to achieve. Adds
+actions: write, which is what the cache delete and save actually require.
+
+Also corrects the 2.4.0 changelog entry, which said a release ""verifies"" the
+endpoints are present. That reads as advisory; production refuses to publish
+without them, and the point of the entry is that a build can no longer quietly
+fall back to a public endpoint.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>",https://github.com/ar-io/network-portal/pull/332,0.107801,a85406d61,,,,,,,,,,,,,,,,,,,,,,Low,,Inconclusive,Reported silent cache failure. All four interval runs succeeded. No cache telemetry establishing causation or recovery.,Screened,,a85406d61cb552f8189f8322997aba7b7f2bb7ab,"[""https://github.com/ar-io/network-portal/commit/a85406d61cb552f8189f8322997aba7b7f2bb7ab""]","[[""A"", ""\""permissions\"" \""hardening\"" \""broke\"" \""workflow\""""]]",ci: restore the deploy cache permission that hardening removed

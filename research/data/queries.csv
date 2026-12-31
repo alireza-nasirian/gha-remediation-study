@@ -1,0 +1,16 @@
+query,at,page,total,returned,incomplete,truncated
+"""fix zizmor findings"" ""persist-credentials"" committer-date:2019-08-01..2026-12-30",2026-12-31T00:00:02.965118+00:00,1,282,100,True,True
+"is:issue ""persist-credentials"" ""broke"" ""push"" created:2019-08-01..2026-12-30",2026-12-31T00:01:21.264604+00:00,1,504,99,False,True
+"is:pr is:merged ""persist-credentials"" ""broke"" ""push"" in:body created:2019-08-01..2026-12-30",2026-12-31T00:01:13.899036+00:00,1,910,100,False,True
+"""restore"" ""permissions"" ""least privilege"" ""broke"" committer-date:2019-08-01..2026-12-30",2026-12-30T23:59:46.496450+00:00,1,670,100,True,True
+"""persist-credentials"" ""revert"" ""push"" committer-date:2019-08-01..2026-12-30",2026-12-30T23:58:29.021503+00:00,1,2118,100,True,True
+"is:pr is:merged ""zizmor"" ""broke"" ""permissions"" created:2019-08-01..2026-12-30",2026-12-31T00:01:26.038077+00:00,1,2260,100,False,True
+"""persist-credentials"" ""broke"" ""push"" committer-date:2019-08-01..2026-12-30",2026-12-30T23:58:24.533762+00:00,1,930,100,True,True
+"""reduce token permissions"" ""workflow"" committer-date:2019-08-01..2026-12-30",2026-12-31T00:01:09.971863+00:00,1,79,79,False,False
+"is:pr is:merged ""hardening"" ""permissions"" ""broke"" ""workflow"" in:body created:2019-08-01..2026-12-30",2026-12-31T00:01:18.140041+00:00,1,1088,100,False,True
+"""zizmor"" ""broke"" ""permissions"" committer-date:2019-08-01..2026-12-30",2026-12-30T23:59:37.789467+00:00,1,972,100,False,True
+"""permissions"" ""hardening"" ""broke"" ""workflow"" committer-date:2019-08-01..2026-12-30",2026-12-30T23:59:41.342253+00:00,1,7141,100,False,True
+"""persist-credentials"" ""hardening"" ""broke"" committer-date:2019-08-01..2026-12-30",2026-12-30T23:59:34.483658+00:00,1,1558,100,False,True
+"""restore persist-credentials"" committer-date:2019-08-01..2026-12-30",2026-12-30T23:59:52.674717+00:00,1,124,100,False,True
+"""revert"" ""restrict workflow permissions"" committer-date:2019-08-01..2026-12-30",2026-12-30T23:59:53.938586+00:00,1,17,17,False,False
+"""restrict workflow permissions"" committer-date:2019-08-01..2026-12-30",2026-12-30T23:59:58.335375+00:00,1,1874,100,False,True

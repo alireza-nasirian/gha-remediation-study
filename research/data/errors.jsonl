@@ -1,0 +1,2 @@
+{"at": "2026-12-30T23:58:29.397380+00:00", "url": "search/commits?q=%22persist-credentials%22+%22hardening%22+%22broke%22+committer-date%3A2019-08-01..2026-12-30&per_page=100&page=1", "status": "403", "attempt": 0}
+{"at": "2026-12-31T00:00:03.476355+00:00", "url": "search/commits?q=%22reduce+token+permissions%22+%22workflow%22+committer-date%3A2019-08-01..2026-12-30&per_page=100&page=1", "status": "403", "attempt": 0}

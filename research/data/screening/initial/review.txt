@@ -1,0 +1,155 @@
+simonwhitaker/guardian-quiz-ios .github/workflows/update-release-sentinel.yml
+
+ simonwhitaker/guardian-quiz-ios fork False 2026-08-10T18:59:06Z 2026-09-01T08:25:22Z Run zizmor --fix-all
+Remove persist-credentials from checkout step
+
+Removed persist-credentials option from checkout action.
+
+Denying persist credentials is best practice but for this workflow it's overkill, and it broke the push.
+-       - uses: actions/checkout@v6 +       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0 +           persist-credentials: false
+same
+-           persist-credentials: false
+  schedule:   workflow_dispatch:   contents: write   update-sentinel:           git diff --staged --quiet || git commit -m "Update release sentinel timestamp" && git push
+ivuorinen/dotfiles .github/workflows/update-submodules.yml
+
+ ivuorinen/dotfiles fork False 2026-07-06T20:23:08Z 2026-07-10T14:58:59Z ci(workflows): harden checkouts, add concurrency, bump actions
+
+persist-credentials: false on checkouts, concu
+fix(ci): keep persist-credentials on submodule-update checkout for git push
+
+Same zizmor-hardening regression as the daily release: persist-credentials:
+false broke the raw 'git push' in the Push changes step (the token: input
+only authenticates the clone, not later pushes). Restore persist-credentials:
+true with an inline zizmor ignore[artipacked].
+- permissions: + permissions: {} -   contents: read +           persist-credentials: false
+same
++       # persist-credentials MUST stay true: the "Push changes" step below runs a +       # raw `git push`, which needs the token persisted in git's config. The +       # token: input only authenticates the initial clone, not later pushes. -           persist-credentials: false +           persist-credentials: true # zizmor: ignore[artipacked]
+  schedule:   workflow_dispatch:   group: ${{ github.workflow }}-${{ github.ref }}   cancel-in-progress: true   update-submodules:       # raw `git push`, which needs the token persisted in git's config. The             git push
+JamesWoolfenden/scoop .github/workflows/crusher.yml
+
+ JamesWoolfenden/scoop fork False 2026-12-11T14:14:32Z 2026-12-11T14:46:10Z fix: harden workflows per zizmor (persist-credentials, cache poisoning, permissions)
+fix: restore checkout credentials for git-auto-commit and set explicit job permissions
+
+persist-credentials: false broke git-auto-commit-action's push (exit 128).
++           persist-credentials: false
+same
++     permissions: +       contents: write # git-auto-commit-action commits the updated manifest -           persist-credentials: false +           persist-credentials: true # git-auto-commit-action pushes with these credentials
+  repository_dispatch:   workflow_dispatch:   push:   update-crusher:       contents: write # git-auto-commit-action commits the updated manifest           persist-credentials: true # git-auto-commit-action pushes with these credentials       - uses: stefanzweifel/git-auto-commit-action@04702edda442b2e678b25b537cec683a1493fcb9 # v7.1.0
+its-me/dummy.releases .github/workflows/daily-commit.yaml
+
+ its-me/dummy.releases fork False 2026-07-02T17:52:49Z 2026-07-03T03:10:42Z Fix zizmor code scanning findings
+
+- Add persist-credentials: false to checkout in all workflows.
+- Pass compu
+Restore persisted checkout credentials for daily-commit push
+
+git push in daily-commit.yaml needs the credential that
+persist-credentials provides; disabling it broke the push
+(fatal: could not read Username). Disable the zizmor artipacked
+rule instead, since this workflow's push requires persisted
+credentials by design.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
++           persist-credentials: false
+same
+-           persist-credentials: false
+  schedule:   workflow_dispatch:   contents: write   commit:           git push
+vuminhhoa/vuminhhoa .github/workflows/blog-posts.yml
+
+ vuminhhoa/vuminhhoa fork False 2026-11-11T10:28:29Z 2026-11-28T18:35:20Z ci: pin checkout, scope write permission to the job, drop persisted token
+
+Pin actions/checkout to the v7.0.1 
+ci: keep checkout's credentials so the README push authenticates
+
+persist-credentials: false (b561573) broke every run since 2026-11-11:
+blog-post-workflow sets its remote to https://<token>@github.com, which
+GITHUB_TOKEN can't authenticate with, so git push asked for a password.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- permissions: + permissions: {} -   contents: write +     # Only this job may push the README update. +     permissions: +       contents: write -       - uses: actions/checkout@v7 +       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 +           # blog-post-workflow sets its own authenticated remote before pushing. +           persist-credentials: false
+same
++       # Keeps checkout's persisted token: blog-post-workflow pushes with +       # https://<token>@github.com, which GITHUB_TOKEN can't authenticate on its +       # own, so the push relies on checkout's auth header. -           # blog-post-workflow sets its own authenticated remote before pushing. -           persist-credentials: false
+  repository_dispatch:   schedule:   workflow_dispatch:   group: blog-posts   update:       # Keeps checkout's persisted token: blog-post-workflow pushes with       - uses: gautamkrishnar/blog-post-workflow@f177491c77670f150ab4e9b9890254d8eba4164b # 1.9.7
+Arthurdw/ronky .github/workflows/release.yml
+
+ Arthurdw/ronky fork False 2026-10-15T14:55:02Z 2026-10-15T15:20:33Z fix(security): autofix 3rd party Github Actions should be pinned (#336)
+
+Co-authored-by: aikido-autofix[bot] <
+fix(ci): persist checkout credentials so release can push (#337)
+
+Release pilot pushes the version bump and tag with git, which failed with no credentials after persist-credentials was disabled. Also skip rust-cache saving in the release job, where trybuild artifacts broke it.
+other
+same
++           # release-pilot pushes the version bump commit and tag via git -           persist-credentials: false +           persist-credentials: true
+  schedule:   workflow_dispatch:   group: ${{ github.workflow }}   cancel-in-progress: false # Don't cancel - could interrupt publishing   release:           # release-pilot pushes the version bump commit and tag via git         uses: a-line-services/release-pilot@04a84a73c027b94ff0cfbf04a22a1acd63595c8c # v1
+KhronosGroup/SPIRV-Tools .github/workflows/autoroll.yml
+
+ KhronosGroup/SPIRV-Tools fork False 2026-06-30T21:32:06Z 2026-07-14T14:47:40Z github workflows: tighten security (#6770)
+
+- don't persist credentials when using actions/checkout
+- use GITH
+Authenticate git push in autoroll (#6790)
+
+Setting persist-credentials to false broke git push in autoroll
+workflow.
+This is fixed by authenticate git push using GITHUB_TOKEN. Other changes
+were made to clean up some warnings.
+
+TAG=agy
++           persist-credentials: false
+same
+-           git push --force --set-upstream origin roll_deps +           git push --force https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git roll_deps
+  contents: read   schedule:   workflow_dispatch:   update-dependencies:           git push --force https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git roll_deps
+a2ui-project/a2ui .github/workflows/docs.yml
+
+ a2ui-project/a2ui fork False 2026-06-24T22:47:14Z 2026-07-06T17:57:03Z Automated security fixes for github actions (#1752)
+fix(ci): restore git credential persistence in Docs workflow (#1906)
+
+The Docs workflow deploys the built documentation to the `gh-pages` branch using `mkdocs gh-deploy`. This requires write permissions and active git credentials to push back to the repository.
+
+A previous security hardening PR #1752 (commit 80f6cbbc42b1a46306bdc5f65d4f01cba3dff989) set `persist-credentials: false` in the checkout step, which broke the deployment because Git could no longer authenticate to push the changes. Setting `persist-credentials: true` restores this func
+-         uses: actions/checkout@v6 +         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6 +           persist-credentials: false
+-           mkdocs gh-deploy +           uv run mkdocs gh-deploy
+-           persist-credentials: false +           persist-credentials: true
+# the site to GitHub Pages via `mkdocs gh-deploy`. Before building, it copies   push:   pull_request:   build_and_deploy:           uv run mkdocs gh-deploy
+sortitionfoundation/sortition-algorithms .github/workflows/on-release-main.yml
+
+ sortitionfoundation/sortition-algorithms fork False 2026-04-30T13:18:21Z 2026-04-30T14:43:41Z Fix various github actions security weaknesses
+
+- dependency cooldown in dependabot
+- turn off persist-credent
+fix(ci): persist credentials for deploy-docs job
+
+The security hardening in 580fc80 set persist-credentials: false on every
+checkout. That broke `mkdocs gh-deploy` in the release-main workflow because
+the deploy step pushes to the gh-pages branch and had no GITHUB_TOKEN in git
+config to authenticate the push.
+
+Restore persist-credentials: true on this one job. The other jobs correctly
+stay at false. The job already has contents: write, so the token is scoped
+only to what gh-deploy actually needs (a push to gh-pages in this repo).
+
+Co-Authored-B
++           persist-credentials: false +           persist-credentials: false +           persist-credentials: false
+-       pull-requests: write +       id-token: write -           UV_PUBLISH_TOKEN: ${{ secrets.PYPI_TOKEN }}
++           # mkdocs gh-deploy pushes to the gh-pages branch, so it needs the +           # GITHUB_TOKEN written into git config (paired with contents: write above). -           persist-credentials: false +           persist-credentials: true
+  release:   set-version:   publish:   deploy-docs:           # mkdocs gh-deploy pushes to the gh-pages branch, so it needs the         run: uv run mkdocs gh-deploy --force
+fespino/resgraph .github/workflows/ci.yml
+
+ fespino/resgraph fork False 2026-07-27T10:41:00Z 2026-07-27T11:26:59Z ci: pin all actions by SHA, zizmor workflow audit, SECURITY.md
+
+zizmor lints the workflows themselves (unpinne
+fix(ci): restore checkout credentials for coverage data-branch push (#13)
+
+py-cov-action pushes python-coverage-comment-action-data via git on
+main pushes; persist-credentials:false left git unauthenticated and
+broke CI on the first merge (issue #12). Exception documented in
+.github/zizmor.yml.
+
+Closes #12.
+-       - uses: actions/checkout@v4 +       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0 +           persist-credentials: false
+same
++           # py-cov-action pushes its coverage-data branch via git on main +           # pushes and needs the persisted token — which this job already +           # holds as contents:write. Every subsequent step is a pinned, -           persist-credentials: false +           persist-credentials: true
+  push: {branches: [main]}   pull_request:   group: ci-${{ github.ref }}   cancel-in-progress: ${{ github.event_name == 'pull_request' }}   test:         uses: py-cov-action/python-coverage-comment-action@50d15ff8768f6d897b04e5a0805bd1a98f7096c4  # v3           name: python-coverage-comment-action           path: python-coverage-comment-action.txt
+incomplete mozilla/fxa repos/mozilla/fxa/commits/a7335b2673f38ab3191d11dd873d9f27bcf1c198
+incomplete lanpartydb/lanpartydb-data repos/lanpartydb/lanpartydb-data/commits/2ae56876dc5e4006f8f5d510734d66b2594de1d5

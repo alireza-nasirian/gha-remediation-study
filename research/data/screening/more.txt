@@ -1,0 +1,10 @@
+Arthurdw/ronky 488a57e03 modified fix(security): autofix 3rd party Github Actio 
+Arthurdw/ronky fa9889b03 modified fix(security): Restricted release job to defa +          persist-credentials: false
+ROCm/fuzz-fill ee8d4ae97 modified Bump the github-actions group across 1 direct 
+ROCm/fuzz-fill 8f9716a97 added Add Trivy workflows for post-merge SARIF and  +          because gitleaks already covers secret detection in this +# Reusable workflows declare the *minimum* permissions every caller +# must grant. We intentionally do NOT request `security-events: write` +# rejects the call with `requesting 'security-events: write', but is +
+dripnex/app 5ecd9fc1d modified fix(ci): keep release back-merges out of the  
+dripnex/app f1e450eaa modified ci: auto-merge non-draft PRs into develop whe -    types: [opened, synchronize, reopened, ready_for_review, labeled] +    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, edited] -permissions: -  contents: write -  pull-requests: write +permissions: {} -  # is actually ready to merge; don't add it
+dripnex/app efa55d45c modified ci: make owner auto-merge opt-in via automerg -    types: [opened, synchronize, reopened, ready_for_review] +    types: [opened, synchronize, reopened, ready_for_review, labeled] +  # is actually ready to merge; don't add it (or remove it) to hold.
+dripnex/app d65eb5c84 modified feat: unify docs-site and marketing-site into 
+dripnex/app 5cd5520b5 modified fix: use gh pr merge --auto for automerge wor +    types: [opened, synchronize, reopened, ready_for_review]
+dripnex/app 09ac09a67 added chore: add Husky pre-commit hooks and auto-me +permissions: +  contents: write +  pull-requests: write

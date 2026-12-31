@@ -1,0 +1,413 @@
+repository,repository_url,primary_language,stars,archived,fork,default_branch,collection_timestamp,workflow_path,workflow_name,relevant_trigger,c0_workflow_path,original_configuration,hardened_configuration,corrected_configuration,pre_correction,intermediate_count,c0_sha,c0_url,c0_date,c0_message,c1_sha,c1_url,c1_date,c1_message,c1_pr_url,c2_sha,c2_url,c2_date,c2_message,c2_pr_url,days_until_correction,key,affected_job,affected_step,triggering_context,expected_functionality,observed_failure,modification_source,regression_category,correction_type,security_property_after_correction,causal_explanation,alternative_explanations,case_id,hardening_category,structural_pattern,affected_operation,intended_security_property,evidence_type,evidence_url,evidence_excerpt,interval_run,issue_url,confidence_level,reproducibility_assessment,inclusion_status,exclusion_reason,manual_review_status,later_success
+KhronosGroup/SPIRV-Tools,https://github.com/KhronosGroup/SPIRV-Tools,C++,1422,False,False,main,2026-12-31T00:00:03.912833+00:00,.github/workflows/autoroll.yml,Update dependencies,"[""schedule"", ""workflow_dispatch""]",.github/workflows/autoroll.yml,"{""permissions"": {""workflow"": {""contents"": ""read""}, ""update-dependencies"": {""contents"": ""write"", ""pull-requests"": ""write""}}, ""checkout"": {""update-dependencies"": [""default""]}}","{""permissions"": {""workflow"": {""contents"": ""read""}, ""update-dependencies"": {""contents"": ""write"", ""pull-requests"": ""write""}}, ""checkout"": {""update-dependencies"": [false]}}","{""permissions"": {""workflow"": {""contents"": ""read""}, ""update-dependencies"": {""contents"": ""write"", ""pull-requests"": ""write""}}, ""checkout"": {""update-dependencies"": [false]}}","{""permissions"": {""workflow"": {""contents"": ""read""}, ""update-dependencies"": {""contents"": ""write"", ""pull-requests"": ""write""}}, ""checkout"": {""update-dependencies"": [false]}}",16,91e89a94297f63c81939023e03500031958df532,https://github.com/KhronosGroup/SPIRV-Tools/commit/91e89a94297f63c81939023e03500031958df532,2026-06-30T13:04:55Z,"[val] Allow untyped access chains in OpSpecConstantOp (#6768)
+
+SPV_KHR_untyped_pointers allows the following opcodes to be used in
+`OpSpecConstantOp` with the `Kernel` capability:
+* `OpUntypedAccessChainKHR`
+* `OpUntypedInBoundsAccessChainKHR`
+* `OpUntypedPtrAccessChainKHR`
+* `OpUntypedInBoundsPtrAccessChainKHR`
+
+Contributes to #6564",cbcd15add9bac4c652203f05f159a13cb7cd652d,https://github.com/KhronosGroup/SPIRV-Tools/commit/cbcd15add9bac4c652203f05f159a13cb7cd652d,2026-06-30T21:32:06Z,"github workflows: tighten security (#6770)
+
+- don't persist credentials when using actions/checkout
+- use GITHUB_REF_NAME instead of github.ref_name expansion.
+
+
+crbug.com/529861263",https://github.com/KhronosGroup/SPIRV-Tools/pull/6770,2ccac9471c670b6ad555814de0dd750261ddc8ae,https://github.com/KhronosGroup/SPIRV-Tools/commit/2ccac9471c670b6ad555814de0dd750261ddc8ae,2026-07-14T14:47:40Z,"Authenticate git push in autoroll (#6790)
+
+Setting persist-credentials to false broke git push in autoroll
+workflow.
+This is fixed by authenticate git push using GITHUB_TOKEN. Other changes
+were made to clean up some warnings.
+
+TAG=agy",https://github.com/KhronosGroup/SPIRV-Tools/pull/6790,13.719144,2ccac9471,update-dependencies,Push changes and create PR,Upstream scheduled or manual roll with changed dependencies,Push roll_deps before opening the update PR,Unauthenticated Git push in autoroll,Security PR 6770,Git repository write,Alternative implementation,Preserved,Disabling persistence left the origin push without authentication. C2 supplies the existing token to the push and keeps persistence off.,C2 also relocates depot_tools and changes PR handling. A successful no-change run need not push. Token exposure via the new command remains unevaluated.,CASE-001,Credential persistence,persistence retained off,Push roll_deps before opening the update PR,Keep checkout credentials unavailable to later Git operations by default.,Corrective commit and interval run,https://github.com/KhronosGroup/SPIRV-Tools/commit/2ccac9471c670b6ad555814de0dd750261ddc8ae,"Authenticate git push in autoroll (#6790)
+
+Setting persist-credentials to false broke git push in autoroll
+workflow.
+This is fixed by authenticate git push using GITHUB_TOKEN. Other changes
+were made to clean up some warnings.
+
+TAG=agy",https://github.com/KhronosGroup/SPIRV-Tools/actions/runs/29302489608,,High,Historical evidence only. No controlled reproduction.,Accepted,,"Single analyst, documented attribution",https://github.com/KhronosGroup/SPIRV-Tools/actions/runs/29342478445
+a2ui-project/a2ui,https://github.com/a2ui-project/a2ui,TypeScript,20617,False,False,main,2026-12-31T00:00:09.991840+00:00,.github/workflows/docs.yml,Docs,"[""push"", ""pull_request""]",.github/workflows/docs.yml,"{""permissions"": {""workflow"": null, ""build_and_deploy"": {""contents"": ""write"", ""actions"": ""read""}}, ""checkout"": {""build_and_deploy"": [""default""]}}","{""permissions"": {""workflow"": null, ""build_and_deploy"": {""contents"": ""write"", ""actions"": ""read""}}, ""checkout"": {""build_and_deploy"": [false]}}","{""permissions"": {""workflow"": null, ""build_and_deploy"": {""contents"": ""write"", ""actions"": ""read""}}, ""checkout"": {""build_and_deploy"": [true]}}","{""permissions"": {""workflow"": null, ""build_and_deploy"": {""contents"": ""write"", ""actions"": ""read""}}, ""checkout"": {""build_and_deploy"": [false]}}",35,501e86c350e3abf11b8e2f55f7420c0603c7df37,https://github.com/a2ui-project/a2ui/commit/501e86c350e3abf11b8e2f55f7420c0603c7df37,2026-06-24T21:25:18Z,"Update auto-assignee lists auto-assignment.mjs (#1653)
+
+Signed-off-by: Selam Waktola <selamw@google.com>
+Co-authored-by: Yegor <yjbanov@google.com>",80f6cbbc42b1a46306bdc5f65d4f01cba3dff989,https://github.com/a2ui-project/a2ui/commit/80f6cbbc42b1a46306bdc5f65d4f01cba3dff989,2026-06-24T22:47:14Z,Automated security fixes for github actions (#1752),https://github.com/a2ui-project/a2ui/pull/1752,7076a4154f83a1e2b091a16602db2943741564c0,https://github.com/a2ui-project/a2ui/commit/7076a4154f83a1e2b091a16602db2943741564c0,2026-07-06T17:57:03Z,"fix(ci): restore git credential persistence in Docs workflow (#1906)
+
+The Docs workflow deploys the built documentation to the `gh-pages` branch using `mkdocs gh-deploy`. This requires write permissions and active git credentials to push back to the repository.
+
+A previous security hardening PR #1752 (commit 80f6cbbc42b1a46306bdc5f65d4f01cba3dff989) set `persist-credentials: false` in the checkout step, which broke the deployment because Git could no longer authenticate to push the changes. Setting `persist-credentials: true` restores this functionality.
+
+TAG=agy
+
+CONV=f3098806-0c35-46e4-931b-2103cd81c0e6",https://github.com/a2ui-project/a2ui/pull/1906,11.798484,7076a4154,build_and_deploy,Deploy development version from main branch,"Push to main, outside the PR link-check path",Publish documentation to gh-pages,MkDocs deployment could no longer authenticate its push,Automated security PR 1752,Deployment,Credential configuration adjustment,Fully reverted,The deployment relies on Git after checkout. C2 changes false to true and leaves the new uv command in place.,An intervening uv migration changed the invocation. The failed deployment runs the migrated file and the isolated C2 retains that migration.,CASE-002,Credential persistence,persistence restored,Publish documentation to gh-pages,Keep checkout credentials unavailable to later Git operations by default.,Corrective commit and interval run,https://github.com/a2ui-project/a2ui/commit/7076a4154f83a1e2b091a16602db2943741564c0,"fix(ci): restore git credential persistence in Docs workflow (#1906)
+
+The Docs workflow deploys the built documentation to the `gh-pages` branch using `mkdocs gh-deploy`. This requires write permissions and active git credentials to push back to the repository.
+
+A previous security hardening PR #1752 (commit 80f6cbbc42b1a46306bdc5f65d4f01cba3dff989) set `persist-credentials: false` in the checkout step, which broke the deployment because Git could no longer authenticate to push the changes. Setting `persist-credentials: true` restores this functionality.
+
+TAG=agy
+
+CONV=f3098806-0c35-46e4-931b-",https://github.com/a2ui-project/a2ui/actions/runs/28557277617,,High,Historical evidence only. No controlled reproduction.,Accepted,,"Single analyst, documented attribution",https://github.com/a2ui-project/a2ui/actions/runs/28812204464
+fespino/resgraph,https://github.com/fespino/resgraph,Python,1,False,False,main,2026-12-31T00:00:20.654361+00:00,.github/workflows/ci.yml,CI,"[""push"", ""pull_request""]",.github/workflows/ci.yml,"{""permissions"": {""workflow"": null, ""test"": {""contents"": ""write"", ""pull-requests"": ""write""}}, ""checkout"": {""test"": [""default""]}}","{""permissions"": {""workflow"": null, ""test"": {""contents"": ""write"", ""pull-requests"": ""write""}}, ""checkout"": {""test"": [false]}}","{""permissions"": {""workflow"": null, ""test"": {""contents"": ""write"", ""pull-requests"": ""write""}}, ""checkout"": {""test"": [true]}}","{""permissions"": {""workflow"": null, ""test"": {""contents"": ""write"", ""pull-requests"": ""write""}}, ""checkout"": {""test"": [false]}}",6,72f19ce30ded21693e7006518806a442c4266cac,https://github.com/fespino/resgraph/commit/72f19ce30ded21693e7006518806a442c4266cac,2026-07-27T10:37:08Z,"ci: TruffleHog secret scan, OSV dependency scan, bandit, dependabot
+
+Pinned action SHAs, --only-verified TruffleHog with PR-diff scanning,
+checksum-verified osv-scanner binary, staggered weekly crons,
+concurrency cancel-in-progress, job timeouts.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>",435e4e062837ad5d9d7dfe14ba3a25b829d0b363,https://github.com/fespino/resgraph/commit/435e4e062837ad5d9d7dfe14ba3a25b829d0b363,2026-07-27T10:41:00Z,"ci: pin all actions by SHA, zizmor workflow audit, SECURITY.md
+
+zizmor lints the workflows themselves (unpinned actions, credential
+persistence, template injection) — the CI's supply chain is part of
+the attack surface. All action refs now commit-SHA-pinned;
+persist-credentials disabled on checkouts. SECURITY.md routes reports
+to GitHub private vulnerability reporting.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>",https://github.com/fespino/resgraph/pull/3,95027396ede3007bfeed4092af4b8dfe304bb7fe,https://github.com/fespino/resgraph/commit/95027396ede3007bfeed4092af4b8dfe304bb7fe,2026-07-27T11:26:59Z,"fix(ci): restore checkout credentials for coverage data-branch push (#13)
+
+py-cov-action pushes python-coverage-comment-action-data via git on
+main pushes; persist-credentials:false left git unauthenticated and
+broke CI on the first merge (issue #12). Exception documented in
+.github/zizmor.yml.
+
+Closes #12.",https://github.com/fespino/resgraph/pull/13,0.031933,95027396e,test,Coverage comment,"Push to main following merge, unlike a PR API comment",Push coverage history to the data branch,Coverage action could not read a Git username,SHA pinning and zizmor audit PR 3,Git repository write,Credential configuration adjustment,Fully reverted,The action uses Git on main even though it uses the API for PRs. C2 persists the token again and documents a scanner exception.,C1 also changes checkout major version. C2 retains that version. Issue 12 and PR 13 may share an author.,CASE-003,Credential persistence,persistence restored,Push coverage history to the data branch,Keep checkout credentials unavailable to later Git operations by default.,Corrective commit and interval run,https://github.com/fespino/resgraph/commit/95027396ede3007bfeed4092af4b8dfe304bb7fe,"fix(ci): restore checkout credentials for coverage data-branch push (#13)
+
+py-cov-action pushes python-coverage-comment-action-data via git on
+main pushes; persist-credentials:false left git unauthenticated and
+broke CI on the first merge (issue #12). Exception documented in
+.github/zizmor.yml.
+
+Closes #12.",https://github.com/fespino/resgraph/actions/runs/30260592675,https://github.com/fespino/resgraph/issues/12,High,Historical evidence only. No controlled reproduction.,Accepted,,"Single analyst, documented attribution",https://github.com/fespino/resgraph/actions/runs/30261977042
+nuxeo/Nuxeo-Satori-UI,https://github.com/nuxeo/Nuxeo-Satori-UI,TypeScript,1,False,False,main,2026-12-31T00:05:59.159487+00:00,.github/workflows/ci.yml,CI,"[""pull_request"", ""push""]",.github/workflows/ci.yml,"{""permissions"": {""workflow"": null}, ""checkout"": {""lint-build-test"": [""default""]}}","{""permissions"": {""workflow"": {""contents"": ""read""}}, ""checkout"": {""lint-build-test"": [""default""]}}","{""permissions"": {""workflow"": {""contents"": ""read"", ""actions"": ""read""}}, ""checkout"": {""lint-build-test"": [""default""]}}","{""permissions"": {""workflow"": {""contents"": ""read""}}, ""checkout"": {""lint-build-test"": [""default""]}}",1,420afc3d61be87d0d9508df534173984d7016c73,https://github.com/nuxeo/Nuxeo-Satori-UI/commit/420afc3d61be87d0d9508df534173984d7016c73,2026-08-24T15:54:48Z,"feat(phase-6): step 4 — SAST via CodeQL, and SCA as the 16th gate
+
+Before this the repository had NO static application security testing. Its
+security assurance was `npm audit` — dependencies, not our code — plus human
+review. Human review is what found all nine security defects fixed after the
+Phase 5 adversarial review. Tooling found none, because there was no tooling.
+
+**CodeQL** runs `security-and-quality` on push, on PR, and weekly. Weekly matters:
+CodeQL's queries update independently of our code, so a new query can find an old
+bug that a push-only run would never see. No build step — the JS/TS analysis reads
+source directly, and skipping `npm ci` means the job does not need
+SATORI_GH_READONLY_TOKEN, so it cannot silently stop running on a fork.
+
+**`supply-chain`** is the 16th gate. It fails on:
+  - any high or critical in the PRODUCTION tree — not allowlistable at all
+  - a non-blocking production advisory with no dated, unexpired justification
+  - an allowlist entry for an advisory the audit no longer reports
+  - a production dependency that nothing imports
+  - an exception for a dependency that is now referenced, or no longer declared
+
+It gates on `--omit=dev` deliberately. Dev-inclusive is 9 high and 13 moderate,
+none of which reaches a customer; gating on that would be permanently red and so
+bypassed, the same reasoning as the coverage ratchet. The dev total is reported on
+every run so it cannot be quietly forgotten either.
+
+Acceptances now expire. The one production finding — quill, low, XSS via HTML
+export — is accepted until 2026-11-30 with a reason. An expired entry fails, so
+""it's only a low"" is a decision with a review date rather than a permanent one.
+
+Six negative controls, all confirmed red: expired entry, missing entry, an unused
+dependency reappearing, an exception for an undeclared package, an acceptance of a
+non-existent advisory, and a blocking severity the allowlist must not excuse.
+
+**The gate found two more unused production dependencies than were recorded.**
+`openai` and `express` were known debt; `cors` and `dotenv` were not. All four
+removed, 31 production deps to 29. Not tidiness: `openai` in `dependencies` is the
+single clearest reason a reader concludes this application makes direct LLM calls.
+
+Removing them hit the lockfile hazard from the other direction —
+`npm install --package-lock-only` pruned two unrelated nested `@emnapi` entries and
+the lockfile gate caught it at once, 2 unresolvable edges. Restored the known-good
+lock and removed the three root entries by hand, per the repo rule. All 225
+platform-tagged entries preserved, `npm ci --dry-run` clean.
+
+Two bugs in my own gate, both instructive. It read `package.json` while scanning
+for references, so every dependency matched its own declaration and the check found
+nothing. Then, with substring matching, `tslib` counted as referenced because **this
+gate's own doc comment** contains `""tslib"": ""^2.8.1""` while explaining the first
+bug. Now matched as real module specifiers only — including the bare side-effect
+`import 'x';` form, whose omission has been a defect twice before here.
+
+**New guardrail, `checkSanitizerPairing`** (11 invariants now). Every
+`bypassSecurityTrustHtml` must have a `DOMPurify.sanitize()` or `escapeHtml()` in
+the same class member. All nine calls were already safe, but that safety is a
+*pairing* and nothing enforced it: deleting one `sanitize()` would leave a
+compiling, passing, stored-XSS hole on a path that renders `note:note` — content
+any user with write access can author. It also underwrites the quill acceptance,
+whose stated reason is that every render path sanitises. Scoped to the enclosing
+member so a neighbouring method cannot vouch for a bypass, and it fails on zero
+findings. Falsified three ways, including the vacuous-pass control.
+
+Adding the 16th gate turned `beta:state` red again — all six completed phases cited
+a 15/15 re-gate. Re-gated at 16/16 and re-cited rather than relaxing the check.
+Third time adding a gate has done this; all three times the gate was right.
+
+Honest caveat, recorded in H4 rather than buried: CodeQL would very likely have
+found none of the nine defects that adversarial review found. Blob-URL lifecycles,
+unguarded subscriptions and an `<img [src]>` bypassing the interceptor are
+architectural and lifecycle defects, not the taint-flow patterns a generic query
+suite is good at. SAST closes a class of gap; it does not replace the review that
+has actually been finding things here.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>",a8ffe49cd62051e20fdf84b4009b2201dfacf473,https://github.com/nuxeo/Nuxeo-Satori-UI/commit/a8ffe49cd62051e20fdf84b4009b2201dfacf473,2026-08-24T16:10:34Z,"fix(phase-6): SAST already existed — 21 alerts nobody was reading, 6 high
+
+Correcting my own previous commit and every document that said **""No SAST""**. That
+was wrong, and had been for a month. GitHub CodeQL **default setup** was configured
+on 2026-07-24 and has analysed every push since: 87 JS/TS rules, weekly plus
+on-push. It was returning **21 open alerts, 6 of them high**.
+
+My advanced CodeQL workflow could not run alongside it — ""CodeQL analyses from
+advanced configurations cannot be processed when the default setup is enabled"" —
+and default setup is a repository-level setting I should not switch off
+unilaterally. So the workflow is removed. Its `security-and-quality` suite would
+add queries over the `default` suite in use; raising the suite is a repo setting
+and is recorded as a decision, not taken here.
+
+Two compounding reasons nobody saw the alerts:
+
+  1. Default setup analyses the PULL-REQUEST ref, so they live under
+     refs/pull/145/head. `GET /code-scanning/alerts` with no `ref` reports on the
+     default branch, where there are none. Asking the obvious question returned a
+     reassuring zero — I made exactly that mistake before checking properly.
+  2. Nothing in the gate pipeline, the phase evidence or CI ever asked.
+
+The gap was never the tool. A tool ran, found things, and no process consumed the
+output — the same failure mode as a gate nobody has watched go red, one layer out.
+
+All 21 are in scripts and tooling, not the shipped application. All fixed:
+
+  * `esc()` in publish-confluence.mjs escaped `& < >` but NOT `""`, and its output
+    goes into double-quoted XML attributes — `ac:alt=""…""`, `href=""…""`,
+    `ri:content-title=""…""`. A title containing a quote closes the attribute and
+    injects markup. One function, fourteen of the twenty-one alerts. `unesc()`
+    updated in step, with `&amp;` undone last so `&amp;quot;` cannot decode in two
+    passes — the mirror of the double-escaping bug that published `Cost &amp;amp; TCO`.
+    Round-trip verified over seven cases including quotes, apostrophes and backslashes.
+  * CQL injection in `findByTitle`: escaped `""` but not `\`, so a title ending in a
+    backslash escaped the closing quote. Backslash first, then quote.
+  * `deck.html`'s `esc()` — same missing characters, same attribute context.
+  * Regex injection in upgrade-rehearsal.mjs: `--break-slot` went into `new RegExp`
+    unescaped. A slot name containing `.` or `(` would match something other than
+    itself, and the negative control would ""pass"" against a slot never present.
+    Re-verified: `--break-slot toolbar` still goes red on exactly one check.
+  * Incomplete regex escape in extension-reference-drift.mjs, three sites — covered
+    `.[]'` and not `$ ( ) * + ? ^ { } |`. Replaced with a full `reEscape()`. These
+    are gates: a pattern that matches the wrong thing is worse than one that fails.
+  * verify-confluence.mjs stripped tags with a single-pass regex to look for raw
+    Markdown headings. Not exploitable — nothing is rendered — but a tag-stripper
+    that does not strip tags can miss what it is looking for. Asks directly now.
+  * ci.yml had no `permissions:` block, the only one of nine without. Now
+    `contents: read`.
+
+And the durable part: a new gate, `beta:code-scanning`, reads the alerts. Its most
+important assertion is that **a ref with no analyses is not a clean ref** — the
+precise trap above, where `0 open alerts` from an unscanned ref reads exactly like
+clean. Medium and low need dated, expiring acceptances; high and critical are not
+allowlistable. Not yet registered in the pipeline: the 21 alerts are still open
+against the pre-fix analysis, so it is registered once CodeQL has re-run and I can
+show it green rather than asserting it.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>",https://github.com/nuxeo/Nuxeo-Satori-UI/pull/145,00e99a616b75244b4634885aa476b4b217a57d2b,https://github.com/nuxeo/Nuxeo-Satori-UI/commit/00e99a616b75244b4634885aa476b4b217a57d2b,2026-08-25T02:48:15Z,"fix(ci): restore `actions: read` — the permissions block I added broke the build
+
+`nrwl/nx-set-shas@v4` queries the workflow-runs API to find the last successful run
+to diff affected projects against. Adding `permissions: contents: read` removed the
+broader default and it began failing with `Resource not accessible by integration`.
+
+Two runs went red before I looked, on a commit whose own message was about closing a
+security gap. The lesson is the repo's own: I added a least-privilege change because
+CodeQL flagged the missing block, verified it locally where the permission is
+irrelevant, and pushed without waiting for the one check that could see it. `gh run
+list` is in the agent contract precisely for this.
+
+`actions: read` is the minimum that restores it; `contents: read` stays.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>",https://github.com/nuxeo/Nuxeo-Satori-UI/pull/145,0.442836,00e99a616,lint-build-test,nrwl/nx-set-shas@v4,Feature branch push within PR 145,Query the last successful run to compute affected projects,Workflow-runs API returned Resource not accessible by integration,CodeQL finding cited by author,CI metadata lookup,More precise permission configuration,Preserved,C1 allowed only contents read. C2 grants actions read for the run lookup while retaining read-only contents and no explicit writes.,"Historical defaults unknown. Other CI failures occurred before C1. Both changes are within one PR, so this is a branch regression.",CASE-004,GITHUB_TOKEN permissions,permission adjustment,Query the last successful run to compute affected projects,Restrict the CI token to read access.,Corrective commit and interval run,https://github.com/nuxeo/Nuxeo-Satori-UI/commit/00e99a616b75244b4634885aa476b4b217a57d2b,"fix(ci): restore `actions: read` — the permissions block I added broke the build
+
+`nrwl/nx-set-shas@v4` queries the workflow-runs API to find the last successful run
+to diff affected projects against. Adding `permissions: contents: read` removed the
+broader default and it began failing with `Resource not accessible by integration`.
+
+Two runs went red before I looked, on a commit whose own message was about closing a
+security gap. The lesson is the repo's own: I added a least-privilege change because
+CodeQL flagged the missing block, verified it locally where the permission is
+irrelevant, and p",https://github.com/nuxeo/Nuxeo-Satori-UI/actions/runs/32802682085,,High,Historical evidence only. No controlled reproduction.,Accepted,,"Single analyst, documented attribution",https://github.com/nuxeo/Nuxeo-Satori-UI/actions/runs/32802785879
+LQH-2011/start.lqh2011.com,https://github.com/LQH-2011/start.lqh2011.com,JavaScript,0,False,False,main,2026-12-31T00:06:07.729191+00:00,.github/workflows/vercel-preview-alias.yml,Alias Vercel Preview,"[""deployment_status"", ""pull_request""]",.github/workflows/vercel-preview-alias.yml,"{""permissions"": {""workflow"": {""deployments"": ""read"", ""pull-requests"": ""write"", ""issues"": ""write"", ""contents"": ""read""}, ""backfill-comment-on-pr-open"": {""deployments"": ""read"", ""pull-requests"": ""write"", ""issues"": ""write"", ""contents"": ""read""}}, ""checkout"": {""assign-preview-alias"": [""default""], ""backfill-comment-on-pr-open"": [""default""]}}","{""permissions"": {""workflow"": {""deployments"": ""read"", ""pull-requests"": ""read"", ""issues"": ""write"", ""contents"": ""read""}, ""backfill-comment-on-pr-open"": {""deployments"": ""read"", ""pull-requests"": ""read"", ""issues"": ""write"", ""contents"": ""read""}}, ""checkout"": {""assign-preview-alias"": [""default""], ""backfill-comment-on-pr-open"": [""default""]}}","{""permissions"": {""workflow"": {""deployments"": ""read"", ""pull-requests"": ""write"", ""issues"": ""write"", ""contents"": ""read""}, ""backfill-comment-on-pr-open"": {""deployments"": ""read"", ""pull-requests"": ""write"", ""issues"": ""write"", ""contents"": ""read""}}, ""checkout"": {""assign-preview-alias"": [""default""], ""backfill-comment-on-pr-open"": [""default""]}}","{""permissions"": {""workflow"": {""deployments"": ""read"", ""pull-requests"": ""read"", ""issues"": ""write"", ""contents"": ""read""}, ""backfill-comment-on-pr-open"": {""deployments"": ""read"", ""pull-requests"": ""read"", ""issues"": ""write"", ""contents"": ""read""}}, ""checkout"": {""assign-preview-alias"": [""default""], ""backfill-comment-on-pr-open"": [""default""]}}",4,ea3b52b0c5d7be041bf469904de14c8590a9bc1d,https://github.com/LQH-2011/start.lqh2011.com/commit/ea3b52b0c5d7be041bf469904de14c8590a9bc1d,2026-08-16T07:09:51Z,"fix: backfill the status comment when a PR opens after its preview was built
+
+Bug (PR #43): pushing a branch deploys a preview BEFORE the PR exists, so
+the deployment_status run aliases fine but the comment step finds no PR and
+skips ('No PR found for commit ...'). Opening the PR later fires no new
+deployment_status event, so the comment stayed missing until the next push.
+
+Fix:
+- on: pull_request (types: opened, reopened) triggers a backfill job that
+  finds the newest ready Vercel preview for the PR head and posts the status
+  comment (skips when no deployment/not ready yet - the deployment_status
+  event comments when the build finishes)
+- extract the comment body+upsert into scripts/preview-status-comment.sh,
+  used by both the deployment_status comment step and the backfill job
+  (one source of truth; upsert keeps ONE comment per PR)
+- permissions add contents: read for actions/checkout
+
+Verified: actionlint, bash -n, stub-executed script unit tests (POST/PATCH/
+dupes/failure body), comment-step end-to-end, backfill paths (ready -> posts,
+queued -> skips, none -> skips). 17/17 passed.",a453d60afc5f3f799be08dc1ba58c333366b6306,https://github.com/LQH-2011/start.lqh2011.com/commit/a453d60afc5f3f799be08dc1ba58c333366b6306,2026-08-16T07:59:24Z,"ci: address CodeRabbit round-2 on the comment backfill
+
+- select the first deployment (newest-first) whose LATEST status is
+  success/ready instead of blindly taking the newest deployment: a failed
+  or queued retry for the same commit must not hide an older ready preview
+- downgrade pull-requests to read (comments go through the issues API;
+  pull-requests: write was overly broad)
+- share the vercel-preview-alias concurrency group with the backfill job
+  (cancel-in-progress: false) so it can never race the alias run's comment
+  upsert and never cancels an active alias assignment
+
+Verified: actionlint, bash -n, stub-executed (script units, comment step,
+backfill incl. newest-failed/older-ready -> older URL). 16/16 passed.",https://github.com/LQH-2011/start.lqh2011.com/pull/44,429fa2fe79d3c984eeaa8716a6f15715cd58d8e6,https://github.com/LQH-2011/start.lqh2011.com/commit/429fa2fe79d3c984eeaa8716a6f15715cd58d8e6,2026-08-16T09:01:37Z,"fix: restore pull-requests: write for the PR status comment
+
+CodeRabbit round-2 (a453d60) hardened pull-requests write->read in both
+permission blocks, which silently broke comment CREATION on PRs: the
+GITHUB_TOKEN 403s with 'Resource not accessible by integration' when
+POSTing a new issue comment to a pull request with read-only
+pull-requests, while PATCHing an existing comment still works. So every
+PR that already had a status comment kept updating fine and the
+regression went unnoticed until a PR with no prior comment (PR #45)
+came along.
+
+Verified empirically on 2026-08-16: a minimal workflow with
+pull-requests: write + issues: write successfully POSTs the comment;
+with pull-requests: read it fails deterministically on both
+deployment_status and pull_request events.",https://github.com/LQH-2011/start.lqh2011.com/pull/45,0.043206,429fa2fe7,"assign-preview-alias, backfill-comment-on-pr-open",Post alias status comment on the PR / Post status comment if a preview already exists,Deployment status or PR opening with no prior comment,Create the first preview-status comment,Developer reports HTTP 403 on creation while updates still worked,CodeRabbit review cited in C2,Pull request interaction,Complete revert,Fully reverted,C1 reduced pull-requests from write to read in both blocks. C2 restored write in both. The author reports comparing creation under both configurations.,"C1 also changed deployment selection and concurrency. Diagnostic workflow commits intervene. The author's result is context-specific, not a general API rule.",CASE-005,GITHUB_TOKEN permissions,permission rollback,Create the first preview-status comment,Remove pull-request write access.,Corrective commit and interval run,https://github.com/LQH-2011/start.lqh2011.com/commit/429fa2fe79d3c984eeaa8716a6f15715cd58d8e6,"fix: restore pull-requests: write for the PR status comment
+
+CodeRabbit round-2 (a453d60) hardened pull-requests write->read in both
+permission blocks, which silently broke comment CREATION on PRs: the
+GITHUB_TOKEN 403s with 'Resource not accessible by integration' when
+POSTing a new issue comment to a pull request with read-only
+pull-requests, while PATCHing an existing comment still works. So every
+PR that already had a status comment kept updating fine and the
+regression went unnoticed until a PR with no prior comment (PR #45)
+came along.
+
+Verified empirically on 2026-08-16: a minimal workf",https://github.com/LQH-2011/start.lqh2011.com/actions/runs/31937927319,,High,Historical evidence only. No controlled reproduction.,Accepted,,"Single analyst, documented attribution",https://github.com/LQH-2011/start.lqh2011.com/actions/runs/31937965855
+bauer-group/LIB-BG-MCPCore,https://github.com/bauer-group/LIB-BG-MCPCore,Python,0,False,False,main,2026-12-31T00:06:15.368080+00:00,.github/workflows/teams-notifications.yml,📢 Teams Notifications,"[""push"", ""pull_request"", ""release"", ""issues"", ""workflow_run"", ""workflow_dispatch"", ""workflow_call""]",.github/workflows/teams-notifications.yml,"{""permissions"": {""workflow"": null}, ""checkout"": {}}","{""permissions"": {""workflow"": {}}, ""checkout"": {}}","{""permissions"": {""workflow"": null}, ""checkout"": {}}","{""permissions"": {""workflow"": {}}, ""checkout"": {}}",13,b4c94776af8aa1f20175421aa06c4956d906e359,https://github.com/bauer-group/LIB-BG-MCPCore/commit/b4c94776af8aa1f20175421aa06c4956d906e359,2026-06-01T08:59:42Z,"feat: added the config-driven extensions layer (prompts + resources)
+
+Generalised bg-shlink-mcp's extensions subsystem into a reusable, profile-driven
+layer that sits on top of the tool surface.
+
+* extensions/config.py - strict schema for an operator-defined catalogue
+  (prompts + resources). The resource URI scheme is no longer hardcoded to
+  shlink:// (any `<scheme>://` is accepted). prompts validate that template
+  placeholders match declared arguments; resources validate URI <-> backend-path
+  placeholder parity.
+* extensions/prompts.py - prompt templates become FastMCP prompts with a
+  synthesised signature (no exec).
+* extensions/resources.py - GET-backed resources / resource templates. Hardened
+  vs the original: the call goes through UpstreamClient (so the outbound auth
+  resolver applies) instead of a raw httpx client.
+* Profile gained an optional `extensions` ref; the assembler loads + registers
+  it after the tool surface. Lives in core (only fastmcp + httpx).
+
+Deferred to Phase 5 (Shlink migration): the bulk export-TASKS. Those are bespoke
+business logic (the short_urls exporter) and will be built as a pluggable
+exporter against Shlink's real catalogue rather than generalised blind now.
+
+Profile schema.json regenerated. 69 tests green; ruff + mypy --strict clean
+across 48 source files.",f72f3540c342f49f75e5a39b6362b65bf9cd32ad,https://github.com/bauer-group/LIB-BG-MCPCore/commit/f72f3540c342f49f75e5a39b6362b65bf9cd32ad,2026-06-01T10:28:55Z,"ci: documented and hardened the GitHub Actions workflows
+
+The workflows were ported structurally but under-documented, and two checks the
+bg-github-actions standard requires were missing. Reworked all seven to a
+professional standard.
+
+* Every workflow now opens with a WHAT / WHEN / PRODUCES / REQUIREMENTS /
+  PERMISSIONS header, and its triggers, permissions, inputs, and steps are
+  commented inline - including the rationale for pull_request_target on the
+  labeler + AI-summary workflows (write token for forks, no PR-code execution).
+* tests.yml: added the missing explicit `permissions: contents: read`,
+  `timeout-minutes` on both jobs, a `concurrency` group that cancels superseded
+  runs, and `fail-fast: false` on the extras matrix.
+* teams-notifications.yml: `permissions: {}` - an outbound webhook needs no repo
+  write scope (least privilege made explicit).
+* Documented what each automation-templates reusable workflow does, why each
+  permission scope is granted, and which secrets flow via `secrets: inherit`.
+
+YAML validated for all seven; no change to pipeline behaviour.",,433604ae1d8c6d1d5d176f862bede8dbaa87962a,https://github.com/bauer-group/LIB-BG-MCPCore/commit/433604ae1d8c6d1d5d176f862bede8dbaa87962a,2026-06-01T13:12:52Z,"fix(ci): removed permissions:{} that broke the Teams workflow call
+
+The teams-notifications caller pinned `permissions: {}` (a wrongly-applied
+least-privilege ""improvement""). The reusable automation-templates workflow
+requests actions/contents/issues/pull-requests: read, so denying all scopes made
+every run a startup_failure (""requesting 'read' but only allowed 'none'"").
+
+NocoDB_SimpleClient has no permissions block here (it inherits the default token
+scopes the reusable workflow needs). Restored that, with a comment explaining why
+the block must not be added.",,0.113854,433604ae1,notify-teams,Reusable teams-notifications call,Notification events including upstream workflow completion,Start the reusable notification workflow,Startup rejection of requested read scopes,Documented least privilege change,Reusable workflow integration,Complete revert,Fully reverted,Caller permissions were empty while the callee requested reads. C2 removes the empty block and relies on inherited scopes.,The remote callee references mutable main. No earlier successful run was returned. Historical inherited permissions are unknown.,CASE-006,GITHUB_TOKEN permissions,permission rollback,Start the reusable notification workflow,Deny all caller scopes.,Corrective commit and interval run,https://github.com/bauer-group/LIB-BG-MCPCore/commit/433604ae1d8c6d1d5d176f862bede8dbaa87962a,"fix(ci): removed permissions:{} that broke the Teams workflow call
+
+The teams-notifications caller pinned `permissions: {}` (a wrongly-applied
+least-privilege ""improvement""). The reusable automation-templates workflow
+requests actions/contents/issues/pull-requests: read, so denying all scopes made
+every run a startup_failure (""requesting 'read' but only allowed 'none'"").
+
+NocoDB_SimpleClient has no permissions block here (it inherits the default token
+scopes the reusable workflow needs). Restored that, with a comment explaining why
+the block must not be added.",https://github.com/bauer-group/LIB-BG-MCPCore/actions/runs/26756913083,,High,Historical evidence only. No controlled reproduction.,Accepted,,"Single analyst, documented attribution",https://github.com/bauer-group/LIB-BG-MCPCore/actions/runs/26757104241
+Arthurdw/ronky,https://github.com/Arthurdw/ronky,Rust,4,False,False,main,2026-12-30T23:59:58.329136+00:00,.github/workflows/release.yml,Release,"[""schedule"", ""workflow_dispatch""]",.github/workflows/release.yml,"{""permissions"": {""workflow"": {}}, ""checkout"": {""release"": [""default""]}}","{""permissions"": {""workflow"": {}}, ""checkout"": {""release"": [false]}}","{""permissions"": {""workflow"": {}}, ""checkout"": {""release"": [true]}}","{""permissions"": {""workflow"": {}}, ""checkout"": {""release"": [false]}}",5,348e61d0a425cc8d7a89f666f4b6ac7383620848,https://github.com/Arthurdw/ronky/commit/348e61d0a425cc8d7a89f666f4b6ac7383620848,2026-10-15T14:32:54Z,"fix(security): autofix Overly Broad Permissions in GitHub Actions Workflows is risky (#330)
+
+Co-authored-by: aikido-autofix[bot] <119856028+aikido-autofix[bot]@users.noreply.github.com>",fa9889b03291c0a2bf56c99e1ecb9d28b6b16e1c,https://github.com/Arthurdw/ronky/commit/fa9889b03291c0a2bf56c99e1ecb9d28b6b16e1c,2026-10-15T14:46:41Z,"fix(security): Restricted release job to default branch and disabled credential persistence (#331)
+
+Co-authored-by: aikido-autofix[bot] <119856028+aikido-autofix[bot]@users.noreply.github.com>",https://github.com/Arthurdw/ronky/pull/331,026c8d6445758df3df017ae4ab7815853eac67a2,https://github.com/Arthurdw/ronky/commit/026c8d6445758df3df017ae4ab7815853eac67a2,2026-10-15T15:20:33Z,"fix(ci): persist checkout credentials so release can push (#337)
+
+Release pilot pushes the version bump and tag with git, which failed with no credentials after persist-credentials was disabled. Also skip rust-cache saving in the release job, where trybuild artifacts broke it.",https://github.com/Arthurdw/ronky/pull/337,0.023519,026c8d644,release,Release,Manual or scheduled default-branch release with a version bump,Push release version commit and tag,Release pilot lacked Git credentials,Security PR 331,Release and tag creation,Credential configuration adjustment,Fully reverted,Checkout receives an App token. C1 stops persistence and later release-pilot cannot push. C2 restores persistence without dropping the branch guard.,"An intervening action pin changed the workflow. C2 also skips a cache save. The Release step itself failed, independently reported from the cache problem.",CASE-007,Credential persistence,persistence restored,Push release version commit and tag,Keep checkout credentials unavailable to later Git operations by default.,Corrective commit and interval run,https://github.com/Arthurdw/ronky/commit/026c8d6445758df3df017ae4ab7815853eac67a2,"fix(ci): persist checkout credentials so release can push (#337)
+
+Release pilot pushes the version bump and tag with git, which failed with no credentials after persist-credentials was disabled. Also skip rust-cache saving in the release job, where trybuild artifacts broke it.",https://github.com/Arthurdw/ronky/actions/runs/38758299758,,High,Historical evidence only. No controlled reproduction.,Accepted,,"Single analyst, documented attribution",https://github.com/Arthurdw/ronky/actions/runs/38759635084
+mozilla/fxa,https://github.com/mozilla/fxa,TypeScript,698,False,False,main,2026-12-31T00:00:26.692372+00:00,.github/workflows/tag-release.yml,Tag Release,"[""workflow_dispatch""]",.github/workflows/tag-release.yml,"{""permissions"": {""workflow"": {}, ""tagrelease"": {""contents"": ""write""}}, ""checkout"": {""tagrelease"": [""default""]}}","{""permissions"": {""workflow"": {}, ""tagrelease"": {""contents"": ""write""}}, ""checkout"": {""tagrelease"": [false]}}","{""permissions"": {""workflow"": {}, ""tagrelease"": {""contents"": ""write""}}, ""checkout"": {""tagrelease"": [""default""]}}","{""permissions"": {""workflow"": {}, ""tagrelease"": {""contents"": ""write""}}, ""checkout"": {""tagrelease"": [false]}}",76,6a587b29a916e6f117333f54eea7f4fe37ad394b,https://github.com/mozilla/fxa/commit/6a587b29a916e6f117333f54eea7f4fe37ad394b,2026-02-27T17:21:22Z,"Merge pull request #20118 from mozilla/nshirley/func-test-improvement-1
+
+chore(fxa): Remove requirement for CI when setting bypass token",a7335b2673f38ab3191d11dd873d9f27bcf1c198,https://github.com/mozilla/fxa/commit/a7335b2673f38ab3191d11dd873d9f27bcf1c198,2026-02-27T18:36:08Z,fix FXA-13208: implement guidelines for github actions,https://github.com/mozilla/fxa/pull/20120,04c56631ea97fe32b8e1f23e67c3840d5768a4ba,https://github.com/mozilla/fxa/commit/04c56631ea97fe32b8e1f23e67c3840d5768a4ba,2026-03-10T20:26:40Z,"fix(workflows): restore git push credentials in workflows that use persist-credentials: false
+
+Because:
+
+* A prior security hardening commit added persist-credentials: false to all checkouts across three workflows. While appropriate for read-only checkouts, this setting strips the credential helper from the git config, which broke git push in any checkout that a
+   subsequent push step depends on. The affected checkouts were the gh-pages branch checkouts in cleanup-storybooks and deploy-storybooks, and the sole checkout in tag-release.
+
+This commit:
+
+* Removes persist-credentials: false from the specific checkouts that feed into push steps, while leaving it in place on read-only checkouts (e.g. the main-repo script checkout in cleanup-storybooks and the repo checkout in deploy-storybooks). This
+  restores implicit GITHUB_TOKEN credential persistence for those steps without widening the credential scope of unrelated checkouts in the same job.
+
+Closes #",https://github.com/mozilla/fxa/pull/20169,11.076759,04c56631e,tagrelease,Commit update to branch / Make a new tag,Manual release with nonempty versionNumber,Push train branch and annotated version tag,Developer reports broken Git push in tag-release,FXA-13208 workflow guidelines,Release and tag creation,Credential configuration adjustment,Fully reverted,"C1 disabled credential persistence before the branch and tag pushes. C2 removes that setting for this checkout, retaining protections on unrelated read-only checkouts elsewhere.",No run returned for this window. C1 also changed variable handling. C2 leaves it intact. The statement does not distinguish which push ran first to failure.,CASE-008,Credential persistence,persistence restored,Push train branch and annotated version tag,Keep checkout credentials unavailable to later Git operations by default.,Corrective commit,https://github.com/mozilla/fxa/commit/04c56631ea97fe32b8e1f23e67c3840d5768a4ba,"fix(workflows): restore git push credentials in workflows that use persist-credentials: false
+
+Because:
+
+* A prior security hardening commit added persist-credentials: false to all checkouts across three workflows. While appropriate for read-only checkouts, this setting strips the credential helper from the git config, which broke git push in any checkout that a
+   subsequent push step depends on. The affected checkouts were the gh-pages branch checkouts in cleanup-storybooks and deploy-storybooks, and the sole checkout in tag-release.
+
+This commit:
+
+* Removes persist-credentials: false from t",,,High,Historical evidence only. No controlled reproduction.,Accepted,,"Single analyst, documented attribution",
+simonwhitaker/guardian-quiz-ios,https://github.com/simonwhitaker/guardian-quiz-ios,Swift,0,False,False,main,2026-12-30T23:59:37.223354+00:00,.github/workflows/update-release-sentinel.yml,Trigger a release,"[""schedule"", ""workflow_dispatch""]",.github/workflows/update-release-sentinel.yml,"{""permissions"": {""workflow"": {""contents"": ""write""}}, ""checkout"": {""update-sentinel"": [""default""]}}","{""permissions"": {""workflow"": {""contents"": ""write""}}, ""checkout"": {""update-sentinel"": [false]}}","{""permissions"": {""workflow"": {""contents"": ""write""}}, ""checkout"": {""update-sentinel"": [""default""]}}","{""permissions"": {""workflow"": {""contents"": ""write""}}, ""checkout"": {""update-sentinel"": [false]}}",0,189340a0b00a0f59edf0f6edf2152b17d478e4f0,https://github.com/simonwhitaker/guardian-quiz-ios/commit/189340a0b00a0f59edf0f6edf2152b17d478e4f0,2026-08-01T00:29:31Z,Update release sentinel timestamp,9248f9f5ffee3e0bcd1644cce3d94fb715aa260c,https://github.com/simonwhitaker/guardian-quiz-ios/commit/9248f9f5ffee3e0bcd1644cce3d94fb715aa260c,2026-08-10T18:59:06Z,Run zizmor --fix-all,,d41bd92f72f500ae19beba6bbce06fb93b2c85fa,https://github.com/simonwhitaker/guardian-quiz-ios/commit/d41bd92f72f500ae19beba6bbce06fb93b2c85fa,2026-09-01T08:25:22Z,"Remove persist-credentials from checkout step
+
+Removed persist-credentials option from checkout action.
+
+Denying persist credentials is best practice but for this workflow it's overkill, and it broke the push.",,21.559907,d41bd92f7,update-sentinel,Commit and push,Monthly or manual sentinel refresh with a changed timestamp,Push a timestamp commit to trigger a release,Developer reports a broken push,zizmor --fix-all,Git repository write,Credential configuration adjustment,Fully reverted,C1 disabled persistence before a plain push. C2 removes that checkout option while retaining the action pin.,Pinning changed at C1. The failed run alone does not identify the step. The narrow rollback and commit message link it to authentication.,CASE-009,Credential persistence,persistence restored,Push a timestamp commit to trigger a release,Keep checkout credentials unavailable to later Git operations by default.,Corrective commit and interval run,https://github.com/simonwhitaker/guardian-quiz-ios/commit/d41bd92f72f500ae19beba6bbce06fb93b2c85fa,"Remove persist-credentials from checkout step
+
+Removed persist-credentials option from checkout action.
+
+Denying persist credentials is best practice but for this workflow it's overkill, and it broke the push.",https://github.com/simonwhitaker/guardian-quiz-ios/actions/runs/33465010293,,High,Historical evidence only. No controlled reproduction.,Accepted,,"Single analyst, documented attribution",https://github.com/simonwhitaker/guardian-quiz-ios/actions/runs/36811462828
+vuminhhoa/vuminhhoa,https://github.com/vuminhhoa/vuminhhoa,,0,False,False,main,2026-12-30T23:59:54.066821+00:00,.github/workflows/blog-posts.yml,Update blog posts,"[""repository_dispatch"", ""schedule"", ""workflow_dispatch""]",.github/workflows/blog-posts.yml,"{""permissions"": {""workflow"": {""contents"": ""write""}}, ""checkout"": {""update"": [""default""]}}","{""permissions"": {""workflow"": {}, ""update"": {""contents"": ""write""}}, ""checkout"": {""update"": [false]}}","{""permissions"": {""workflow"": {}, ""update"": {""contents"": ""write""}}, ""checkout"": {""update"": [""default""]}}","{""permissions"": {""workflow"": {}, ""update"": {""contents"": ""write""}}, ""checkout"": {""update"": [false]}}",1,ab2d6e040c60ed64b6d11827f2dc63a1bd3d4e96,https://github.com/vuminhhoa/vuminhhoa/commit/ab2d6e040c60ed64b6d11827f2dc63a1bd3d4e96,2026-11-10T00:01:12Z,Update recent writing from the blog,b561573c2dc6b1650bfd6fc30ceffcfc9267f744,https://github.com/vuminhhoa/vuminhhoa/commit/b561573c2dc6b1650bfd6fc30ceffcfc9267f744,2026-11-11T10:28:29Z,"ci: pin checkout, scope write permission to the job, drop persisted token
+
+Pin actions/checkout to the v7.0.1 commit SHA instead of a movable tag,
+default the workflow to no permissions with contents: write only on the
+update job, and stop checkout from writing GITHUB_TOKEN into .git/config
+(blog-post-workflow sets its own authenticated remote).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",,9c703d303bc8b284de81226ba378d7db4e2949ba,https://github.com/vuminhhoa/vuminhhoa/commit/9c703d303bc8b284de81226ba378d7db4e2949ba,2026-11-28T18:35:20Z,"ci: keep checkout's credentials so the README push authenticates
+
+persist-credentials: false (b561573) broke every run since 2026-11-11:
+blog-post-workflow sets its remote to https://<token>@github.com, which
+GITHUB_TOKEN can't authenticate with, so git push asked for a password.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",,17.33809,9c703d303,update,gautamkrishnar/blog-post-workflow,Blog update dispatch or schedule requiring a README change,Push refreshed blog entries to the profile README,Git requested a password during push,Explicit token-scoping and checkout hardening,Git repository write,Credential configuration adjustment,Fully reverted,The blog action's remote did not authenticate independently according to C2. Removing false restores checkout authentication while retaining job-scoped write.,C1 also pinned checkout and moved permissions. One interval success means the author's every-run claim is not taken literally. Post-fix events can differ.,CASE-010,Credential persistence,persistence restored,Push refreshed blog entries to the profile README,Keep checkout credentials unavailable to later Git operations by default.,Corrective commit and interval run,https://github.com/vuminhhoa/vuminhhoa/commit/9c703d303bc8b284de81226ba378d7db4e2949ba,"ci: keep checkout's credentials so the README push authenticates
+
+persist-credentials: false (b561573) broke every run since 2026-11-11:
+blog-post-workflow sets its remote to https://<token>@github.com, which
+GITHUB_TOKEN can't authenticate with, so git push asked for a password.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",https://github.com/vuminhhoa/vuminhhoa/actions/runs/46172809233,,High,Historical evidence only. No controlled reproduction.,Accepted,,"Single analyst, documented attribution",https://github.com/vuminhhoa/vuminhhoa/actions/runs/46176681243

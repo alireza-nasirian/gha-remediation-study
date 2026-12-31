@@ -1,0 +1,97 @@
+nuxeo/Nuxeo-Satori-UI fix(ci): restore `actions: read` — the permissions block I added broke the build
+
+`nrwl/nx-set-shas@v4` queries the workflow-runs API to find the last successful run
+to diff affected projects against. Adding `permissions: contents: read` removed the
+broader default and it began failing with `Resource not accessible by integration`.
+
+Two runs went red before I looked, on a commit whose own message was about closing a
+security g
+a8ffe49cd modified +# can be read/write on `contents` — a workflow that only needs to read the code would be able to +# push to it. Flagged by CodeQL's `actions/missing-workflow-permissions`, and this was the 
+LQH-2011/start.lqh2011.com fix: restore pull-requests: write for the PR status comment
+
+CodeRabbit round-2 (a453d60) hardened pull-requests write->read in both
+permission blocks, which silently broke comment CREATION on PRs: the
+GITHUB_TOKEN 403s with 'Resource not accessible by integration' when
+POSTing a new issue comment to a pull request with read-only
+pull-requests, while PATCHing an existing comment still works. So every
+PR that already had a stat
+a453d60af modified -  # Read deployments to detect stale events; write PR comments for the result. +  # PR comments are posted via the issues comments API (issues: write). -  pull-requests: write +  pull-reque
+bauer-group/LIB-BG-MCPCore fix(ci): removed permissions:{} that broke the Teams workflow call
+
+The teams-notifications caller pinned `permissions: {}` (a wrongly-applied
+least-privilege "improvement"). The reusable automation-templates workflow
+requests actions/contents/issues/pull-requests: read, so denying all scopes made
+every run a startup_failure ("requesting 'read' but only allowed 'none'").
+
+NocoDB_SimpleClient has no permissions block here (it i
+f72f3540c modified +#    needs no write access to this repository. +permissions: {}
+roulbac/krayne ci: restore id-token: write for Claude QA workflow (#44)
+
+claude-code-action requires id-token: write at startup to mint a GitHub
+OIDC token and exchange it for its app token. Removing it (a mistaken
+hardening step) broke the workflow with 'Could not fetch an OIDC token'.
+Restore the permission and correct the explanatory comment; contents
+stays read-only.
+
+Co-authored-by: Claude <noreply@anthropic.com>
+bcba4af63 added +# runner, driven by Claude Code. Claude reads its runtime playbook from +    # write to the repo or PRs. No id-token: we authenticate with the OAuth +    permissions: +      contents: read 
+sirosfoundation/go-zk-circuits Fix SBOM workflow: restore missing contents:read permission (#3)
+
+* Fix SBOM workflow: missing contents:read broke it on every push
+
+The "sbom" job's permissions block only listed security-events: write.
+Job-level permissions replace the workflow's default set entirely rather
+than merging with it, so every unlisted scope — including contents —
+became "none". The reusable workflow's own checkout step needs at least
+contents: re
+e53313999 added +permissions: +  contents: read +  # contents: write is only actually used by the reusable workflow's +  # and id-token: write only by Cosign signing (sign-sbom is false here) — +  # minimal
+HarperFast/harper fix(ci): unbreak claude-review.yml — remove caller-side permissions: {}
+
+main's Claude PR Review has been failing at startup_failure since #561
+merged. Root cause: caller's workflow-level `permissions: {}` caps the
+reusable's per-job grants per GitHub's calling-workflow-caps-reusable
+rule, blocking the reusable from acquiring the `contents: read +
+pull-requests: write + id-token: write` its review job needs.
+
+  - Removes the w
+491851921 modified +# Default-deny at the caller's workflow level. The reusable's per-job +# `permissions:` blocks declare what each job actually needs and take +# ai-review-prompts#39 for the symmetric workfl
+1496c64b7 modified 
+612db33f3 modified 
+0eda18743 modified 
+f9b1c575d modified 
+5c3f255ff modified 
+d2a8e87b9 modified 
+9bbdae273 modified +#   - AI_REVIEW_LOG_TOKEN           (optional — if set, threads each run -    # Team-membership reads need an `Organization: Members: Read` -    # work job uses the default `GITHUB_TOKEN`, 
+9fb0be26b modified 
+ar-io/network-portal ci: restore the deploy cache permission that hardening removed
+
+Granting only contents: read and pull-requests: write broke deduplication.
+ar-io-deploy caches its transaction log in an Actions cache, deleting and
+re-saving it on every run, and both steps are continue-on-error — so the save
+failed silently and each preview re-uploaded files that had not changed. That is
+the opposite of what tightening the workflow was meant to 
+f0dc922d9 modified +    permissions: +      contents: read +    permissions: +      contents: read +      pull-requests: write
+ROCm/fuzz-fill Stop capping Trivy reusable workflow permissions at contents: read. (#79)
+
+GitHub intersects caller and callee permissions, so declaring
+permissions in trivy.yml stripped actions: read and
+security-events: write from trivy_main and broke upload-sarif.
+Match zizmor.yml by leaving the block commented out.
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+ee8d4ae97 modified 
+dripnex/app fix(ci): restore contents scope and narrow disable-automerge (#583)
+
+## What removing `|| true` revealed
+
+The `disable-automerge` job fails with:
+
+```
+FORBIDDEN — Resource not accessible by integration
+```
+
+It had been failing silently behind `|| true` (see run
+[32602609796](https://github.com/dripnex/app/actions/runs/32602609796)
+on #571). The safety net that is supposed to stop a queued auto-merge
+from landing on an unprotec
+5ecd9fc1d modified 

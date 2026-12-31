@@ -1,0 +1,129 @@
+repository,repository_url,primary_language,stars,archived,fork,default_branch,collection_timestamp,workflow_path,workflow_name,relevant_trigger,c0_workflow_path,original_configuration,hardened_configuration,corrected_configuration,pre_correction,intermediate_count,c0_sha,c0_url,c0_date,c0_message,c1_sha,c1_url,c1_date,c1_message,c1_pr_url,c2_sha,c2_url,c2_date,c2_message,c2_pr_url,days_until_correction,key,affected_job,affected_step,triggering_context,expected_functionality,observed_failure,modification_source,regression_category,correction_type,security_property_after_correction,causal_explanation,alternative_explanations,case_id,hardening_category,structural_pattern,affected_operation,intended_security_property,evidence_type,evidence_url,evidence_excerpt,interval_run,issue_url,confidence_level,reproducibility_assessment,inclusion_status,exclusion_reason,manual_review_status,later_success,lead_id,source_urls,search_sources,lead_title
+its-me/dummy.releases,https://github.com/its-me/dummy.releases,,0,False,False,main,2026-12-30T23:59:49.652750+00:00,.github/workflows/daily-commit.yaml,daily-commit,"[""schedule"", ""workflow_dispatch""]",.github/workflows/daily-commit.yaml,"{""permissions"": {""workflow"": {""contents"": ""write""}}, ""checkout"": {""commit"": [""default""]}}","{""permissions"": {""workflow"": {""contents"": ""write""}}, ""checkout"": {""commit"": [false]}}","{""permissions"": {""workflow"": {""contents"": ""write""}}, ""checkout"": {""commit"": [""default""]}}","{""permissions"": {""workflow"": {""contents"": ""write""}}, ""checkout"": {""commit"": [false]}}",0,014fcc743a12647d8b38365d1a4c7dbbf2edd082,https://github.com/its-me/dummy.releases/commit/014fcc743a12647d8b38365d1a4c7dbbf2edd082,2026-07-02T17:44:52Z,"Add README explaining automated release cadence
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>",0ec5648811e52302153bf55b62b3e08a1f274689,https://github.com/its-me/dummy.releases/commit/0ec5648811e52302153bf55b62b3e08a1f274689,2026-07-02T17:52:49Z,"Fix zizmor code scanning findings
+
+- Add persist-credentials: false to checkout in all workflows.
+- Pass computed version tags through env vars instead of interpolating
+  them directly into run: blocks, avoiding template-injection risk.
+- Add a Dependabot cooldown period to reduce risk of pulling in
+  freshly published, potentially compromised action releases.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>",,77f2aac6dab6a08d94b2031ab5cdba51adbecfd2,https://github.com/its-me/dummy.releases/commit/77f2aac6dab6a08d94b2031ab5cdba51adbecfd2,2026-07-03T03:10:42Z,"Restore persisted checkout credentials for daily-commit push
+
+git push in daily-commit.yaml needs the credential that
+persist-credentials provides; disabling it broke the push
+(fatal: could not read Username). Disable the zizmor artipacked
+rule instead, since this workflow's push requires persisted
+credentials by design.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>",,0.387419,77f2aac6d,,,,,,,,,,,,,,,,,,,,,,Rejected,,Rejected,Repository explicitly describes itself as a dummy tracking test fixture. Failure evidence retained separately from production or personal automation.,Screened,,77f2aac6dab6a08d94b2031ab5cdba51adbecfd2,"[""https://github.com/its-me/dummy.releases/commit/77f2aac6dab6a08d94b2031ab5cdba51adbecfd2""]","[[""A"", ""\""persist-credentials\"" \""broke\"" \""push\""""]]",Restore persisted checkout credentials for daily-commit push
+ROCm/fuzz-fill,https://github.com/ROCm/fuzz-fill,Python,1,False,False,main,2026-12-31T00:13:45.130407+00:00,.github/workflows/trivy.yml,Trivy,,,,,"{""permissions"": {""workflow"": null}, ""checkout"": {""scan"": [""default"", ""default""]}}",,,,,,,,,,,,f408faeecb172c1e195d987b7ead1de7a6404afd,https://github.com/ROCm/fuzz-fill/commit/f408faeecb172c1e195d987b7ead1de7a6404afd,2026-07-20T15:02:37Z,"Stop capping Trivy reusable workflow permissions at contents: read. (#79)
+
+GitHub intersects caller and callee permissions, so declaring
+permissions in trivy.yml stripped actions: read and
+security-events: write from trivy_main and broke upload-sarif.
+Match zizmor.yml by leaving the block commented out.
+
+Co-authored-by: Cursor <cursoragent@cursor.com>",https://github.com/ROCm/fuzz-fill/pull/79,,f408faeec,,,,,,,,,,,,,,,,,,,,,,Rejected,,Rejected,Trivy caller added with restriction at 8f9716a97. Intervening dependency change did not introduce the restriction.,Screened,,f408faeecb172c1e195d987b7ead1de7a6404afd,"[""https://github.com/ROCm/fuzz-fill/commit/f408faeecb172c1e195d987b7ead1de7a6404afd""]","[[""A"", ""\""zizmor\"" \""broke\"" \""permissions\""""]]",Stop capping Trivy reusable workflow permissions at contents: read. (#79)
+roulbac/krayne,https://github.com/roulbac/krayne,Python,9,False,False,main,2026-12-31T00:13:41.729040+00:00,.github/workflows/claude-e2e-qa.yml,Claude E2E QA,,,,,"{""permissions"": {""workflow"": null, ""e2e-qa"": {""contents"": ""read"", ""id-token"": ""write""}}, ""checkout"": {""e2e-qa"": [""default""]}}",,,,,,,,,,,,5ea56016130c94e7f5d9cf197d8b015bf19cb72d,https://github.com/roulbac/krayne/commit/5ea56016130c94e7f5d9cf197d8b015bf19cb72d,2026-06-03T18:55:22Z,"ci: restore id-token: write for Claude QA workflow (#44)
+
+claude-code-action requires id-token: write at startup to mint a GitHub
+OIDC token and exchange it for its app token. Removing it (a mistaken
+hardening step) broke the workflow with 'Could not fetch an OIDC token'.
+Restore the permission and correct the explanatory comment; contents
+stays read-only.
+
+Co-authored-by: Claude <noreply@anthropic.com>",https://github.com/roulbac/krayne/pull/44,,5ea560161,,,,,,,,,,,,,,,,,,,,,,Rejected,,Rejected,QA workflow added at bcba4af63 with the omission already present. No C0 for this path.,Screened,,5ea56016130c94e7f5d9cf197d8b015bf19cb72d,"[""https://github.com/roulbac/krayne/commit/5ea56016130c94e7f5d9cf197d8b015bf19cb72d""]","[[""A"", ""\""permissions\"" \""hardening\"" \""broke\"" \""workflow\""""]]",ci: restore id-token: write for Claude QA workflow (#44)
+sirosfoundation/go-zk-circuits,https://github.com/sirosfoundation/go-zk-circuits,Go,0,False,False,main,2026-12-31T00:13:43.345713+00:00,.github/workflows/sbom.yml,SBOM,,,,,"{""permissions"": {""workflow"": null, ""sbom"": {""contents"": ""write"", ""id-token"": ""write"", ""security-events"": ""write""}}, ""checkout"": {}}",,,,,,,,,,,,65738ac83e6dfcf7bd8d343e90197bc4b47e7f4c,https://github.com/sirosfoundation/go-zk-circuits/commit/65738ac83e6dfcf7bd8d343e90197bc4b47e7f4c,2026-08-14T10:55:36Z,"Fix SBOM workflow: restore missing contents:read permission (#3)
+
+* Fix SBOM workflow: missing contents:read broke it on every push
+
+The ""sbom"" job's permissions block only listed security-events: write.
+Job-level permissions replace the workflow's default set entirely rather
+than merging with it, so every unlisted scope — including contents —
+became ""none"". The reusable workflow's own checkout step needs at least
+contents: read; without it, GitHub refused to start the run at all
+(startup_failure, zero jobs), confirmed on main's actual post-merge push.
+
+Also created the missing ""badges"" branch by hand (one-time bootstrap:
+go-test-coverage's badge-push PUTs to an existing branch, it doesn't
+create one) and confirmed the coverage badge now exists there after
+rerunning the job that failed on first push to main.
+
+* Revert sbom.yml to the plain single-job pattern; conditional split doesn't work
+
+The two-job if-conditioned permission split (attempting to avoid granting
+contents:write on pull_request triggers) still hit startup_failure after
+adding the missing contents:read — same failure, same commit, no jobs ever
+created. Isolating further wasn't worth the time against an opaque
+platform-level failure with zero diagnostic output.
+
+Reverted to the exact same single-job, unconditional-permissions form as
+every sibling repo (go-grc, go-cryptoutil, go-tokenauth, go-ztts) already
+runs successfully in production — restoring working SBOM generation now
+matters more than the marginal least-privilege gain, and this is the
+proven-correct baseline every other repo already accepts.",https://github.com/sirosfoundation/go-zk-circuits/pull/3,,65738ac83,,,,,,,,,,,,,,,,,,,,,,Rejected,,Rejected,SBOM workflow introduced at e53313999 with missing scope. No earlier version identified.,Screened,,65738ac83e6dfcf7bd8d343e90197bc4b47e7f4c,"[""https://github.com/sirosfoundation/go-zk-circuits/commit/65738ac83e6dfcf7bd8d343e90197bc4b47e7f4c""]","[[""A"", ""\""restore\"" \""permissions\"" \""least privilege\"" \""broke\""""]]",Fix SBOM workflow: restore missing contents:read permission (#3)
+dripnex/app,https://github.com/dripnex/app,TypeScript,1,False,False,develop,2026-12-31T00:13:46.860728+00:00,.github/workflows/automerge.yml,Auto-merge,,,,,"{""permissions"": {""workflow"": {}, ""automerge"": {""contents"": ""write"", ""pull-requests"": ""write""}, ""disable-automerge"": {""contents"": ""write"", ""pull-requests"": ""write""}}, ""checkout"": {}}",,,,,,,,,,,,f0835642a9fb0e5d5480cefbd6eb32d10527a92d,https://github.com/dripnex/app/commit/f0835642a9fb0e5d5480cefbd6eb32d10527a92d,2026-08-23T03:07:50Z,"fix(ci): restore contents scope and narrow disable-automerge (#583)
+
+## What removing `|| true` revealed
+
+The `disable-automerge` job fails with:
+
+```
+FORBIDDEN — Resource not accessible by integration
+```
+
+It had been failing silently behind `|| true` (see run
+[32602609796](https://github.com/dripnex/app/actions/runs/32602609796)
+on #571). The safety net that is supposed to stop a queued auto-merge
+from landing on an unprotected base **has never actually worked** — it
+just reported green.
+
+## Honest note on cause
+
+I cannot prove this was pre-existing. The job lost `contents: write`
+earlier in #566 when I scoped workflow-level permissions per job on a
+least-privilege review, and `|| true` meant no run before or after ever
+surfaced a failure. Two live hypotheses:
+
+1. The mutation needs `contents: write` and the least-privilege
+narrowing broke it.
+2. It was already FORBIDDEN and the suppression hid it.
+
+This PR tests hypothesis 1 by granting the scope back. If FORBIDDEN
+returns with both scopes present, the cause is a repository or org
+restriction on `GITHUB_TOKEN` and needs a settings change or a PAT — the
+comment in the file says so, so the next person does not have to
+rediscover it.
+
+## Scope narrowing
+
+The job fired on every PR whose base was not `develop`, which includes
+release promotions into `main`. `main` is protected; there is no unsafe
+queued merge to undo there. The risk this job exists for is landing on
+an **unprotected** base, so it now fires only on drafts, or on a base
+that is neither `develop` nor `main`.
+
+## Not changed
+
+The loud failure stays. Going back to `|| true` would restore exactly
+the false confidence that hid this.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+<!-- This is an auto-generated comment: release notes by coderabbit.ai
+-->
+
+## Summary by CodeRabbit
+
+* **Chores**
+  * Updated automated merge handling for draft pull requests.
+* Protected pull requests targeting `main` and `develop` from automatic
+processing.
+* Enabled the required repository content permissions for the automation
+workflow.
+
+<!-- end of auto-generated comment: release notes by coderabbit.ai -->
+
+Co-authored-by: Claude Opus 5 (1M context) <noreply@anthropic.com>",https://github.com/dripnex/app/pull/583,,f0835642a,,,,,,,,,,,,,,,,,,,,,,Rejected,,Rejected,The disable-automerge job was added with its permission arrangement at f1e450eaa. No equivalent working disable operation identified before that change.,Screened,,f0835642a9fb0e5d5480cefbd6eb32d10527a92d,"[""https://github.com/dripnex/app/commit/f0835642a9fb0e5d5480cefbd6eb32d10527a92d""]","[[""A"", ""\""restore\"" \""permissions\"" \""least privilege\"" \""broke\""""]]",fix(ci): restore contents scope and narrow disable-automerge (#583)
